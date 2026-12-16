@@ -410,13 +410,35 @@ theme_override_font_sizes/font_size = 7
 text = "No signal"
 horizontal_alignment = 1
 
-[node name="PauseButton" type="Button" parent="SquadCameraUI/VBoxContainer" unique_id=814394846]
+[node name="FreezeButton" type="Button" parent="SquadCameraUI/VBoxContainer" unique_id=814394846]
 layout_mode = 2
 theme_override_font_sizes/font_size = 11
 text = "Freeze"
 flat = true
 
-[node name="NinePatchRect2" type="NinePatchRect" parent="SquadCameraUI/VBoxContainer/PauseButton" unique_id=599276896]
+[node name="NinePatchRect2" type="NinePatchRect" parent="SquadCameraUI/VBoxContainer/FreezeButton" unique_id=599276896]
+self_modulate = Color(0, 0.627451, 0.6627451, 1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("5_m3amx")
+draw_center = false
+region_rect = Rect2(128, 256, 64, 64)
+patch_margin_left = 12
+patch_margin_top = 12
+patch_margin_right = 12
+patch_margin_bottom = 12
+
+[node name="PauseButton2" type="Button" parent="SquadCameraUI/VBoxContainer" unique_id=332897765]
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "Pause"
+flat = true
+
+[node name="NinePatchRect2" type="NinePatchRect" parent="SquadCameraUI/VBoxContainer/PauseButton2" unique_id=1599862192]
 self_modulate = Color(0, 0.627451, 0.6627451, 1)
 layout_mode = 1
 anchors_preset = 15
@@ -787,7 +809,7 @@ flat = true
 script = ExtResource("7_a8cli")
 tactical_map = NodePath("../HBoxContainer/NinePatchRect2/TacticalMapSubViewportContainer")
 
-[connection signal="pressed" from="SquadCameraUI/VBoxContainer/PauseButton" to="." method="_on_pause_button_pressed"]
+[connection signal="pressed" from="SquadCameraUI/VBoxContainer/PauseButton2" to="." method="_on_pause_button_pressed"]
 [connection signal="pressed" from="SquadCameraUI/VBoxContainer/NinePatchRect4/MapOpenButton" to="." method="_on_map_button_pressed"]
 [connection signal="pressed" from="PanelContainer/TacticalPanel/HBoxContainer/VBoxContainer2/VBoxContainer/ActionButtons/NinePatchRect4/MapCloseButton" to="." method="_on_map_button_pressed"]
 [connection signal="pressed" from="PanelContainer/TacticalPanel/HBoxContainer/VBoxContainer2/VBoxContainer/ActionButtons/NinePatchRect/MoveActionButton" to="PanelContainer/TacticalPanel/TacticalController" method="_on_move_pressed"]

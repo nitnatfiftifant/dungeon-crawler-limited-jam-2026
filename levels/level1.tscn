@@ -5186,28 +5186,28 @@ script = ExtResource("5_f7u7y")
 nav_grid_map = NodePath("../../NavGridMap")
 
 [node name="SquadMember" parent="." unique_id=1147932913 instance=ExtResource("6_jq2cn")]
-transform = Transform3D(-4.371138e-08, 0, -1, 0, 1, 0, 1, 0, -4.371138e-08, 10.85, 0, -2.05)
+transform = Transform3D(-4.371138e-08, 0, -1, 0, 1, 0, 1, 0, -4.371138e-08, 11, 0, -2)
 
 [node name="Camera3D" parent="SquadMember/Head/SubViewport" parent_id_path=PackedInt32Array(1147932913, 178107938) index="0" unique_id=1130093605]
 transform = Transform3D(-4.371138e-08, 0, -1, 0, 1, 0, 1, 0, -4.371138e-08, 0, 0.30294085, 0.2822175)
 
 [node name="SquadMember2" parent="." unique_id=1965062692 instance=ExtResource("6_jq2cn")]
-transform = Transform3D(-4.371138e-08, 0, -1, 0, 1, 0, 1, 0, -4.371138e-08, 10.85, 0, -1.05)
+transform = Transform3D(-4.371138e-08, 0, -1, 0, 1, 0, 1, 0, -4.371138e-08, 11, 0, -1)
 
 [node name="Camera3D" parent="SquadMember2/Head/SubViewport" parent_id_path=PackedInt32Array(1965062692, 178107938) index="0" unique_id=1130093605]
 transform = Transform3D(-4.371138e-08, 0, -1, 0, 1, 0, 1, 0, -4.371138e-08, 0, 0.30294085, 0.2822175)
 
 [node name="SquadMember3" parent="." unique_id=720618946 instance=ExtResource("6_jq2cn")]
-transform = Transform3D(-4.371138e-08, 0, -1, 0, 1, 0, 1, 0, -4.371138e-08, 11.85, 0, -1.0500001)
+transform = Transform3D(-4.371138e-08, 0, -1, 0, 1, 0, 1, 0, -4.371138e-08, 10, 0, -1)
 
 [node name="Camera3D" parent="SquadMember3/Head/SubViewport" parent_id_path=PackedInt32Array(720618946, 178107938) index="0" unique_id=1130093605]
 transform = Transform3D(-4.371138e-08, 0, -1, 0, 1, 0, 1, 0, -4.371138e-08, 0, 0.30294085, 0.2822175)
 
 [node name="SquadMember4" parent="." unique_id=92039277 instance=ExtResource("6_jq2cn")]
-transform = Transform3D(1, 0, 7.1054274e-15, 0, 1, 0, -7.1054274e-15, 0, 1, 9.85, 0, -3.05)
+transform = Transform3D(-4.371138e-08, 0, -1, 0, 1, 0, 1, 0, -4.371138e-08, 10, 0, -3)
 
 [node name="Camera3D" parent="SquadMember4/Head/SubViewport" parent_id_path=PackedInt32Array(92039277, 178107938) index="0" unique_id=1130093605]
-transform = Transform3D(1, 0, 7.1054274e-15, 0, 1, 0, -7.1054274e-15, 0, 1, 0, 0.30294085, 0.2822175)
+transform = Transform3D(-4.371138e-08, 0, -1, 0, 1, 0, 1, 0, -4.371138e-08, 0, 0.30294085, 0.2822175)
 
 [node name="Controllers" type="Node" parent="." unique_id=505859512]
 

@@ -78,8 +78,8 @@ func _exit_tree() -> void:
 		movement_system.unregister_actor(self)
 
 
-func take_damage(amount: float, source: GridActor = null) -> void:
-	super.take_damage(amount, source)
+func take_damage(amount: float, _source: GridActor = null) -> void:
+	super.take_damage(amount, _source)
 
 	if not is_alive:
 		return
@@ -87,8 +87,8 @@ func take_damage(amount: float, source: GridActor = null) -> void:
 	# Получение урона привлекает внимание только тогда,
 	# когда у врага ещё нет действующей цели.
 	if not is_valid_target():
-		if source is SquadMember and source.is_alive:
-			target = source
+		if _source is SquadMember and _source.is_alive:
+			target = _source
 
 
 # --------------------------------------------------

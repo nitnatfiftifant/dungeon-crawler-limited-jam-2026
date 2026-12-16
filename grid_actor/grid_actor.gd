@@ -72,7 +72,9 @@ var current_health: int
 @export_range(1, 20) var camera_layer: int = 2
 
 
-@onready var anim_camera: AnimationPlayer = $AnimationPlayerCamera
+@onready var anim_camera: AnimationPlayer = get_node_or_null(
+	"AnimationPlayerCamera"
+) as AnimationPlayer
 @onready var anim_model: AnimationPlayer = find_model_animator()
 
 
@@ -237,8 +239,8 @@ func play_death_flash() -> void:
 func find_model_animator() -> AnimationPlayer:
 	var viewport := get_node_or_null("Head")
 
+	# У врагов может не быть отдельной визуальной модели.
 	if viewport == null:
-		push_warning(name + ": SubViewport not found")
 		return null
 
 	var player := viewport.find_child(
@@ -390,7 +392,7 @@ func move_to(target_position: Vector3) -> void:
 # HEALTH
 # --------------------------------------------------
 
-func take_damage(amount: float, source: GridActor = null) -> void:
+func take_damage(amount: float, _source: GridActor = null) -> void:
 	if not is_alive or death_processed:
 		return
 
