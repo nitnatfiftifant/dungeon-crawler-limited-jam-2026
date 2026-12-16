@@ -38,44 +38,55 @@ var viewed_member: SquadMember
 
 
 func _ready() -> void:
-	if player_controller == null:
-		push_error("SquadCameraUI: PlayerController is not assigned")
-		return
-	
 	for i in preview_buttons.size():
-		preview_buttons[i].pressed.connect(
+		if not preview_buttons[i].pressed.is_connected(
 			_on_preview_pressed.bind(i)
-		)
+		):
+			preview_buttons[i].pressed.connect(
+				_on_preview_pressed.bind(i)
+			)
 
-	if squad_controller == null:
-		squad_controller = (
-			get_tree().get_first_node_in_group("squad_controller")
-			as SquadController
-		)
+	if squad_controller != null and player_controller != null:
+		initialize(squad_controller, player_controller)
 
-	if player_controller:
+func initialize(
+	new_squad_controller: SquadController,
+	new_player_controller: PlayerController
+) -> void:
+	squad_controller = new_squad_controller
+	player_controller = new_player_controller
+
+	if squad_controller == null or player_controller == null:
+		push_error("SquadCameraUI: Dependencies are missing")
+		return
+
+	if not player_controller.viewed_member_changed.is_connected(
+		_on_viewed_member_changed
+	):
 		player_controller.viewed_member_changed.connect(
 			_on_viewed_member_changed
 		)
 
-	if squad_controller:
-		for member in squad_controller.get_members():
-			if not member.died.is_connected(_on_member_died):
-				member.died.connect(_on_member_died)
-			if not member.health_changed.is_connected(_on_member_health_changed):
-				member.health_changed.connect(_on_member_health_changed)
+	for member in squad_controller.get_members():
+		if not member.died.is_connected(_on_member_died):
+			member.died.connect(_on_member_died)
 
-	if player_controller:
-		_on_viewed_member_changed(player_controller.viewed_member)
+		if not member.health_changed.is_connected(_on_member_health_changed):
+			member.health_changed.connect(_on_member_health_changed)
+
+	if player_controller.viewed_member == null:
+		var members := squad_controller.get_members()
+
+		if not members.is_empty():
+			player_controller.set_viewed_member(members[0])
 
 	_on_viewed_member_changed(player_controller.viewed_member)
-	refresh_hp_displays()
 
 func _on_member_health_changed(
 	_current_health: float,
 	_max_health: float
 ) -> void:
-	refresh_hp_displays()
+	refresh_camera_views()
 
 
 func refresh_hp_displays() -> void:

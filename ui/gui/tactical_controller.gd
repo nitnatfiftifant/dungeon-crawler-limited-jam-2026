@@ -20,21 +20,70 @@ var character_bars: Array[CharacterBar] = []
 
 
 func _ready() -> void:
+	if (
+		squad_controller != null
+		and tactical_map != null
+		and player_controller != null
+	):
+		initialize(
+			squad_controller,
+			tactical_map,
+			player_controller
+		)
+
+func initialize(
+	new_squad_controller: SquadController,
+	new_tactical_map: TacticalMap,
+	new_player_controller: PlayerController
+) -> void:
+	squad_controller = new_squad_controller
+	tactical_map = new_tactical_map
+	player_controller = new_player_controller
+
 	if squad_controller == null:
-		push_error("TacticalController: SquadController is not assigned")
+		push_error("TacticalController: SquadController is missing")
 		return
 
 	if tactical_map == null:
-		push_error("TacticalController: TacticalMap is not assigned")
+		push_error("TacticalController: TacticalMap is missing")
 		return
 
-	tactical_map.cell_selected.connect(_on_map_cell_selected)
+	if not tactical_map.cell_selected.is_connected(
+		_on_map_cell_selected
+	):
+		tactical_map.cell_selected.connect(_on_map_cell_selected)
 
 	var members := squad_controller.get_members()
 
-	if not members.is_empty():
-		select_member(members[0])
+	if members.is_empty():
+		push_error("TacticalController: Squad is empty")
+		return
 
+	# Привязываем бойцов к карточкам интерфейса.
+	var container := get_node_or_null(
+		"../HBoxContainer/VBoxContainer2/VBoxContainer/CharacterBarContainer"
+	)
+
+	if container:
+		var bars: Array[CharacterBar] = []
+
+		for child in container.get_children():
+			if child is CharacterBar:
+				bars.append(child)
+
+		for i in range(bars.size()):
+			var bar := bars[i]
+
+			bar.tactical_controller = self
+
+			if i < members.size():
+				bar.set_member(members[i])
+			else:
+				bar.set_member(null)
+
+			register_character_bar(bar)
+
+	select_member(members[0])
 
 # --------------------------------------------------
 # MEMBER SELECTION

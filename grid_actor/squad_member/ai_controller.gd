@@ -117,27 +117,50 @@ func has_clear_shot(target: Enemy) -> bool:
 func execute_order() -> void:
 	var order := squad_controller.get_order(member)
 
-	# "hold" и отсутствие приказа: стоим на месте.
 	if order.get("type", "") != "move":
 		return
 
 	var movement_system := member.movement_system
-	var current_cell := movement_system.get_actor_cell(member)
-	var route: Array[Vector3i] = order["route"]
 
-	# Пропускаем уже пройденные клетки.
-	while order["route_index"] < route.size() and route[order["route_index"]] == current_cell:
-		squad_controller.advance_route(member)
-
-	if not squad_controller.has_order(member):
+	if movement_system == null:
 		return
 
-	var next_cell: Vector3i = route[order["route_index"]]
+	var current_cell := movement_system.get_actor_cell(member)
+
+	var route: Array[Vector3i] = order.get("route", [])
+	var route_index: int = order.get("route_index", 0)
+
+	# Пропускаем клетки, на которых боец уже находится.
+	while route_index < route.size() and route[route_index] == current_cell:
+		squad_controller.advance_route(member)
+
+		order = squad_controller.get_order(member)
+
+		if order.is_empty():
+			return
+
+		route = order.get("route", [])
+		route_index = order.get("route_index", 0)
+
+	if route_index >= route.size():
+		squad_controller.clear_order(member)
+		return
+
+	var next_cell := route[route_index]
 	var offset := next_cell - current_cell
 
-	# Маршрут устарел (например, бойца сдвинули вручную): строим заново.
-	if absi(offset.x) + absi(offset.y) + absi(offset.z) != 1:
-		var new_route := movement_system.find_path(current_cell, route.back())
+	# Проверяем, что следующая клетка действительно соседняя.
+	if (
+		absi(offset.x)
+		+ absi(offset.y)
+		+ absi(offset.z)
+	) != 1:
+		var destination = route.back()
+
+		var new_route := movement_system.find_path(
+			current_cell,
+			destination
+		)
 
 		if new_route.is_empty():
 			squad_controller.clear_order(member)
@@ -146,4 +169,6 @@ func execute_order() -> void:
 
 		return
 
+	# Если клетка временно занята, приказ сохраняется.
+	# ИИ попробует выполнить его на следующем тике.
 	member.request_move_to_cell(next_cell)

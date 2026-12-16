@@ -46,6 +46,9 @@ func _ready() -> void:
 	
 	mouse_filter = Control.MOUSE_FILTER_STOP
 
+	if nav_grid != null and squad_controller != null:
+		initialize(nav_grid, squad_controller)
+	
 	if nav_grid == null:
 		push_error("MiniMap: NavGrid is not assigned")
 		return
@@ -65,6 +68,36 @@ func _ready() -> void:
 			register_entity(enemy, ENEMY_COLOR)
 	
 	setup_cursor()
+
+func initialize(
+	logic_map: GridMap,
+	new_squad_controller: SquadController
+) -> void:
+	nav_grid = logic_map
+	squad_controller = new_squad_controller
+
+	if nav_grid == null or squad_controller == null:
+		push_error("TacticalMap: Initialization dependencies are missing")
+		return
+
+	if map_tiles == null:
+		push_error("TacticalMap: MapTiles is not assigned")
+		return
+
+	if not get_tree().node_added.is_connected(_on_tree_node_added):
+		get_tree().node_added.connect(_on_tree_node_added)
+
+	generate_map(logic_map)
+
+	if tile_cursor == null:
+		setup_cursor()
+
+	for member in squad_controller.get_members():
+		register_entity(member, BOT_COLOR)
+
+	for enemy in get_tree().get_nodes_in_group("enemies"):
+		if enemy is Node3D:
+			register_entity(enemy, ENEMY_COLOR)
 
 func _on_tree_node_added(node: Node) -> void:
 	if not node is GridActor:

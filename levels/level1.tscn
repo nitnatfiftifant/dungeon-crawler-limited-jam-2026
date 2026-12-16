@@ -10,6 +10,7 @@
 [ext_resource type="Script" uid="uid://dq6oxvle6vgvl" path="res://levels/squad_controller.gd" id="8_ls4ot"]
 [ext_resource type="PackedScene" uid="uid://b4rybmidlw7oe" path="res://grid_actor/enemy/enemy.tscn" id="9_tx362"]
 [ext_resource type="Script" uid="uid://bgaaveh2uyme5" path="res://enemy_spawner/enemy_spawner.gd" id="10_l7nqg"]
+[ext_resource type="PackedScene" uid="uid://cpmf0y2d03vyr" path="res://grid_actor/enemy/enemy_small_and_fast.tscn" id="11_yydhl"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bcxfj"]
 shading_mode = 0
@@ -5245,7 +5246,7 @@ max_health = 50
 [node name="EnemySpawner" type="Node3D" parent="Spawners" unique_id=1412106200 node_paths=PackedStringArray("movement_system", "squad_controller")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, -3)
 script = ExtResource("10_l7nqg")
-enemy_scene = ExtResource("9_tx362")
+enemy_scene = ExtResource("11_yydhl")
 movement_system = NodePath("../../Systems/MovementSystem")
 squad_controller = NodePath("../../Controllers/SquadController")
 spawn_limit = 0
@@ -5256,7 +5257,7 @@ metadata/_custom_type_script = "uid://bgaaveh2uyme5"
 [node name="EnemySpawner2" type="Node3D" parent="Spawners" unique_id=564280955 node_paths=PackedStringArray("movement_system", "squad_controller")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11, 0, 8)
 script = ExtResource("10_l7nqg")
-enemy_scene = ExtResource("9_tx362")
+enemy_scene = ExtResource("11_yydhl")
 movement_system = NodePath("../../Systems/MovementSystem")
 squad_controller = NodePath("../../Controllers/SquadController")
 spawn_limit = 0
@@ -5267,7 +5268,7 @@ metadata/_custom_type_script = "uid://bgaaveh2uyme5"
 [node name="EnemySpawner3" type="Node3D" parent="Spawners" unique_id=2082059278 node_paths=PackedStringArray("movement_system", "squad_controller")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 9)
 script = ExtResource("10_l7nqg")
-enemy_scene = ExtResource("9_tx362")
+enemy_scene = ExtResource("11_yydhl")
 movement_system = NodePath("../../Systems/MovementSystem")
 squad_controller = NodePath("../../Controllers/SquadController")
 spawn_limit = 0
@@ -5278,7 +5279,7 @@ metadata/_custom_type_script = "uid://bgaaveh2uyme5"
 [node name="EnemySpawner4" type="Node3D" parent="Spawners" unique_id=919962281 node_paths=PackedStringArray("movement_system", "squad_controller")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 19)
 script = ExtResource("10_l7nqg")
-enemy_scene = ExtResource("9_tx362")
+enemy_scene = ExtResource("11_yydhl")
 movement_system = NodePath("../../Systems/MovementSystem")
 squad_controller = NodePath("../../Controllers/SquadController")
 spawn_limit = 0

@@ -11,6 +11,9 @@ func _enter_tree() -> void:
 	_load_level()
 
 
+func _ready() -> void:
+	get_tree().paused = true
+
 
 func _load_level() -> void:
 	var gui := get_node_or_null(
@@ -97,8 +100,8 @@ func _load_level() -> void:
 	)
 
 	add_child(level_instance)
-
 	current_level = level_instance
+	call_deferred("_initialize_loaded_level_ui")
 
 
 
@@ -201,5 +204,47 @@ func _inject_level_dependencies(
 		)
 
 
-func _ready() -> void:
-	get_tree().paused = true
+func _initialize_loaded_level_ui() -> void:
+	if not is_instance_valid(current_level):
+		return
+
+	var gui := get_node_or_null(
+		"SubViewportContainer/SubViewport/GUI"
+	) as GUI
+
+	var movement_system := current_level.get_node_or_null(
+		"Systems/MovementSystem"
+	) as MovementSystem
+
+	var squad_controller := current_level.get_node_or_null(
+		"Controllers/SquadController"
+	) as SquadController
+
+	var player_controller := current_level.get_node_or_null(
+		"Controllers/PlayerController"
+	) as PlayerController
+
+	if gui == null:
+		push_error("Game: GUI not found during UI initialization")
+		return
+
+	if movement_system == null or squad_controller == null:
+		push_error("Game: Level dependencies are missing")
+		return
+
+	if player_controller == null:
+		push_error("Game: PlayerController is missing")
+		return
+
+	_inject_gui_dependencies(
+		gui,
+		movement_system,
+		squad_controller,
+		player_controller
+	)
+
+	gui.initialize_level_ui(
+		movement_system.nav_grid_map,
+		squad_controller,
+		player_controller
+	)

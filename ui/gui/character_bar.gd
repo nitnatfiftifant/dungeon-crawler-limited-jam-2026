@@ -22,11 +22,7 @@ func _ready() -> void:
 		tactical_controller.register_character_bar(self)
 
 	if is_instance_valid(member):
-		if not member.health_changed.is_connected(_on_health_changed):
-			member.health_changed.connect(_on_health_changed)
-
-		if not member.died.is_connected(_on_member_died):
-			member.died.connect(_on_member_died)
+		set_member(member)
 
 	update_display()
 
@@ -85,7 +81,12 @@ func update_display() -> void:
 
 func update_hp_display() -> void:
 	if not is_instance_valid(member):
+		hp_sprite.visible = false
+		no_signal_label.visible = false
 		return
+
+	hp_sprite.visible = true
+	no_signal_label.visible = not member.is_alive
 
 	if not member.is_alive:
 		hp_sprite.frame = 5
@@ -98,3 +99,26 @@ func update_hp_display() -> void:
 		0,
 		4
 	)
+
+func set_member(new_member: SquadMember) -> void:
+	if member == new_member:
+		update_display()
+		return
+
+	if is_instance_valid(member):
+		if member.health_changed.is_connected(_on_health_changed):
+			member.health_changed.disconnect(_on_health_changed)
+
+		if member.died.is_connected(_on_member_died):
+			member.died.disconnect(_on_member_died)
+
+	member = new_member
+
+	if is_instance_valid(member):
+		if not member.health_changed.is_connected(_on_health_changed):
+			member.health_changed.connect(_on_health_changed)
+
+		if not member.died.is_connected(_on_member_died):
+			member.died.connect(_on_member_died)
+
+	update_display()

@@ -55,7 +55,7 @@ muzzle = NodePath("Head/girl1/metarig/Skeleton3D/BoneAttachment3D/Marker3D")
 damage_shader = ExtResource("2_pxbhq")
 
 [node name="Head" type="Node3D" parent="." unique_id=404380765]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0.3)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0.3)
 
 [node name="SubViewport" type="SubViewport" parent="Head" unique_id=178107938]
 canvas_item_default_texture_filter = 0
@@ -64,11 +64,10 @@ size = Vector2i(320, 200)
 [node name="Camera3D" type="Camera3D" parent="Head/SubViewport" unique_id=1130093605]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.30294085, 0.2822175)
 environment = ExtResource("2_3v5uu")
-fov = 55.7
 size = 0.1
 
 [node name="girl1" parent="Head" unique_id=1538834154 instance=ExtResource("4_v6dxf")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, -1.2, -0.3)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, -1, -0.3)
 
 [node name="Skeleton3D" parent="Head/girl1/metarig" parent_id_path=PackedInt32Array(1538834154, 140228008) index="0" unique_id=399610130]
 bones/0/position = Vector3(-0.022479687, 1.311744, 0.11788137)
