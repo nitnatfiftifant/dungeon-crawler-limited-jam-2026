@@ -2,15 +2,12 @@
 
 [ext_resource type="Script" uid="uid://cudb7tvnn1ruc" path="res://game/game.gd" id="1_l1rk1"]
 [ext_resource type="PackedScene" uid="uid://bfu3y72icryfe" path="res://ui/main_menu/main_menu.tscn" id="2_h7iqs"]
+[ext_resource type="PackedScene" uid="uid://bh8v5s3wf3r7c" path="res://levels/level.tscn" id="2_u5opy"]
 [ext_resource type="PackedScene" uid="uid://c70ap0fwebkym" path="res://ui/pause_menu/pause_menu.tscn" id="3_4fuuu"]
 [ext_resource type="Shader" uid="uid://bv21sjwnv4u4j" path="res://assets/shader/color_quantization.gdshader" id="4_4fuuu"]
 [ext_resource type="PackedScene" uid="uid://nj3q8dftckpy" path="res://ui/gui/gui.tscn" id="4_dakft"]
 [ext_resource type="Texture2D" uid="uid://dv0cl6nb4qpte" path="res://assets/aap-64-1x.png" id="5_dxrkv"]
-[ext_resource type="PackedScene" uid="uid://dxop32rimshgf" path="res://levels/test_1.tscn" id="8_l8g03"]
 [ext_resource type="Script" uid="uid://xe62gbruomuo" path="res://game/simulation_manager.gd" id="8_y36n6"]
-
-[sub_resource type="ViewportTexture" id="ViewportTexture_xxic3"]
-viewport_path = NodePath("../../../Level/SquadMember/Head/SubViewport")
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_mv5pn"]
 shader = ExtResource("4_4fuuu")
@@ -19,124 +16,7 @@ shader_parameter/palette_size = 64
 
 [node name="Game" type="Node" unique_id=1541890289]
 script = ExtResource("1_l1rk1")
-
-[node name="Level" parent="." unique_id=1841874475 node_paths=PackedStringArray("gui") instance=ExtResource("8_l8g03")]
-gui = NodePath("../SubViewportContainer/SubViewport/GUI")
-
-[node name="NavGridMap" parent="Level" index="1" unique_id=2138690855]
-visible = false
-
-[node name="SquadMember2" parent="Level" index="4" unique_id=1965062692]
-camera_layer = 3
-
-[node name="SquadMember3" parent="Level" index="5" unique_id=720618946]
-camera_layer = 4
-
-[node name="SquadMember4" parent="Level" index="6" unique_id=92039277]
-camera_layer = 5
-
-[node name="Skeleton3D" parent="Level/SquadMember4/Head/girl1/metarig" parent_id_path=PackedInt32Array(1841874475, 92039277, 1538834154, 140228008) index="0" unique_id=399610130]
-bones/0/position = Vector3(-0.022479689, 1.4704142, -0.01301196)
-bones/1/position = Vector3(0.07554047, 0.51149565, 0.31967863)
-bones/2/position = Vector3(-0.07554047, 0.51149565, 0.31967863)
-bones/3/position = Vector3(0.12321932, 0.012872713, 0.13217327)
-bones/3/rotation = Quaternion(0.70708644, -2.3487031e-05, -2.348703e-05, 0.7071271)
-bones/4/rotation = Quaternion(1, -5.9437403e-16, -3.3215678e-05, -8.6697255e-05)
-bones/5/position = Vector3(-0.119435966, 0.012872713, 0.13217327)
-bones/5/rotation = Quaternion(0.70708644, 2.3487031e-05, 2.348703e-05, 0.7071271)
-bones/6/rotation = Quaternion(1, 5.9437403e-16, 3.3215678e-05, -8.6697255e-05)
-bones/7/position = Vector3(-6.694977e-24, 0.8324994, -0.042549316)
-bones/7/rotation = Quaternion(0.34853646, 0.055300694, 0.12580284, 0.9271666)
-bones/8/rotation = Quaternion(0.16272083, 0.851818, 0.23726365, -0.4377601)
-bones/10/rotation = Quaternion(-0.23536079, -0.03509967, -0.051023856, 0.9699329)
-bones/11/rotation = Quaternion(-0.2556433, -0.0079200845, -0.045929242, 0.96564716)
-bones/12/rotation = Quaternion(-0.08169582, 0.008631725, -0.029039841, 0.99619675)
-bones/13/rotation = Quaternion(0.029572755, 0.6807514, 0.7221557, -0.11913907)
-bones/14/rotation = Quaternion(-0.02719504, 0.68095684, 0.7219226, 0.11994202)
-bones/16/rotation = Quaternion(0.055324763, 0.55245745, -0.19332367, 0.8089228)
-bones/17/rotation = Quaternion(0.25601822, -0.22199742, 0.6969424, 0.63201517)
-bones/18/rotation = Quaternion(0.053404894, -0.71632844, 0.08023329, 0.69107467)
-bones/20/rotation = Quaternion(-0.54236037, -0.11846494, 0.0148293525, 0.83161974)
-bones/21/rotation = Quaternion(-0.69741005, 0.017057117, 0.005760935, 0.7164462)
-bones/22/rotation = Quaternion(-0.51296717, -0.01627725, -0.008496307, 0.8582119)
-bones/23/position = Vector3(-0.00414303, 0.03596654, -0.0369077)
-bones/23/rotation = Quaternion(0.47646695, 0.47745812, -0.48572925, 0.5559498)
-bones/28/rotation = Quaternion(-0.5890077, -0.09141065, 0.00015377253, 0.80294085)
-bones/29/rotation = Quaternion(-0.5847059, -0.0030225576, -0.0021220997, 0.811237)
-bones/30/rotation = Quaternion(-0.5892216, 0.004493254, 0.0032736221, 0.8079524)
-bones/32/rotation = Quaternion(-0.5759372, -0.036258582, -0.0011038593, 0.81668866)
-bones/33/rotation = Quaternion(-0.5893689, 0.0017464751, 0.0023044923, 0.807859)
-bones/34/rotation = Quaternion(-0.58890307, 0.0013103744, 0.0009189888, 0.808202)
-bones/36/rotation = Quaternion(-0.57828236, 0.045773577, -0.0015040468, 0.8145502)
-bones/37/rotation = Quaternion(-0.5830103, -0.038284972, -0.00018475205, 0.81156224)
-bones/38/rotation = Quaternion(-0.5889836, 0.004048742, 0.0029058878, 0.8081296)
-bones/40/rotation = Quaternion(-0.176369, -0.61305815, 0.60541916, 0.47594264)
-bones/41/rotation = Quaternion(-0.0033709866, -0.053850904, 0.00017674966, 0.9985433)
-bones/42/rotation = Quaternion(0.00043985143, 0.012070219, 0.0014714965, 0.99992603)
-bones/44/rotation = Quaternion(0.049532022, 0.08716555, -0.08158502, 0.9916111)
-bones/45/rotation = Quaternion(-0.14360201, -0.017187925, 0.005356395, 0.9894718)
-bones/46/rotation = Quaternion(0.08893985, 0.018164476, -0.0026847075, 0.9958677)
-bones/47/rotation = Quaternion(0.10019742, -0.52732056, 0.17887469, 0.82455885)
-bones/48/rotation = Quaternion(-0.17050524, -0.15553674, 0.020172155, 0.9727947)
-bones/49/rotation = Quaternion(0.034507982, 0.0046827532, -0.007962326, 0.99936175)
-bones/51/rotation = Quaternion(-0.0050655594, 0.07389017, -0.053816848, 0.9958004)
-bones/52/rotation = Quaternion(0.0032887983, 0.0036931213, -5.801542e-05, 0.9999878)
-bones/53/rotation = Quaternion(-0.0022951206, -0.0055588204, -1.0255895e-05, 0.99998194)
-bones/55/rotation = Quaternion(0.013587645, 0.029993512, -0.020404097, 0.99924946)
-bones/56/rotation = Quaternion(-0.002469085, -0.0027665582, -0.0008393024, 0.9999928)
-bones/57/rotation = Quaternion(-0.0018907493, -0.0015997863, 2.5839845e-05, 0.999997)
-bones/59/rotation = Quaternion(0.010433577, -0.036161363, 0.028103389, 0.99889624)
-bones/60/rotation = Quaternion(0.0048521482, 0.031093579, -0.02233811, 0.99925506)
-bones/61/rotation = Quaternion(-0.001998175, -0.004983064, 2.6260273e-05, 0.9999856)
-bones/62/rotation = Quaternion(0.24948056, 0.00757124, -0.014433511, 0.96824265)
-bones/63/rotation = Quaternion(0.10610588, 0.0011875111, -0.013843193, 0.9942578)
-bones/64/rotation = Quaternion(-0.06406149, -0.00039664606, -0.011892681, 0.99787503)
-bones/65/position = Vector3(0.06901448, 0.0366658, 0.08139709)
-bones/65/rotation = Quaternion(-0.05135408, 0.30700898, 0.9427153, 0.119983725)
-bones/66/rotation = Quaternion(-0.0125396345, 0.03987497, 0.058236532, 0.99742734)
-bones/67/rotation = Quaternion(0.4743727, 0.020331733, 0.007314237, 0.88005894)
-bones/69/rotation = Quaternion(0.34537348, 0.009125668, -0.025623625, 0.9380711)
-bones/70/position = Vector3(-0.07128486, 0.078004315, 0.06917846)
-bones/70/rotation = Quaternion(-0.051353946, 0.30700895, 0.9427153, 0.1199838)
-bones/71/rotation = Quaternion(-0.036530465, -0.025063168, -0.07845577, 0.99593276)
-bones/72/rotation = Quaternion(0.48413095, -0.020039376, -0.0071570366, 0.8747369)
-bones/74/rotation = Quaternion(0.35052398, -0.00894983, 0.025578644, 0.93616164)
-
-[node name="Enemy" parent="Level/Enemies" parent_id_path=PackedInt32Array(1841874475, 956352993) index="0" unique_id=1023231518 node_paths=PackedStringArray("squad_controller")]
-squad_controller = NodePath("../../Controllers/SquadController")
-
-[node name="Enemy2" parent="Level/Enemies" parent_id_path=PackedInt32Array(1841874475, 956352993) index="1" unique_id=296216684 node_paths=PackedStringArray("squad_controller")]
-squad_controller = NodePath("../../Controllers/SquadController")
-
-[node name="Enemy3" parent="Level/Enemies" parent_id_path=PackedInt32Array(1841874475, 956352993) index="2" unique_id=113719104 node_paths=PackedStringArray("squad_controller")]
-squad_controller = NodePath("../../Controllers/SquadController")
-
-[node name="Enemy4" parent="Level/Enemies" parent_id_path=PackedInt32Array(1841874475, 956352993) index="3" unique_id=1038083784 node_paths=PackedStringArray("squad_controller")]
-squad_controller = NodePath("../../Controllers/SquadController")
-
-[node name="EnemySpawner" parent="Level/Spawners" parent_id_path=PackedInt32Array(1841874475, 2001925371) index="0" unique_id=1412106200 node_paths=PackedStringArray("simulation_manager")]
-simulation_manager = NodePath("../../../SimulationManager")
-
-[node name="EnemySpawner6" parent="Level/Spawners" parent_id_path=PackedInt32Array(1841874475, 2001925371) index="1" unique_id=1248823242 node_paths=PackedStringArray("simulation_manager")]
-simulation_manager = NodePath("../../../SimulationManager")
-
-[node name="EnemySpawner2" parent="Level/Spawners" parent_id_path=PackedInt32Array(1841874475, 2001925371) index="2" unique_id=191239471 node_paths=PackedStringArray("simulation_manager")]
-simulation_manager = NodePath("../../../SimulationManager")
-
-[node name="EnemySpawner7" parent="Level/Spawners" parent_id_path=PackedInt32Array(1841874475, 2001925371) index="3" unique_id=787642712 node_paths=PackedStringArray("simulation_manager")]
-simulation_manager = NodePath("../../../SimulationManager")
-
-[node name="EnemySpawner3" parent="Level/Spawners" parent_id_path=PackedInt32Array(1841874475, 2001925371) index="4" unique_id=19312602 node_paths=PackedStringArray("simulation_manager")]
-simulation_manager = NodePath("../../../SimulationManager")
-
-[node name="EnemySpawner8" parent="Level/Spawners" parent_id_path=PackedInt32Array(1841874475, 2001925371) index="5" unique_id=1830325889 node_paths=PackedStringArray("simulation_manager")]
-simulation_manager = NodePath("../../../SimulationManager")
-
-[node name="EnemySpawner4" parent="Level/Spawners" parent_id_path=PackedInt32Array(1841874475, 2001925371) index="6" unique_id=1022909596 node_paths=PackedStringArray("simulation_manager")]
-simulation_manager = NodePath("../../../SimulationManager")
-
-[node name="EnemySpawner5" parent="Level/Spawners" parent_id_path=PackedInt32Array(1841874475, 2001925371) index="7" unique_id=1962612462 node_paths=PackedStringArray("simulation_manager")]
-simulation_manager = NodePath("../../../SimulationManager")
+level_scene = ExtResource("2_u5opy")
 
 [node name="SubViewportContainer" type="SubViewportContainer" parent="." unique_id=1481735985]
 process_mode = 3
@@ -161,41 +41,9 @@ audio_listener_enable_3d = true
 size = Vector2i(400, 225)
 render_target_update_mode = 4
 
-[node name="GUI" parent="SubViewportContainer/SubViewport" unique_id=1324533605 instance=ExtResource("4_dakft")]
-
-[node name="TextureRect" parent="SubViewportContainer/SubViewport/GUI" index="0" unique_id=2055299663]
-mouse_filter = 2
-
-[node name="SquadCameraUI" parent="SubViewportContainer/SubViewport/GUI" index="1" unique_id=2090349778 node_paths=PackedStringArray("squad_controller", "player_controller")]
-squad_controller = NodePath("../../../../Level/Controllers/SquadController")
-player_controller = NodePath("../../../../Level/Controllers/PlayerController")
-
-[node name="MainCameraTexture" parent="SubViewportContainer/SubViewport/GUI/SquadCameraUI/PanelContainer/NinePatchRect" parent_id_path=PackedInt32Array(1324533605, 448787136) index="0" unique_id=1842769230]
-texture = SubResource("ViewportTexture_xxic3")
-
-[node name="MiniMapSubViewportContainer" parent="SubViewportContainer/SubViewport/GUI/PanelContainer2/NinePatchRect" parent_id_path=PackedInt32Array(1324533605, 1551790) index="1" unique_id=947282767 node_paths=PackedStringArray("nav_grid", "squad_controller")]
-nav_grid = NodePath("../../../../../../Level/NavGridMap")
-squad_controller = NodePath("../../../../../../Level/Controllers/SquadController")
-
-[node name="TacticalMapSubViewportContainer" parent="SubViewportContainer/SubViewport/GUI/PanelContainer/TacticalPanel/HBoxContainer/NinePatchRect2" parent_id_path=PackedInt32Array(1324533605, 2113411765) index="0" unique_id=1158960877 node_paths=PackedStringArray("nav_grid", "squad_controller")]
-nav_grid = NodePath("../../../../../../../../Level/NavGridMap")
-squad_controller = NodePath("../../../../../../../../Level/Controllers/SquadController")
-
-[node name="CharacterBar" parent="SubViewportContainer/SubViewport/GUI/PanelContainer/TacticalPanel/HBoxContainer/VBoxContainer2/VBoxContainer/CharacterBarContainer" parent_id_path=PackedInt32Array(1324533605, 1215161631) index="0" unique_id=1680343529 node_paths=PackedStringArray("member")]
-member = NodePath("../../../../../../../../../../Level/SquadMember")
-
-[node name="CharacterBar2" parent="SubViewportContainer/SubViewport/GUI/PanelContainer/TacticalPanel/HBoxContainer/VBoxContainer2/VBoxContainer/CharacterBarContainer" parent_id_path=PackedInt32Array(1324533605, 1215161631) index="1" unique_id=313167739 node_paths=PackedStringArray("member")]
-member = NodePath("../../../../../../../../../../Level/SquadMember2")
-
-[node name="CharacterBar3" parent="SubViewportContainer/SubViewport/GUI/PanelContainer/TacticalPanel/HBoxContainer/VBoxContainer2/VBoxContainer/CharacterBarContainer" parent_id_path=PackedInt32Array(1324533605, 1215161631) index="2" unique_id=822406054 node_paths=PackedStringArray("member")]
-member = NodePath("../../../../../../../../../../Level/SquadMember3")
-
-[node name="CharacterBar4" parent="SubViewportContainer/SubViewport/GUI/PanelContainer/TacticalPanel/HBoxContainer/VBoxContainer2/VBoxContainer/CharacterBarContainer" parent_id_path=PackedInt32Array(1324533605, 1215161631) index="3" unique_id=1895970504 node_paths=PackedStringArray("member")]
-member = NodePath("../../../../../../../../../../Level/SquadMember4")
-
-[node name="TacticalController" parent="SubViewportContainer/SubViewport/GUI/PanelContainer/TacticalPanel" parent_id_path=PackedInt32Array(1324533605, 448479192) index="1" unique_id=815619787 node_paths=PackedStringArray("squad_controller", "player_controller")]
-squad_controller = NodePath("../../../../../../Level/Controllers/SquadController")
-player_controller = NodePath("../../../../../../Level/Controllers/PlayerController")
+[node name="GUI" parent="SubViewportContainer/SubViewport" unique_id=1324533605 node_paths=PackedStringArray("map_tiles", "tactical_map") instance=ExtResource("4_dakft")]
+map_tiles = NodePath("")
+tactical_map = NodePath("")
 
 [node name="PauseMenu" parent="SubViewportContainer/SubViewport" unique_id=1749787276 instance=ExtResource("3_4fuuu")]
 visible = false
@@ -214,14 +62,3 @@ metadata/_edit_lock_ = true
 
 [node name="SimulationManager" type="Node" parent="." unique_id=1734126535]
 script = ExtResource("8_y36n6")
-
-[editable path="Level"]
-[editable path="Level/SquadMember"]
-[editable path="Level/SquadMember/Head/girl1"]
-[editable path="Level/SquadMember2"]
-[editable path="Level/SquadMember2/Head/girl1"]
-[editable path="Level/SquadMember3"]
-[editable path="Level/SquadMember3/Head/girl1"]
-[editable path="Level/SquadMember4"]
-[editable path="Level/SquadMember4/Head/girl1"]
-[editable path="SubViewportContainer/SubViewport/GUI"]

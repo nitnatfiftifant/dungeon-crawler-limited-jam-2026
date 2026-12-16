@@ -1,9 +1,8 @@
-
 extends Node
 class_name Game
 
 
-@export var level_scene: PackedScene = preload("res://levels/test_1.tscn")
+@export var level_scene: PackedScene
 
 var current_level: Level
 
