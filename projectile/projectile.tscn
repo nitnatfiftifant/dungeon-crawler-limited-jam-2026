@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://b15hot3cduopu"]
+
+[ext_resource type="Script" uid="uid://c73i3trr6nis2" path="res://projectile/projectile.gd" id="1_6aa83"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6aa83"]
+shading_mode = 0
+albedo_color = Color(0, 1, 0.9666667, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_ml5en"]
+radius = 0.125
+height = 0.25
+
+[node name="Projectile" type="Node3D" unique_id=56553531]
+script = ExtResource("1_6aa83")
+
+[node name="Visual" type="Node3D" parent="." unique_id=217298837]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Visual" unique_id=1706343648]
+material_override = SubResource("StandardMaterial3D_6aa83")
+mesh = SubResource("SphereMesh_ml5en")

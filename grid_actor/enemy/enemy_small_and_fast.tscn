@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://cpmf0y2d03vyr"]
+
+[ext_resource type="Script" uid="uid://k30g260niim0" path="res://grid_actor/enemy/enemy.gd" id="1_33nvw"]
+[ext_resource type="Shader" uid="uid://xqxnmvuueu6n" path="res://assets/shader/character_damage.gdshader" id="2_tpbu5"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_md5e7"]
+albedo_color = Color(1, 0, 0, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_mv5pn"]
+material = SubResource("StandardMaterial3D_md5e7")
+radius = 0.13
+height = 1.095
+
+[node name="Enemy" type="Node3D" unique_id=1023231518]
+script = ExtResource("1_33nvw")
+require_visibility_to_acquire_target = false
+retarget_each_tick = true
+attack_damage = 10
+max_health = 20
+travel_time = 0.6
+damage_shader = ExtResource("2_tpbu5")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1755069028]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, -0.5, 0)
+mesh = SubResource("CapsuleMesh_mv5pn")

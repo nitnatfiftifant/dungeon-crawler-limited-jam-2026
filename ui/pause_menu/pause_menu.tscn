@@ -1,0 +1,132 @@
+[gd_scene format=3 uid="uid://c70ap0fwebkym"]
+
+[ext_resource type="Script" uid="uid://bq3xvkt4gpi8f" path="res://ui/pause_menu/pause_menu.gd" id="1_mnjdh"]
+
+[node name="PauseMenu" type="Control" unique_id=1191053449]
+process_mode = 2
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_mnjdh")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1809479139]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Label" type="Label" parent="." unique_id=1381648881]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_right = 20.0
+offset_bottom = 23.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 34
+text = "Pause"
+
+[node name="ContinueButton" type="Button" parent="." unique_id=2004894342]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -46.0
+offset_top = -38.0
+offset_right = 46.0
+offset_bottom = -3.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 19
+text = "Continue"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1790254945]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -202.0
+offset_top = -92.0
+offset_right = 202.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="MouseControl" type="HBoxContainer" parent="VBoxContainer" unique_id=770906141]
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="OptionLabel" type="Label" parent="VBoxContainer/MouseControl" unique_id=1145158643]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Mouse :"
+vertical_alignment = 1
+
+[node name="MouseSlider" type="HSlider" parent="VBoxContainer/MouseControl" unique_id=394247596]
+custom_minimum_size = Vector2(128, 0)
+layout_mode = 2
+size_flags_vertical = 4
+min_value = 0.25
+max_value = 2.0
+step = 0.05
+value = 1.0
+tick_count = 8
+ticks_on_borders = true
+
+[node name="AudioControl" type="HBoxContainer" parent="VBoxContainer" unique_id=727368500]
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="OptionLabel" type="Label" parent="VBoxContainer/AudioControl" unique_id=423075735]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Audio   :"
+vertical_alignment = 1
+
+[node name="AudioSlider" type="HSlider" parent="VBoxContainer/AudioControl" unique_id=2052506049]
+custom_minimum_size = Vector2(128, 0)
+layout_mode = 2
+size_flags_vertical = 4
+min_value = 0.25
+max_value = 2.0
+step = 0.05
+value = 1.0
+tick_count = 8
+ticks_on_borders = true
+
+[node name="MusicControl" type="HBoxContainer" parent="VBoxContainer" unique_id=337361501]
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="OptionLabel" type="Label" parent="VBoxContainer/MusicControl" unique_id=542539668]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Music   :"
+vertical_alignment = 1
+
+[node name="MusicSlider" type="HSlider" parent="VBoxContainer/MusicControl" unique_id=1430982664]
+custom_minimum_size = Vector2(128, 0)
+layout_mode = 2
+size_flags_vertical = 4
+min_value = 0.25
+max_value = 2.0
+step = 0.05
+value = 1.0
+tick_count = 8
+ticks_on_borders = true
+
+[connection signal="pressed" from="ContinueButton" to="." method="_on_continue_button_pressed"]

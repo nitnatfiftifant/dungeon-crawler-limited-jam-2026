@@ -1,0 +1,9 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://b4fg5jskh0dhj"]
+
+[ext_resource type="Shader" uid="uid://xwbitselornw" path="res://assets/shader/camera_dead.gdshader" id="1_bxkqk"]
+
+[resource]
+shader = ExtResource("1_bxkqk")
+shader_parameter/noise_strength = 1.0
+shader_parameter/scanline_strength = 0.25
+shader_parameter/block_size = 3.0

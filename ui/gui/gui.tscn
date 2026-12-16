@@ -1,0 +1,795 @@
+[gd_scene format=3 uid="uid://nj3q8dftckpy"]
+
+[ext_resource type="Script" uid="uid://cw331x4qibfoj" path="res://ui/gui/gui.gd" id="1_cfaa4"]
+[ext_resource type="PackedScene" uid="uid://ckkxll0lgmdik" path="res://map_tiles/map_tiles.tscn" id="3_alu6u"]
+[ext_resource type="Script" uid="uid://db50xutsaaiv5" path="res://ui/gui/mini_map_viewport.gd" id="3_xxic3"]
+[ext_resource type="Texture2D" uid="uid://dnduj4y2lbqfq" path="res://assets/Border All 15.png" id="5_m3amx"]
+[ext_resource type="Material" uid="uid://b4fg5jskh0dhj" path="res://assets/shader/camera_dead.tres" id="6_0pide"]
+[ext_resource type="Script" uid="uid://dloo30541gfkj" path="res://ui/gui/tactical_map_sub_viewport_container.gd" id="6_a3trq"]
+[ext_resource type="Script" uid="uid://mm51sjmawjmc" path="res://ui/gui/squad_camera_ui.gd" id="6_a8cli"]
+[ext_resource type="PackedScene" uid="uid://hnm2nsim75i1" path="res://ui/gui/character_bar/character_bar.tscn" id="6_pghxv"]
+[ext_resource type="Script" uid="uid://8vt3vta33c1g" path="res://ui/gui/tactical_controller.gd" id="7_a8cli"]
+[ext_resource type="Texture2D" uid="uid://bo0pj1up1cg6m" path="res://assets/tileset_indicators.png" id="8_ljgfx"]
+[ext_resource type="Texture2D" uid="uid://dv34a377iklla" path="res://assets/05.png" id="11_53n5j"]
+
+[sub_resource type="Gradient" id="Gradient_qf6n1"]
+interpolation_color_space = 2
+offsets = PackedFloat32Array(0, 0.47301587, 1)
+colors = PackedColorArray(0.16632152, 0.20302218, 0, 1, 0.46, 0.1426, 0.1426, 1, 0, 0.5038386, 0.94486284, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_53n5j"]
+frequency = 0.04
+domain_warp_enabled = true
+domain_warp_type = 2
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_j8tme"]
+width = 300
+height = 225
+noise = SubResource("FastNoiseLite_53n5j")
+color_ramp = SubResource("Gradient_qf6n1")
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_53n5j"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_xxic3"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_l8g03"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_0pide"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ljgfx"]
+atlas = ExtResource("8_ljgfx")
+region = Rect2(0, 48, 16, 16)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_0pide"]
+texture = ExtResource("8_ljgfx")
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+3:1/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_mv5pn"]
+sources/0 = SubResource("TileSetAtlasSource_0pide")
+
+[node name="GUI" type="Control" unique_id=1324533605 node_paths=PackedStringArray("map_tiles", "tactical_map")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+focus_behavior_recursive = 1
+mouse_filter = 2
+script = ExtResource("1_cfaa4")
+map_tiles = NodePath("PanelContainer2/NinePatchRect/MiniMapSubViewportContainer/SubViewport/MapTiles")
+tactical_map = NodePath("PanelContainer/TacticalPanel/HBoxContainer/NinePatchRect2/TacticalMapSubViewportContainer")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=2055299663]
+layout_mode = 0
+offset_right = 400.0
+offset_bottom = 225.0
+texture = SubResource("NoiseTexture2D_j8tme")
+
+[node name="SquadCameraUI" type="Control" parent="." unique_id=2090349778]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("6_a8cli")
+dead_camera_material = ExtResource("6_0pide")
+
+[node name="PanelContainer" type="PanelContainer" parent="SquadCameraUI" unique_id=1698900094]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 3.0
+offset_top = -109.0
+offset_right = 320.0
+offset_bottom = 109.0
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_53n5j")
+
+[node name="NinePatchRect" type="NinePatchRect" parent="SquadCameraUI/PanelContainer" unique_id=448787136]
+self_modulate = Color(0, 0.627451, 0.6627451, 1)
+layout_mode = 2
+texture = ExtResource("5_m3amx")
+draw_center = false
+region_rect = Rect2(128, 256, 64, 64)
+patch_margin_left = 16
+patch_margin_top = 16
+patch_margin_right = 16
+patch_margin_bottom = 16
+
+[node name="MainCameraTexture" type="TextureRect" parent="SquadCameraUI/PanelContainer/NinePatchRect" unique_id=1842769230]
+unique_name_in_owner = true
+show_behind_parent = true
+custom_maximum_size = Vector2(310, -1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 5.0
+offset_top = 5.5
+offset_right = -6.0
+offset_bottom = -5.5
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 17
+size_flags_vertical = 17
+stretch_mode = 6
+
+[node name="CameraLabel1" type="Label" parent="SquadCameraUI/PanelContainer/NinePatchRect/MainCameraTexture" unique_id=1323620457]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -72.0
+offset_right = -14.0
+offset_bottom = 15.0
+grow_horizontal = 0
+theme_override_font_sizes/font_size = 12
+text = "Camera 1"
+horizontal_alignment = 1
+
+[node name="NoSignalLabel1" type="Label" parent="SquadCameraUI/PanelContainer/NinePatchRect/MainCameraTexture" unique_id=1966805984]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -34.5
+offset_top = -10.0
+offset_right = 34.5
+offset_bottom = 10.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 36
+text = "No signal"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="SquadCameraUI" unique_id=781489762]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -68.0
+offset_top = 4.0
+offset_right = -4.0
+offset_bottom = 194.0
+grow_horizontal = 0
+size_flags_horizontal = 8
+size_flags_vertical = 8
+theme_override_constants/separation = 0
+alignment = 1
+
+[node name="NinePatchRect" type="NinePatchRect" parent="SquadCameraUI/VBoxContainer" unique_id=1038738901]
+self_modulate = Color(0, 0.627451, 0.6627451, 1)
+custom_minimum_size = Vector2(64, 48)
+layout_mode = 2
+size_flags_horizontal = 17
+texture = ExtResource("5_m3amx")
+draw_center = false
+region_rect = Rect2(128, 256, 64, 64)
+patch_margin_left = 16
+patch_margin_top = 16
+patch_margin_right = 16
+patch_margin_bottom = 16
+
+[node name="CameraTexture2" type="TextureRect" parent="SquadCameraUI/VBoxContainer/NinePatchRect" unique_id=343461568]
+unique_name_in_owner = true
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 2.0
+offset_top = 2.0
+offset_right = -2.0
+offset_bottom = -2.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 17
+size_flags_vertical = 17
+expand_mode = 1
+stretch_mode = 6
+
+[node name="CameraLabel2" type="Label" parent="SquadCameraUI/VBoxContainer/NinePatchRect/CameraTexture2" unique_id=482521154]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -26.0
+offset_top = -16.0
+offset_right = 26.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 8
+text = "Camera 2"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SelectBot1" type="Button" parent="SquadCameraUI/VBoxContainer/NinePatchRect/CameraTexture2" unique_id=135896540]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/normal = SubResource("StyleBoxEmpty_xxic3")
+
+[node name="NoSignalLabel2" type="Label" parent="SquadCameraUI/VBoxContainer/NinePatchRect/CameraTexture2" unique_id=1747635434]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -15.0
+offset_top = -4.5
+offset_right = 15.0
+offset_bottom = 4.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 7
+text = "No signal"
+horizontal_alignment = 1
+
+[node name="NinePatchRect2" type="NinePatchRect" parent="SquadCameraUI/VBoxContainer" unique_id=1322971715]
+self_modulate = Color(0, 0.627451, 0.6627451, 1)
+custom_minimum_size = Vector2(64, 48)
+layout_mode = 2
+texture = ExtResource("5_m3amx")
+draw_center = false
+region_rect = Rect2(128, 256, 64, 64)
+patch_margin_left = 16
+patch_margin_top = 16
+patch_margin_right = 16
+patch_margin_bottom = 16
+
+[node name="CameraTexture3" type="TextureRect" parent="SquadCameraUI/VBoxContainer/NinePatchRect2" unique_id=1519438601]
+unique_name_in_owner = true
+show_behind_parent = true
+custom_maximum_size = Vector2(-1, 61)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 2.0
+offset_top = 2.0
+offset_right = -2.0
+offset_bottom = -2.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 17
+size_flags_vertical = 17
+expand_mode = 1
+stretch_mode = 6
+
+[node name="CameraLabel3" type="Label" parent="SquadCameraUI/VBoxContainer/NinePatchRect2/CameraTexture3" unique_id=1300817483]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -26.0
+offset_top = -16.0
+offset_right = 26.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 8
+text = "Camera 3"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SelectBot2" type="Button" parent="SquadCameraUI/VBoxContainer/NinePatchRect2/CameraTexture3" unique_id=1735150194]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/normal = SubResource("StyleBoxEmpty_xxic3")
+
+[node name="NoSignalLabel3" type="Label" parent="SquadCameraUI/VBoxContainer/NinePatchRect2/CameraTexture3" unique_id=1887944201]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -15.0
+offset_top = -4.5
+offset_right = 15.0
+offset_bottom = 4.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 7
+text = "No signal"
+horizontal_alignment = 1
+
+[node name="NinePatchRect3" type="NinePatchRect" parent="SquadCameraUI/VBoxContainer" unique_id=2138359533]
+self_modulate = Color(0, 0.627451, 0.6627451, 1)
+custom_minimum_size = Vector2(64, 48)
+layout_mode = 2
+texture = ExtResource("5_m3amx")
+draw_center = false
+region_rect = Rect2(128, 256, 64, 64)
+patch_margin_left = 16
+patch_margin_top = 16
+patch_margin_right = 16
+patch_margin_bottom = 16
+
+[node name="CameraTexture4" type="TextureRect" parent="SquadCameraUI/VBoxContainer/NinePatchRect3" unique_id=219626745]
+unique_name_in_owner = true
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 2.0
+offset_top = 2.0
+offset_right = -2.0
+offset_bottom = -2.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 20
+size_flags_vertical = 17
+expand_mode = 1
+stretch_mode = 6
+
+[node name="CameraLabel4" type="Label" parent="SquadCameraUI/VBoxContainer/NinePatchRect3/CameraTexture4" unique_id=1793956443]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -26.5
+offset_top = -16.0
+offset_right = 26.5
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 8
+text = "Camera 4"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SelectBot3" type="Button" parent="SquadCameraUI/VBoxContainer/NinePatchRect3/CameraTexture4" unique_id=267306610]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/normal = SubResource("StyleBoxEmpty_xxic3")
+
+[node name="NoSignalLabel4" type="Label" parent="SquadCameraUI/VBoxContainer/NinePatchRect3" unique_id=903851810]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -15.0
+offset_top = -4.5
+offset_right = 15.0
+offset_bottom = 4.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 7
+text = "No signal"
+horizontal_alignment = 1
+
+[node name="PauseButton" type="Button" parent="SquadCameraUI/VBoxContainer" unique_id=814394846]
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "Freeze"
+flat = true
+
+[node name="NinePatchRect2" type="NinePatchRect" parent="SquadCameraUI/VBoxContainer/PauseButton" unique_id=599276896]
+self_modulate = Color(0, 0.627451, 0.6627451, 1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("5_m3amx")
+draw_center = false
+region_rect = Rect2(128, 256, 64, 64)
+patch_margin_left = 12
+patch_margin_top = 12
+patch_margin_right = 12
+patch_margin_bottom = 12
+
+[node name="NinePatchRect4" type="NinePatchRect" parent="SquadCameraUI/VBoxContainer" unique_id=80083724]
+self_modulate = Color(0, 0.627451, 0.6627451, 1)
+layout_mode = 2
+texture = ExtResource("5_m3amx")
+draw_center = false
+region_rect = Rect2(128, 256, 64, 64)
+patch_margin_left = 12
+patch_margin_top = 12
+patch_margin_right = 12
+patch_margin_bottom = 12
+
+[node name="MapOpenButton" type="Button" parent="SquadCameraUI/VBoxContainer/NinePatchRect4" unique_id=189214538]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 10
+text = "Map"
+flat = true
+
+[node name="PanelContainer2" type="PanelContainer" parent="." unique_id=1551354975]
+layout_mode = 1
+offset_right = 70.0
+offset_bottom = 72.0
+theme_override_styles/panel = SubResource("StyleBoxEmpty_l8g03")
+
+[node name="NinePatchRect" type="NinePatchRect" parent="PanelContainer2" unique_id=1551790]
+self_modulate = Color(0, 0.627451, 0.6627451, 1)
+custom_minimum_size = Vector2(53, 53)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("5_m3amx")
+draw_center = false
+region_rect = Rect2(128, 256, 64, 64)
+patch_margin_left = 16
+patch_margin_top = 16
+patch_margin_right = 16
+patch_margin_bottom = 16
+
+[node name="ColorRect" type="ColorRect" parent="PanelContainer2/NinePatchRect" unique_id=205177451]
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 4.0
+offset_top = 3.0
+offset_right = -3.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="MiniMapSubViewportContainer" type="SubViewportContainer" parent="PanelContainer2/NinePatchRect" unique_id=947282767 node_paths=PackedStringArray("map_tiles", "minimap_camera")]
+show_behind_parent = true
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -25.0
+offset_top = -25.0
+offset_right = 25.0
+offset_bottom = 25.0
+grow_horizontal = 2
+grow_vertical = 2
+stretch = true
+mouse_target = true
+script = ExtResource("3_xxic3")
+map_tiles = NodePath("SubViewport/MapTiles")
+minimap_camera = NodePath("SubViewport/CameraMiniMap")
+
+[node name="SubViewport" type="SubViewport" parent="PanelContainer2/NinePatchRect/MiniMapSubViewportContainer" unique_id=2120461437]
+disable_3d = true
+transparent_bg = true
+handle_input_locally = false
+canvas_item_default_texture_filter = 0
+size = Vector2i(50, 50)
+render_target_update_mode = 4
+
+[node name="CameraMiniMap" type="Camera2D" parent="PanelContainer2/NinePatchRect/MiniMapSubViewportContainer/SubViewport" unique_id=756555502]
+zoom = Vector2(0.5, 0.5)
+
+[node name="MapTiles" parent="PanelContainer2/NinePatchRect/MiniMapSubViewportContainer/SubViewport" unique_id=330482961 instance=ExtResource("3_alu6u")]
+unique_name_in_owner = true
+
+[node name="HPCamera1" type="Sprite2D" parent="." unique_id=1042519908]
+unique_name_in_owner = true
+position = Vector2(306, 43.999996)
+rotation = -1.5707964
+scale = Vector2(1.1100498, 1.2764033)
+texture = ExtResource("11_53n5j")
+hframes = 6
+region_enabled = true
+region_rect = Rect2(0, 16, 288, 16)
+
+[node name="HPCamera2" type="Sprite2D" parent="." unique_id=14759481]
+unique_name_in_owner = true
+position = Vector2(326, 27.977974)
+rotation = -1.5707964
+scale = Vector2(0.9590464, 1.2764033)
+texture = ExtResource("11_53n5j")
+hframes = 6
+region_enabled = true
+region_rect = Rect2(0, 16, 288, 16)
+
+[node name="HPCamera3" type="Sprite2D" parent="." unique_id=1306379756]
+unique_name_in_owner = true
+position = Vector2(326, 75.81387)
+rotation = -1.5707964
+scale = Vector2(0.95113814, 1.2764033)
+texture = ExtResource("11_53n5j")
+hframes = 6
+region_enabled = true
+region_rect = Rect2(0, 16, 288, 16)
+
+[node name="HPCamera4" type="Sprite2D" parent="." unique_id=477298734]
+unique_name_in_owner = true
+position = Vector2(326, 123.77573)
+rotation = -1.5707964
+scale = Vector2(0.95272744, 1.2764033)
+texture = ExtResource("11_53n5j")
+hframes = 6
+region_enabled = true
+region_rect = Rect2(0, 16, 288, 16)
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1575224471]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_0pide")
+
+[node name="TextureRect2" type="TextureRect" parent="PanelContainer" unique_id=39671384]
+layout_mode = 2
+texture = SubResource("NoiseTexture2D_j8tme")
+
+[node name="TacticalPanel" type="MarginContainer" parent="PanelContainer" unique_id=448479192]
+layout_mode = 2
+theme_override_constants/margin_left = 2
+theme_override_constants/margin_top = 2
+theme_override_constants/margin_right = 2
+theme_override_constants/margin_bottom = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/TacticalPanel" unique_id=143114842]
+layout_mode = 2
+theme_override_constants/separation = 7
+
+[node name="NinePatchRect2" type="NinePatchRect" parent="PanelContainer/TacticalPanel/HBoxContainer" unique_id=2113411765]
+self_modulate = Color(0, 0.627451, 0.6627451, 1)
+layout_mode = 2
+size_flags_horizontal = 19
+size_flags_vertical = 17
+texture = ExtResource("5_m3amx")
+draw_center = false
+region_rect = Rect2(0, 192, 64, 64)
+patch_margin_left = 16
+patch_margin_top = 16
+patch_margin_right = 16
+patch_margin_bottom = 16
+
+[node name="TacticalMapSubViewportContainer" type="SubViewportContainer" parent="PanelContainer/TacticalPanel/HBoxContainer/NinePatchRect2" unique_id=1158960877 node_paths=PackedStringArray("map_tiles", "minimap_camera", "route_layer")]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 17
+stretch = true
+mouse_target = true
+script = ExtResource("6_a3trq")
+map_tiles = NodePath("SubViewport/MapTiles1")
+minimap_camera = NodePath("SubViewport/CameraMiniMap")
+indicator_atlas = SubResource("AtlasTexture_ljgfx")
+cursor_atlas = ExtResource("8_ljgfx")
+fog_radius = 6
+route_layer = NodePath("SubViewport/MapTiles1/RouteLayer")
+
+[node name="SubViewport" type="SubViewport" parent="PanelContainer/TacticalPanel/HBoxContainer/NinePatchRect2/TacticalMapSubViewportContainer" unique_id=2119480078]
+disable_3d = true
+transparent_bg = true
+handle_input_locally = false
+canvas_item_default_texture_filter = 0
+size = Vector2i(100, 100)
+render_target_update_mode = 0
+
+[node name="CameraMiniMap" type="Camera2D" parent="PanelContainer/TacticalPanel/HBoxContainer/NinePatchRect2/TacticalMapSubViewportContainer/SubViewport" unique_id=1863546811]
+zoom = Vector2(0.5, 0.5)
+
+[node name="MapTiles1" type="TileMapLayer" parent="PanelContainer/TacticalPanel/HBoxContainer/NinePatchRect2/TacticalMapSubViewportContainer/SubViewport" unique_id=1970520877]
+tile_set = SubResource("TileSet_mv5pn")
+
+[node name="RouteLayer" type="Node2D" parent="PanelContainer/TacticalPanel/HBoxContainer/NinePatchRect2/TacticalMapSubViewportContainer/SubViewport/MapTiles1" unique_id=181577872]
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="PanelContainer/TacticalPanel/HBoxContainer" unique_id=1012205114]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/TacticalPanel/HBoxContainer/VBoxContainer2" unique_id=1594977558]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+theme_override_constants/separation = 0
+
+[node name="CharacterBarContainer" type="GridContainer" parent="PanelContainer/TacticalPanel/HBoxContainer/VBoxContainer2/VBoxContainer" unique_id=1215161631]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/h_separation = 6
+theme_override_constants/v_separation = 0
+columns = 2
+
+[node name="CharacterBar" parent="PanelContainer/TacticalPanel/HBoxContainer/VBoxContainer2/VBoxContainer/CharacterBarContainer" unique_id=1680343529 node_paths=PackedStringArray("tactical_controller") instance=ExtResource("6_pghxv")]
+layout_mode = 2
+tactical_controller = NodePath("../../../../../TacticalController")
+
+[node name="CharacterBar2" parent="PanelContainer/TacticalPanel/HBoxContainer/VBoxContainer2/VBoxContainer/CharacterBarContainer" unique_id=313167739 node_paths=PackedStringArray("tactical_controller") instance=ExtResource("6_pghxv")]
+layout_mode = 2
+tactical_controller = NodePath("../../../../../TacticalController")
+
+[node name="CharacterBar3" parent="PanelContainer/TacticalPanel/HBoxContainer/VBoxContainer2/VBoxContainer/CharacterBarContainer" unique_id=822406054 node_paths=PackedStringArray("tactical_controller") instance=ExtResource("6_pghxv")]
+layout_mode = 2
+tactical_controller = NodePath("../../../../../TacticalController")
+
+[node name="CharacterBar4" parent="PanelContainer/TacticalPanel/HBoxContainer/VBoxContainer2/VBoxContainer/CharacterBarContainer" unique_id=1895970504 node_paths=PackedStringArray("tactical_controller") instance=ExtResource("6_pghxv")]
+layout_mode = 2
+tactical_controller = NodePath("../../../../../TacticalController")
+
+[node name="ActionButtons" type="GridContainer" parent="PanelContainer/TacticalPanel/HBoxContainer/VBoxContainer2/VBoxContainer" unique_id=215587088]
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 20
+mouse_filter = 2
+theme_override_constants/h_separation = 0
+theme_override_constants/v_separation = 0
+columns = 2
+
+[node name="NinePatchRect4" type="NinePatchRect" parent="PanelContainer/TacticalPanel/HBoxContainer/VBoxContainer2/VBoxContainer/ActionButtons" unique_id=1490124883]
+self_modulate = Color(0, 0.627451, 0.6627451, 1)
+custom_minimum_size = Vector2(51, 0)
+layout_mode = 2
+texture = ExtResource("5_m3amx")
+draw_center = false
+region_rect = Rect2(256, 64, 64, 64)
+patch_margin_left = 12
+patch_margin_top = 12
+patch_margin_right = 12
+patch_margin_bottom = 12
+
+[node name="MapCloseButton" type="Button" parent="PanelContainer/TacticalPanel/HBoxContainer/VBoxContainer2/VBoxContainer/ActionButtons/NinePatchRect4" unique_id=1012587053]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 3
+focus_mode = 0
+theme_override_font_sizes/font_size = 10
+text = "Map"
+flat = true
+
+[node name="NinePatchRect" type="NinePatchRect" parent="PanelContainer/TacticalPanel/HBoxContainer/VBoxContainer2/VBoxContainer/ActionButtons" unique_id=2035623727]
+self_modulate = Color(0, 0.627451, 0.6627451, 1)
+custom_minimum_size = Vector2(51, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("5_m3amx")
+draw_center = false
+region_rect = Rect2(256, 64, 64, 64)
+patch_margin_left = 12
+patch_margin_top = 12
+patch_margin_right = 12
+patch_margin_bottom = 12
+
+[node name="MoveActionButton" type="Button" parent="PanelContainer/TacticalPanel/HBoxContainer/VBoxContainer2/VBoxContainer/ActionButtons/NinePatchRect" unique_id=1455143855]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 12
+text = "Move"
+flat = true
+
+[node name="NinePatchRect2" type="NinePatchRect" parent="PanelContainer/TacticalPanel/HBoxContainer/VBoxContainer2/VBoxContainer/ActionButtons" unique_id=1397755271]
+self_modulate = Color(0, 0.627451, 0.6627451, 1)
+custom_minimum_size = Vector2(51, 0)
+layout_mode = 2
+texture = ExtResource("5_m3amx")
+draw_center = false
+region_rect = Rect2(256, 64, 64, 64)
+patch_margin_left = 12
+patch_margin_top = 12
+patch_margin_right = 12
+patch_margin_bottom = 12
+
+[node name="HoldActionButton" type="Button" parent="PanelContainer/TacticalPanel/HBoxContainer/VBoxContainer2/VBoxContainer/ActionButtons/NinePatchRect2" unique_id=1781059788]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 12
+text = "Hold"
+flat = true
+
+[node name="NinePatchRect3" type="NinePatchRect" parent="PanelContainer/TacticalPanel/HBoxContainer/VBoxContainer2/VBoxContainer/ActionButtons" unique_id=1773366264]
+self_modulate = Color(0, 0.627451, 0.6627451, 1)
+custom_minimum_size = Vector2(51, 0)
+layout_mode = 2
+texture = ExtResource("5_m3amx")
+draw_center = false
+region_rect = Rect2(256, 64, 64, 64)
+patch_margin_left = 12
+patch_margin_top = 12
+patch_margin_right = 12
+patch_margin_bottom = 12
+
+[node name="CancelActionButton" type="Button" parent="PanelContainer/TacticalPanel/HBoxContainer/VBoxContainer2/VBoxContainer/ActionButtons/NinePatchRect3" unique_id=1870888485]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 12
+text = "Cancel"
+flat = true
+
+[node name="TacticalController" type="Node" parent="PanelContainer/TacticalPanel" unique_id=815619787 node_paths=PackedStringArray("tactical_map")]
+script = ExtResource("7_a8cli")
+tactical_map = NodePath("../HBoxContainer/NinePatchRect2/TacticalMapSubViewportContainer")
+
+[connection signal="pressed" from="SquadCameraUI/VBoxContainer/PauseButton" to="." method="_on_pause_button_pressed"]
+[connection signal="pressed" from="SquadCameraUI/VBoxContainer/NinePatchRect4/MapOpenButton" to="." method="_on_map_button_pressed"]
+[connection signal="pressed" from="PanelContainer/TacticalPanel/HBoxContainer/VBoxContainer2/VBoxContainer/ActionButtons/NinePatchRect4/MapCloseButton" to="." method="_on_map_button_pressed"]
+[connection signal="pressed" from="PanelContainer/TacticalPanel/HBoxContainer/VBoxContainer2/VBoxContainer/ActionButtons/NinePatchRect/MoveActionButton" to="PanelContainer/TacticalPanel/TacticalController" method="_on_move_pressed"]
+[connection signal="pressed" from="PanelContainer/TacticalPanel/HBoxContainer/VBoxContainer2/VBoxContainer/ActionButtons/NinePatchRect2/HoldActionButton" to="PanelContainer/TacticalPanel/TacticalController" method="_on_hold_pressed"]
+[connection signal="pressed" from="PanelContainer/TacticalPanel/HBoxContainer/VBoxContainer2/VBoxContainer/ActionButtons/NinePatchRect3/CancelActionButton" to="PanelContainer/TacticalPanel/TacticalController" method="_on_cancel_pressed"]

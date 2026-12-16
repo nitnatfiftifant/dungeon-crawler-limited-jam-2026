@@ -1,0 +1,134 @@
+[gd_scene format=3 uid="uid://bfu3y72icryfe"]
+
+[ext_resource type="Script" uid="uid://sjv3557hoxf3" path="res://ui/main_menu/main_menu.gd" id="1_oa53l"]
+
+[node name="MainMenu" type="Control" unique_id=1191053449]
+process_mode = 3
+z_index = 200
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_oa53l")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1809479139]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Label" type="Label" parent="." unique_id=1381648881]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_right = 20.0
+offset_bottom = 23.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 32
+text = "Title Game"
+
+[node name="StartGameButton" type="Button" parent="." unique_id=2004894342]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -56.0
+offset_top = -31.0
+offset_right = 56.0
+offset_bottom = 4.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 19
+text = "Start Game"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1985486948]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -202.00002
+offset_top = -92.0
+offset_right = 202.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="MouseControl" type="HBoxContainer" parent="VBoxContainer" unique_id=1557081957]
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="OptionLabel" type="Label" parent="VBoxContainer/MouseControl" unique_id=1854788461]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Mouse :"
+vertical_alignment = 1
+
+[node name="MouseSlider" type="HSlider" parent="VBoxContainer/MouseControl" unique_id=424108384]
+custom_minimum_size = Vector2(128, 0)
+layout_mode = 2
+size_flags_vertical = 4
+min_value = 0.25
+max_value = 2.0
+step = 0.05
+value = 1.0
+tick_count = 8
+ticks_on_borders = true
+
+[node name="AudioControl" type="HBoxContainer" parent="VBoxContainer" unique_id=416433462]
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="OptionLabel" type="Label" parent="VBoxContainer/AudioControl" unique_id=1520659540]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Audio   :"
+vertical_alignment = 1
+
+[node name="AudioSlider" type="HSlider" parent="VBoxContainer/AudioControl" unique_id=1935924035]
+custom_minimum_size = Vector2(128, 0)
+layout_mode = 2
+size_flags_vertical = 4
+min_value = 0.25
+max_value = 2.0
+step = 0.05
+value = 1.0
+tick_count = 8
+ticks_on_borders = true
+
+[node name="MusicControl" type="HBoxContainer" parent="VBoxContainer" unique_id=1259659601]
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="OptionLabel" type="Label" parent="VBoxContainer/MusicControl" unique_id=1904647247]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Music   :"
+vertical_alignment = 1
+
+[node name="MusicSlider" type="HSlider" parent="VBoxContainer/MusicControl" unique_id=1074130869]
+custom_minimum_size = Vector2(128, 0)
+layout_mode = 2
+size_flags_vertical = 4
+min_value = 0.25
+max_value = 2.0
+step = 0.05
+value = 1.0
+tick_count = 8
+ticks_on_borders = true
+
+[connection signal="pressed" from="StartGameButton" to="." method="_on_start_game_button_pressed"]

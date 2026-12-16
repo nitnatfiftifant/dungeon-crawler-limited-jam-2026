@@ -1,0 +1,5254 @@
+[gd_scene format=3 uid="uid://bh8v5s3wf3r7c"]
+
+[ext_resource type="Script" uid="uid://ds628387xqvew" path="res://levels/level.gd" id="1_safpt"]
+[ext_resource type="Script" uid="uid://b7lcjrpnobuc3" path="res://addons/level_block/level_block_node.gd" id="1_yxnbq"]
+[ext_resource type="Material" uid="uid://c71yladfjhgud" path="res://addons/level_block/default_material.tres" id="2_r4vib"]
+[ext_resource type="PackedScene" uid="uid://bmer7rhnu6atj" path="res://grid_actor/squad_member/squad_member.tscn" id="4_r4vib"]
+[ext_resource type="Texture2D" uid="uid://dh0c6jafsyyym" path="res://assets/textures1.png" id="4_rtcij"]
+[ext_resource type="Script" uid="uid://csqxycqrpipq7" path="res://controllers/player_controller.gd" id="7_d5x7l"]
+[ext_resource type="Script" uid="uid://lbn842mwguf3" path="res://levels/movement_system.gd" id="7_vnv7o"]
+[ext_resource type="Script" uid="uid://dq6oxvle6vgvl" path="res://levels/squad_controller.gd" id="8_rtcij"]
+[ext_resource type="PackedScene" uid="uid://b4rybmidlw7oe" path="res://grid_actor/enemy/enemy.tscn" id="9_rtcij"]
+[ext_resource type="Script" uid="uid://bgaaveh2uyme5" path="res://enemy_spawner/enemy_spawner.gd" id="10_ukwr8"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bcxfj"]
+shading_mode = 0
+albedo_color = Color(0.083333254, 1, 0, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_md5e7"]
+material = SubResource("StandardMaterial3D_bcxfj")
+size = Vector3(0.5, 0.5, 0.5)
+
+[sub_resource type="MeshLibrary" id="MeshLibrary_mv5pn"]
+item/0/name = "point"
+item/0/mesh = SubResource("BoxMesh_md5e7")
+
+[node name="Level" type="Node3D" unique_id=1841874475]
+script = ExtResource("1_safpt")
+
+[node name="Geometry" type="Node3D" parent="." unique_id=706901988]
+
+[node name="Room1" type="Node3D" parent="Geometry" unique_id=844353760]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 0, 0, 0)
+
+[node name="LevelBlock" type="Node3D" parent="Geometry/Room1" unique_id=1393578691]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, -26)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+east_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock88" type="Node3D" parent="Geometry/Room1" unique_id=1700470939]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, 4)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+east_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock36" type="Node3D" parent="Geometry/Room1" unique_id=1989773115]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 0, -12)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+east_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock37" type="Node3D" parent="Geometry/Room1" unique_id=1232830958]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 0, -14)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+east_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock2" type="Node3D" parent="Geometry/Room1" unique_id=776898044]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, -26)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock175" type="Node3D" parent="Geometry/Room1" unique_id=648667001]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 0, -6)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock176" type="Node3D" parent="Geometry/Room1" unique_id=1714982115]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0, -6)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock177" type="Node3D" parent="Geometry/Room1" unique_id=1410109882]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26, 0, -6)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock178" type="Node3D" parent="Geometry/Room1" unique_id=776219260]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 0, -6)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock179" type="Node3D" parent="Geometry/Room1" unique_id=543097999]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 0, -6)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock91" type="Node3D" parent="Geometry/Room1" unique_id=1307450249]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 0, 4)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock92" type="Node3D" parent="Geometry/Room1" unique_id=1322400152]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 0, 4)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock93" type="Node3D" parent="Geometry/Room1" unique_id=1724440656]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 0, 4)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock94" type="Node3D" parent="Geometry/Room1" unique_id=664435126]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 0, 4)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock95" type="Node3D" parent="Geometry/Room1" unique_id=628268668]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 0, 4)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock96" type="Node3D" parent="Geometry/Room1" unique_id=1890516120]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22, 0, 4)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock97" type="Node3D" parent="Geometry/Room1" unique_id=1397943060]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 0, 4)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock98" type="Node3D" parent="Geometry/Room1" unique_id=686014096]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26, 0, 4)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock99" type="Node3D" parent="Geometry/Room1" unique_id=1234198220]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28, 0, 4)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock100" type="Node3D" parent="Geometry/Room1" unique_id=1196885965]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30, 0, 4)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock101" type="Node3D" parent="Geometry/Room1" unique_id=715071337]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32, 0, 4)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock3" type="Node3D" parent="Geometry/Room1" unique_id=2106276498]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, -26)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock4" type="Node3D" parent="Geometry/Room1" unique_id=1487969934]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, -26)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+west_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock83" type="Node3D" parent="Geometry/Room1" unique_id=207096801]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0, -6)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+west_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock84" type="Node3D" parent="Geometry/Room1" unique_id=1774800618]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0, -4)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+east_face = 3
+west_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock85" type="Node3D" parent="Geometry/Room1" unique_id=1945874298]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0, -2)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+east_face = 3
+west_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock124" type="Node3D" parent="Geometry/Room1" unique_id=593488506]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 0, 18)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+east_face = 3
+west_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock196" type="Node3D" parent="Geometry/Room1" unique_id=998819590]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 0, 16)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+east_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock197" type="Node3D" parent="Geometry/Room1" unique_id=1728416159]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 0, 14)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+east_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock125" type="Node3D" parent="Geometry/Room1" unique_id=1530582458]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 0, 20)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+east_face = 3
+west_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock131" type="Node3D" parent="Geometry/Room1" unique_id=577564701]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 0, 22)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+east_face = 3
+west_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock132" type="Node3D" parent="Geometry/Room1" unique_id=1831201338]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 0, 24)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+east_face = 3
+west_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock133" type="Node3D" parent="Geometry/Room1" unique_id=1025188875]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 0, 26)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+east_face = 3
+west_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock134" type="Node3D" parent="Geometry/Room1" unique_id=1383039483]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 0, 28)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+east_face = 3
+west_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock144" type="Node3D" parent="Geometry/Room1" unique_id=156369382]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 0, 18)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+east_face = 3
+west_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock145" type="Node3D" parent="Geometry/Room1" unique_id=1184490521]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 0, 10)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+east_face = 3
+west_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock146" type="Node3D" parent="Geometry/Room1" unique_id=498734547]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 0, 8)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+east_face = 3
+west_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock147" type="Node3D" parent="Geometry/Room1" unique_id=1364529623]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 26)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+east_face = 3
+west_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock148" type="Node3D" parent="Geometry/Room1" unique_id=1378557192]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 28)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+east_face = 3
+west_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock149" type="Node3D" parent="Geometry/Room1" unique_id=1654622430]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 30)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+east_face = 3
+west_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock150" type="Node3D" parent="Geometry/Room1" unique_id=218373037]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 34)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+east_face = 3
+west_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock151" type="Node3D" parent="Geometry/Room1" unique_id=281153745]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 36)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+east_face = 3
+west_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock192" type="Node3D" parent="Geometry/Room1" unique_id=1506173097]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 42)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+east_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock195" type="Node3D" parent="Geometry/Room1" unique_id=768195103]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, 42)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+east_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock193" type="Node3D" parent="Geometry/Room1" unique_id=383774371]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 40)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+east_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock194" type="Node3D" parent="Geometry/Room1" unique_id=1069398825]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 42)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+west_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock152" type="Node3D" parent="Geometry/Room1" unique_id=1075543955]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, 30)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+east_face = 3
+west_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock153" type="Node3D" parent="Geometry/Room1" unique_id=1339003158]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, 28)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+east_face = 3
+west_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock154" type="Node3D" parent="Geometry/Room1" unique_id=850321247]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, 26)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+east_face = 3
+west_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock155" type="Node3D" parent="Geometry/Room1" unique_id=360372126]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, 22)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+east_face = 3
+west_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock156" type="Node3D" parent="Geometry/Room1" unique_id=7674690]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, 20)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+east_face = 3
+west_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock190" type="Node3D" parent="Geometry/Room1" unique_id=1954234746]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, 18)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+west_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock191" type="Node3D" parent="Geometry/Room1" unique_id=1056229405]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, 18)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+west_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock157" type="Node3D" parent="Geometry/Room1" unique_id=2053066748]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, 16)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+east_face = 3
+west_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock158" type="Node3D" parent="Geometry/Room1" unique_id=432815743]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, 14)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+east_face = 3
+west_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock159" type="Node3D" parent="Geometry/Room1" unique_id=643140113]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26, 0, 16)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+east_face = 3
+west_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock160" type="Node3D" parent="Geometry/Room1" unique_id=1822078719]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26, 0, 14)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+east_face = 3
+west_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock161" type="Node3D" parent="Geometry/Room1" unique_id=614925957]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26, 0, 12)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+east_face = 3
+west_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock162" type="Node3D" parent="Geometry/Room1" unique_id=465432537]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 0, 8)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+east_face = 3
+west_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock189" type="Node3D" parent="Geometry/Room1" unique_id=331757897]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 0, 6)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+east_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock163" type="Node3D" parent="Geometry/Room1" unique_id=2061274028]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 0, 4)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+east_face = 3
+west_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock164" type="Node3D" parent="Geometry/Room1" unique_id=939325409]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36, 0, 0)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+east_face = 3
+west_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock165" type="Node3D" parent="Geometry/Room1" unique_id=1621719791]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36, 0, -2)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+east_face = 3
+west_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock166" type="Node3D" parent="Geometry/Room1" unique_id=140940430]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36, 0, -6)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+east_face = 3
+west_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock187" type="Node3D" parent="Geometry/Room1" unique_id=243719633]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0, 0)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+east_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock188" type="Node3D" parent="Geometry/Room1" unique_id=1964014342]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36, 0, -4)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+east_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock167" type="Node3D" parent="Geometry/Room1" unique_id=153137476]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36, 0, -8)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+east_face = 3
+west_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock168" type="Node3D" parent="Geometry/Room1" unique_id=67030537]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 0, 8)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+east_face = 3
+west_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock135" type="Node3D" parent="Geometry/Room1" unique_id=1622167388]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 0, 30)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+east_face = 3
+west_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock136" type="Node3D" parent="Geometry/Room1" unique_id=1781538498]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 0, 32)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+east_face = 3
+west_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock137" type="Node3D" parent="Geometry/Room1" unique_id=325173700]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 0, 34)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+east_face = 3
+west_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock138" type="Node3D" parent="Geometry/Room1" unique_id=589887412]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 0, 36)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+east_face = 3
+west_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock139" type="Node3D" parent="Geometry/Room1" unique_id=954814287]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, 34)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+east_face = 3
+west_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock140" type="Node3D" parent="Geometry/Room1" unique_id=2059891878]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, 32)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+east_face = 3
+west_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock141" type="Node3D" parent="Geometry/Room1" unique_id=969227604]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, 30)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+east_face = 3
+west_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock142" type="Node3D" parent="Geometry/Room1" unique_id=1378979346]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, 28)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+east_face = 3
+west_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock143" type="Node3D" parent="Geometry/Room1" unique_id=286736526]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, 26)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+east_face = 3
+west_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock126" type="Node3D" parent="Geometry/Room1" unique_id=581356303]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 0, 22)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+east_face = 3
+west_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock127" type="Node3D" parent="Geometry/Room1" unique_id=1598049753]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 22)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+east_face = 3
+west_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock128" type="Node3D" parent="Geometry/Room1" unique_id=201830093]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 20)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+east_face = 3
+west_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock173" type="Node3D" parent="Geometry/Room1" unique_id=1758761462]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, 26)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+east_face = 3
+west_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock174" type="Node3D" parent="Geometry/Room1" unique_id=639123789]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 0, 26)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+east_face = 3
+west_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock129" type="Node3D" parent="Geometry/Room1" unique_id=1447133125]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 18)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+east_face = 3
+west_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock130" type="Node3D" parent="Geometry/Room1" unique_id=1406122719]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 16)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+west_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock87" type="Node3D" parent="Geometry/Room1" unique_id=1447478095]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0, 2)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+east_face = 3
+west_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock86" type="Node3D" parent="Geometry/Room1" unique_id=1645162749]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0, 0)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+west_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock5" type="Node3D" parent="Geometry/Room1" unique_id=1903622849]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, -24)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+west_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock6" type="Node3D" parent="Geometry/Room1" unique_id=1490577215]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, -22)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+west_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock180" type="Node3D" parent="Geometry/Room1" unique_id=1320423289]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, -4)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+west_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock181" type="Node3D" parent="Geometry/Room1" unique_id=701848686]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, -2)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+west_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock182" type="Node3D" parent="Geometry/Room1" unique_id=1140118170]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, 0)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+west_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock22" type="Node3D" parent="Geometry/Room1" unique_id=502938788]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, -18)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+west_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock7" type="Node3D" parent="Geometry/Room1" unique_id=1636396267]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, -20)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+south_face = 3
+west_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock8" type="Node3D" parent="Geometry/Room1" unique_id=1276122079]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, -20)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+east_face = 3
+south_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock32" type="Node3D" parent="Geometry/Room1" unique_id=1997316231]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, -6)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+east_face = 3
+south_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock35" type="Node3D" parent="Geometry/Room1" unique_id=821875032]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 0, -8)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+east_face = 3
+south_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock38" type="Node3D" parent="Geometry/Room1" unique_id=88587569]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 0, -6)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+east_face = 3
+south_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock33" type="Node3D" parent="Geometry/Room1" unique_id=529521834]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, -6)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+south_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock183" type="Node3D" parent="Geometry/Room1" unique_id=1281359664]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 0, 2)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+south_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock184" type="Node3D" parent="Geometry/Room1" unique_id=1590919991]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26, 0, -2)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+south_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock185" type="Node3D" parent="Geometry/Room1" unique_id=1949410704]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 0, -2)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+south_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock186" type="Node3D" parent="Geometry/Room1" unique_id=448702784]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 0, -2)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+south_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock102" type="Node3D" parent="Geometry/Room1" unique_id=706891964]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 0, 6)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+south_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock103" type="Node3D" parent="Geometry/Room1" unique_id=1620222122]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 0, 6)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+south_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock104" type="Node3D" parent="Geometry/Room1" unique_id=334315349]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 0, 6)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+south_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock105" type="Node3D" parent="Geometry/Room1" unique_id=486539751]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 0, 6)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+south_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock106" type="Node3D" parent="Geometry/Room1" unique_id=306348089]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22, 0, 6)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+south_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock107" type="Node3D" parent="Geometry/Room1" unique_id=970216592]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26, 0, 6)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+south_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock108" type="Node3D" parent="Geometry/Room1" unique_id=778337941]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28, 0, 6)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+south_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock109" type="Node3D" parent="Geometry/Room1" unique_id=209325180]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30, 0, 6)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+south_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock110" type="Node3D" parent="Geometry/Room1" unique_id=2590562]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32, 0, 6)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+south_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock9" type="Node3D" parent="Geometry/Room1" unique_id=1785412322]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, -22)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+east_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock21" type="Node3D" parent="Geometry/Room1" unique_id=801908272]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, -18)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+east_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock23" type="Node3D" parent="Geometry/Room1" unique_id=1586643772]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, -16)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+west_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock24" type="Node3D" parent="Geometry/Room1" unique_id=1148991067]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, -16)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+east_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock25" type="Node3D" parent="Geometry/Room1" unique_id=891792243]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, -14)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+west_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock26" type="Node3D" parent="Geometry/Room1" unique_id=1723649658]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, -14)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+east_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock27" type="Node3D" parent="Geometry/Room1" unique_id=1330819226]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, -12)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+west_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock34" type="Node3D" parent="Geometry/Room1" unique_id=1248169962]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, -8)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+west_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock28" type="Node3D" parent="Geometry/Room1" unique_id=1714580469]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, -12)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+east_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock29" type="Node3D" parent="Geometry/Room1" unique_id=7066207]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, -10)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock30" type="Node3D" parent="Geometry/Room1" unique_id=1758445979]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, -8)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+east_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock31" type="Node3D" parent="Geometry/Room1" unique_id=1046022300]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, -10)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock10" type="Node3D" parent="Geometry/Room1" unique_id=560073837]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, -22)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock11" type="Node3D" parent="Geometry/Room1" unique_id=555411626]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, -22)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock12" type="Node3D" parent="Geometry/Room1" unique_id=1982890818]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, -20)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock13" type="Node3D" parent="Geometry/Room1" unique_id=964459231]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, -20)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock14" type="Node3D" parent="Geometry/Room1" unique_id=1511185120]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, -24)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock90" type="Node3D" parent="Geometry/Room1" unique_id=2041795146]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0, 4)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock15" type="Node3D" parent="Geometry/Room1" unique_id=493959785]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, -24)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock16" type="Node3D" parent="Geometry/Room1" unique_id=519051045]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, -24)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock17" type="Node3D" parent="Geometry/Room1" unique_id=184070667]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -24)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+south_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock39" type="Node3D" parent="Geometry/Room1" unique_id=1294897017]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 0, -10)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+south_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock49" type="Node3D" parent="Geometry/Room1" unique_id=667694377]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 0, -10)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock46" type="Node3D" parent="Geometry/Room1" unique_id=90100454]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 0, -8)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+west_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock50" type="Node3D" parent="Geometry/Room1" unique_id=113430395]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 0, -8)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+east_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock51" type="Node3D" parent="Geometry/Room1" unique_id=62684949]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 0, -12)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+east_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock48" type="Node3D" parent="Geometry/Room1" unique_id=1542032172]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 0, -12)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+west_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock47" type="Node3D" parent="Geometry/Room1" unique_id=1939631717]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 0, -10)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock45" type="Node3D" parent="Geometry/Room1" unique_id=1500702996]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 0, -10)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock40" type="Node3D" parent="Geometry/Room1" unique_id=708213425]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 0, -14)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+south_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock52" type="Node3D" parent="Geometry/Room1" unique_id=1835545641]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 0, -14)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock41" type="Node3D" parent="Geometry/Room1" unique_id=1525565976]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 0, -6)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+south_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock53" type="Node3D" parent="Geometry/Room1" unique_id=1870552728]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 0, -6)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+south_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock54" type="Node3D" parent="Geometry/Room1" unique_id=1780831391]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 0, -10)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock55" type="Node3D" parent="Geometry/Room1" unique_id=1173848732]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 0, -8)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock56" type="Node3D" parent="Geometry/Room1" unique_id=616146114]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 0, -12)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock57" type="Node3D" parent="Geometry/Room1" unique_id=2045087500]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 0, -14)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock58" type="Node3D" parent="Geometry/Room1" unique_id=1880301203]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 0, -6)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+south_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock59" type="Node3D" parent="Geometry/Room1" unique_id=1560600265]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22, 0, -10)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock111" type="Node3D" parent="Geometry/Room1" unique_id=2130283160]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 0, 6)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock60" type="Node3D" parent="Geometry/Room1" unique_id=678247399]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22, 0, -8)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock67" type="Node3D" parent="Geometry/Room1" unique_id=258359524]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22, 0, -6)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock61" type="Node3D" parent="Geometry/Room1" unique_id=1519186741]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22, 0, -12)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock64" type="Node3D" parent="Geometry/Room1" unique_id=13288392]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22, 0, -14)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock68" type="Node3D" parent="Geometry/Room1" unique_id=1791962961]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 0, -10)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock69" type="Node3D" parent="Geometry/Room1" unique_id=158340859]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 0, -8)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock70" type="Node3D" parent="Geometry/Room1" unique_id=1616214111]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 0, -6)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+south_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock71" type="Node3D" parent="Geometry/Room1" unique_id=740683321]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 0, -12)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock72" type="Node3D" parent="Geometry/Room1" unique_id=2110036267]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 0, -14)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock73" type="Node3D" parent="Geometry/Room1" unique_id=1205597864]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26, 0, -10)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock74" type="Node3D" parent="Geometry/Room1" unique_id=582229462]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26, 0, -8)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+west_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock75" type="Node3D" parent="Geometry/Room1" unique_id=1784971285]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26, 0, -6)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+south_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock76" type="Node3D" parent="Geometry/Room1" unique_id=709725023]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26, 0, -12)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+west_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock77" type="Node3D" parent="Geometry/Room1" unique_id=1937881227]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26, 0, -14)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock62" type="Node3D" parent="Geometry/Room1" unique_id=1502779599]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22, 0, -16)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+east_face = 3
+west_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock63" type="Node3D" parent="Geometry/Room1" unique_id=1409605339]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22, 0, 0)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+east_face = 3
+south_face = 3
+west_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock78" type="Node3D" parent="Geometry/Room1" unique_id=1055259903]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30, 0, -6)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+south_face = 3
+west_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock112" type="Node3D" parent="Geometry/Room1" unique_id=700800391]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34, 0, 6)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+south_face = 3
+west_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock65" type="Node3D" parent="Geometry/Room1" unique_id=985589443]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22, 0, -2)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+east_face = 3
+west_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock66" type="Node3D" parent="Geometry/Room1" unique_id=801047178]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22, 0, -4)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+east_face = 3
+west_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock42" type="Node3D" parent="Geometry/Room1" unique_id=1164502161]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28, 0, -6)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+south_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock43" type="Node3D" parent="Geometry/Room1" unique_id=725583256]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28, 0, -10)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+south_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock89" type="Node3D" parent="Geometry/Room1" unique_id=712403037]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32, 0, -10)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+south_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock82" type="Node3D" parent="Geometry/Room1" unique_id=1618410010]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30, 0, -10)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock44" type="Node3D" parent="Geometry/Room1" unique_id=1895145706]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28, 0, -14)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+south_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock79" type="Node3D" parent="Geometry/Room1" unique_id=2020373654]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30, 0, -14)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+west_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock80" type="Node3D" parent="Geometry/Room1" unique_id=1069029433]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30, 0, -12)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+east_face = 3
+west_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock81" type="Node3D" parent="Geometry/Room1" unique_id=1951180399]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30, 0, -8)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+east_face = 3
+west_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock113" type="Node3D" parent="Geometry/Room1" unique_id=1026875583]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34, 0, 2)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+east_face = 3
+west_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock114" type="Node3D" parent="Geometry/Room1" unique_id=564284077]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34, 0, 0)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+east_face = 3
+west_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock115" type="Node3D" parent="Geometry/Room1" unique_id=1074730886]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34, 0, -2)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+east_face = 3
+west_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock116" type="Node3D" parent="Geometry/Room1" unique_id=49435634]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34, 0, -6)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+east_face = 3
+west_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock117" type="Node3D" parent="Geometry/Room1" unique_id=1195757549]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34, 0, -4)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+east_face = 3
+west_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock118" type="Node3D" parent="Geometry/Room1" unique_id=682334554]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34, 0, -8)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+east_face = 3
+west_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock119" type="Node3D" parent="Geometry/Room1" unique_id=1082534348]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34, 0, -12)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+east_face = 3
+west_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock122" type="Node3D" parent="Geometry/Room1" unique_id=2093949900]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34, 0, -10)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+west_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock123" type="Node3D" parent="Geometry/Room1" unique_id=1674441453]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34, 0, 4)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+west_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock169" type="Node3D" parent="Geometry/Room1" unique_id=848367946]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28, 0, 14)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+west_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock170" type="Node3D" parent="Geometry/Room1" unique_id=1374373213]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, 40)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+west_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock171" type="Node3D" parent="Geometry/Room1" unique_id=1877655287]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, 42)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+west_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock172" type="Node3D" parent="Geometry/Room1" unique_id=324434145]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 32)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+west_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock120" type="Node3D" parent="Geometry/Room1" unique_id=916458860]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34, 0, -14)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+east_face = 3
+west_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock121" type="Node3D" parent="Geometry/Room1" unique_id=1134977774]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34, 0, -16)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+east_face = 3
+west_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock18" type="Node3D" parent="Geometry/Room1" unique_id=956038390]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -24)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+south_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock19" type="Node3D" parent="Geometry/Room1" unique_id=1481597116]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, -24)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+south_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock20" type="Node3D" parent="Geometry/Room1" unique_id=1855253332]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, -24)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+south_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="Node3D" type="Node3D" parent="Geometry" unique_id=1662435955]
+
+[node name="LevelBlock21" type="Node3D" parent="Geometry/Node3D" unique_id=1882333042]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 4, 0, -12)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+east_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock22" type="Node3D" parent="Geometry/Node3D" unique_id=1289319249]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 4, 0, -13)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+west_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock77" type="Node3D" parent="Geometry/Node3D" unique_id=1475615471]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 2, 0, -7)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+west_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock23" type="Node3D" parent="Geometry/Node3D" unique_id=1741756177]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 4, 0, -11)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+south_face = 3
+west_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock76" type="Node3D" parent="Geometry/Node3D" unique_id=1464426167]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 3, 0, -4)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+south_face = 3
+west_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock89" type="Node3D" parent="Geometry/Node3D" unique_id=499603928]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 0, 0, -2)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+south_face = 3
+west_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock24" type="Node3D" parent="Geometry/Node3D" unique_id=454211704]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 5, 0, -13)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+south_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock25" type="Node3D" parent="Geometry/Node3D" unique_id=1086194685]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 6, 0, -13)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+south_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock26" type="Node3D" parent="Geometry/Node3D" unique_id=2001493182]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 7, 0, -13)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+south_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock27" type="Node3D" parent="Geometry/Node3D" unique_id=71110445]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 8, 0, -13)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+south_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock28" type="Node3D" parent="Geometry/Node3D" unique_id=1248537260]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 10, 0, -13)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+south_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock29" type="Node3D" parent="Geometry/Node3D" unique_id=806063063]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 11, 0, -13)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+south_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock30" type="Node3D" parent="Geometry/Node3D" unique_id=1742610385]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 12, 0, -13)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+south_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock31" type="Node3D" parent="Geometry/Node3D" unique_id=346737443]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 13, 0, -13)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+south_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock33" type="Node3D" parent="Geometry/Node3D" unique_id=1541440669]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 14, 0, -13)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+east_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock34" type="Node3D" parent="Geometry/Node3D" unique_id=109778673]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 14, 0, -12)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+east_face = 3
+west_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock35" type="Node3D" parent="Geometry/Node3D" unique_id=612478178]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 14, 0, -11)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+east_face = 3
+west_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock36" type="Node3D" parent="Geometry/Node3D" unique_id=1222380609]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 14, 0, -10)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+east_face = 3
+west_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock37" type="Node3D" parent="Geometry/Node3D" unique_id=715968768]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 14, 0, -9)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+east_face = 3
+west_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock38" type="Node3D" parent="Geometry/Node3D" unique_id=357070035]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 14, 0, -8)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+east_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock40" type="Node3D" parent="Geometry/Node3D" unique_id=170566253]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 13, 0, -8)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+south_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock41" type="Node3D" parent="Geometry/Node3D" unique_id=361255651]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 12, 0, -8)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+south_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock42" type="Node3D" parent="Geometry/Node3D" unique_id=1143713224]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 11, 0, -8)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+south_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock43" type="Node3D" parent="Geometry/Node3D" unique_id=4531616]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 10, 0, -8)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+south_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock45" type="Node3D" parent="Geometry/Node3D" unique_id=737316860]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 8, 0, -8)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+south_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock46" type="Node3D" parent="Geometry/Node3D" unique_id=1541052845]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 7, 0, -8)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+south_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock47" type="Node3D" parent="Geometry/Node3D" unique_id=1779647268]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 6, 0, -8)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+south_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock78" type="Node3D" parent="Geometry/Node3D" unique_id=2009850878]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 4, 0, -7)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+south_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock79" type="Node3D" parent="Geometry/Node3D" unique_id=187501333]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 3, 0, -7)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+south_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock80" type="Node3D" parent="Geometry/Node3D" unique_id=41668143]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 4, 0, -4)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+south_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock81" type="Node3D" parent="Geometry/Node3D" unique_id=487479814]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 1, 0, -5)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+south_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock86" type="Node3D" parent="Geometry/Node3D" unique_id=1138355734]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 0, 0, -5)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock84" type="Node3D" parent="Geometry/Node3D" unique_id=958874804]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 2, 0, -5)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+south_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock82" type="Node3D" parent="Geometry/Node3D" unique_id=34304308]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, -1, 0, -5)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+south_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock48" type="Node3D" parent="Geometry/Node3D" unique_id=1173212711]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 5, 0, -8)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+west_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock49" type="Node3D" parent="Geometry/Node3D" unique_id=1928507422]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 5, 0, -9)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+east_face = 3
+west_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock50" type="Node3D" parent="Geometry/Node3D" unique_id=975713667]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 5, 0, -10)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+east_face = 3
+west_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock51" type="Node3D" parent="Geometry/Node3D" unique_id=62394005]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 5, 0, -11)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+east_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock74" type="Node3D" parent="Geometry/Node3D" unique_id=522366563]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 5, 0, -4)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+east_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock83" type="Node3D" parent="Geometry/Node3D" unique_id=623364927]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 3, 0, -5)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+east_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock90" type="Node3D" parent="Geometry/Node3D" unique_id=2121802185]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 1, 0, -2)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+east_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock44" type="Node3D" parent="Geometry/Node3D" unique_id=472319182]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 9, 0, -8)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+south_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock39" type="Node3D" parent="Geometry/Node3D" unique_id=1385830728]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 14, 0, -7)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+east_face = 3
+west_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock52" type="Node3D" parent="Geometry/Node3D" unique_id=1631340766]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 14, 0, -6)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+east_face = 3
+west_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock53" type="Node3D" parent="Geometry/Node3D" unique_id=1595794605]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 14, 0, -5)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+south_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock54" type="Node3D" parent="Geometry/Node3D" unique_id=40120815]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 13, 0, -5)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+south_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock55" type="Node3D" parent="Geometry/Node3D" unique_id=1751787227]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 12, 0, -5)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+south_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock56" type="Node3D" parent="Geometry/Node3D" unique_id=1111836156]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 11, 0, -5)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+south_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock57" type="Node3D" parent="Geometry/Node3D" unique_id=1254501631]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 10, 0, -5)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+south_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock58" type="Node3D" parent="Geometry/Node3D" unique_id=2042630021]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 9, 0, -5)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+south_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock59" type="Node3D" parent="Geometry/Node3D" unique_id=1936066366]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 8, 0, -5)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+west_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock133" type="Node3D" parent="Geometry/Node3D" unique_id=208548076]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 14, 0, 1)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+west_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock136" type="Node3D" parent="Geometry/Node3D" unique_id=588192054]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 13, 0, 5)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+west_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock137" type="Node3D" parent="Geometry/Node3D" unique_id=1143667589]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 4, 0, 5)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+west_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock222" type="Node3D" parent="Geometry/Node3D" unique_id=789989235]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 7, 0, 12)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+west_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock223" type="Node3D" parent="Geometry/Node3D" unique_id=959592605]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 10, 0, -3)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+west_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock142" type="Node3D" parent="Geometry/Node3D" unique_id=1995901100]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, -6, 0, 7)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+west_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock160" type="Node3D" parent="Geometry/Node3D" unique_id=887373908]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, -14, 0, 6)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+west_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock154" type="Node3D" parent="Geometry/Node3D" unique_id=652078883]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, -4, 0, 18)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+west_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock60" type="Node3D" parent="Geometry/Node3D" unique_id=749925696]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 8, 0, -4)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+east_face = 3
+west_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock61" type="Node3D" parent="Geometry/Node3D" unique_id=284753702]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 8, 0, -2)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+east_face = 3
+west_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock67" type="Node3D" parent="Geometry/Node3D" unique_id=589090360]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 8, 0, -1)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+east_face = 3
+south_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock75" type="Node3D" parent="Geometry/Node3D" unique_id=856348932]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 5, 0, -7)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+east_face = 3
+south_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock62" type="Node3D" parent="Geometry/Node3D" unique_id=614386766]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 8, 0, -3)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+east_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock92" type="Node3D" parent="Geometry/Node3D" unique_id=737428985]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 1, 0, 0)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+east_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock73" type="Node3D" parent="Geometry/Node3D" unique_id=738568573]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 5, 0, 1)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+east_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock115" type="Node3D" parent="Geometry/Node3D" unique_id=1155998220]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 5, 0, 2)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+east_face = 3
+west_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock106" type="Node3D" parent="Geometry/Node3D" unique_id=99871846]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, -4, 0, 3)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+east_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock107" type="Node3D" parent="Geometry/Node3D" unique_id=1860325770]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, -4, 0, 4)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+east_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock63" type="Node3D" parent="Geometry/Node3D" unique_id=337494494]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 7, 0, -3)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+south_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock64" type="Node3D" parent="Geometry/Node3D" unique_id=20878203]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 6, 0, -3)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+south_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock65" type="Node3D" parent="Geometry/Node3D" unique_id=711851443]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 7, 0, -1)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+south_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock66" type="Node3D" parent="Geometry/Node3D" unique_id=2056759310]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 6, 0, -1)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+south_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock93" type="Node3D" parent="Geometry/Node3D" unique_id=609447399]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 4, 0, 1)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+south_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock94" type="Node3D" parent="Geometry/Node3D" unique_id=2103984841]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 3, 0, 1)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+south_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock97" type="Node3D" parent="Geometry/Node3D" unique_id=1462470486]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 0, 0, 0)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+south_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock98" type="Node3D" parent="Geometry/Node3D" unique_id=338237894]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, -1, 0, 0)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+south_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock99" type="Node3D" parent="Geometry/Node3D" unique_id=1777990982]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, -2, 0, 0)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+south_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock162" type="Node3D" parent="Geometry/Node3D" unique_id=92515696]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, -5, 0, 7)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+south_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock163" type="Node3D" parent="Geometry/Node3D" unique_id=1406737265]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, -4, 0, 7)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+south_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock164" type="Node3D" parent="Geometry/Node3D" unique_id=1427820306]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, -3, 0, 7)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+south_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock169" type="Node3D" parent="Geometry/Node3D" unique_id=1795455928]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, -5, 0, 12)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+south_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock170" type="Node3D" parent="Geometry/Node3D" unique_id=53648792]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, -4, 0, 12)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+south_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock178" type="Node3D" parent="Geometry/Node3D" unique_id=1783003755]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, -5, 0, 19)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+south_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock179" type="Node3D" parent="Geometry/Node3D" unique_id=244855837]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, -6, 0, 19)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+south_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock180" type="Node3D" parent="Geometry/Node3D" unique_id=1264881973]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, -7, 0, 19)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+south_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock181" type="Node3D" parent="Geometry/Node3D" unique_id=304514417]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, -8, 0, 19)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+south_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock182" type="Node3D" parent="Geometry/Node3D" unique_id=1689823962]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 1, 0, 19)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+south_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock183" type="Node3D" parent="Geometry/Node3D" unique_id=798144929]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 2, 0, 19)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+south_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock184" type="Node3D" parent="Geometry/Node3D" unique_id=1166079444]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 4, 0, 16)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+south_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock185" type="Node3D" parent="Geometry/Node3D" unique_id=1161676069]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 5, 0, 16)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+south_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock186" type="Node3D" parent="Geometry/Node3D" unique_id=1601703114]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 6, 0, 16)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+south_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock187" type="Node3D" parent="Geometry/Node3D" unique_id=1023664039]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 7, 0, 16)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+south_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock188" type="Node3D" parent="Geometry/Node3D" unique_id=1229241988]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 8, 0, 16)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+south_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock189" type="Node3D" parent="Geometry/Node3D" unique_id=648123794]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 9, 0, 16)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+south_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock171" type="Node3D" parent="Geometry/Node3D" unique_id=540862138]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, -3, 0, 12)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+south_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock172" type="Node3D" parent="Geometry/Node3D" unique_id=1553616]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, -1, 0, 12)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+south_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock251" type="Node3D" parent="Geometry/Node3D" unique_id=765168449]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, -2, 0, 12)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock173" type="Node3D" parent="Geometry/Node3D" unique_id=650052569]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 0, 0, 12)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+south_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock174" type="Node3D" parent="Geometry/Node3D" unique_id=530125517]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 1, 0, 12)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+south_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock165" type="Node3D" parent="Geometry/Node3D" unique_id=711987859]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, -2, 0, 7)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+south_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock190" type="Node3D" parent="Geometry/Node3D" unique_id=1089665010]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 3, 0, 8)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+south_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock239" type="Node3D" parent="Geometry/Node3D" unique_id=1281814350]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 4, 0, 8)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+south_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock166" type="Node3D" parent="Geometry/Node3D" unique_id=376279320]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, -1, 0, 7)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+south_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock167" type="Node3D" parent="Geometry/Node3D" unique_id=1218586535]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 0, 0, 7)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+south_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock193" type="Node3D" parent="Geometry/Node3D" unique_id=1175082949]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 5, 0, 5)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+south_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock194" type="Node3D" parent="Geometry/Node3D" unique_id=36942850]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 6, 0, 5)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+south_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock195" type="Node3D" parent="Geometry/Node3D" unique_id=1413130359]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 7, 0, 5)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+south_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock196" type="Node3D" parent="Geometry/Node3D" unique_id=1610847631]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 8, 0, 5)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+south_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock230" type="Node3D" parent="Geometry/Node3D" unique_id=1237934114]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 9, 0, 5)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+east_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock231" type="Node3D" parent="Geometry/Node3D" unique_id=604144181]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 9, 0, 3)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock197" type="Node3D" parent="Geometry/Node3D" unique_id=417976183]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 11, 0, 9)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+south_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock198" type="Node3D" parent="Geometry/Node3D" unique_id=300090027]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 12, 0, 9)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+south_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock199" type="Node3D" parent="Geometry/Node3D" unique_id=1827523079]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 9, 0, 12)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+south_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock200" type="Node3D" parent="Geometry/Node3D" unique_id=1495917504]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 8, 0, 12)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+south_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock201" type="Node3D" parent="Geometry/Node3D" unique_id=466958686]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 6, 0, 14)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+south_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock236" type="Node3D" parent="Geometry/Node3D" unique_id=655384918]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 6, 0, 8)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock238" type="Node3D" parent="Geometry/Node3D" unique_id=74904345]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 5, 0, 8)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock237" type="Node3D" parent="Geometry/Node3D" unique_id=268372373]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 6, 0, 9)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock235" type="Node3D" parent="Geometry/Node3D" unique_id=1400900862]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 6, 0, 10)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+south_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock202" type="Node3D" parent="Geometry/Node3D" unique_id=998587953]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 4, 0, 12)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+south_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock203" type="Node3D" parent="Geometry/Node3D" unique_id=624496804]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, -7, 0, 8)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+south_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock204" type="Node3D" parent="Geometry/Node3D" unique_id=1231107260]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, -8, 0, 8)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+south_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock219" type="Node3D" parent="Geometry/Node3D" unique_id=217998342]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, -11, 0, 10)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+south_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock255" type="Node3D" parent="Geometry/Node3D" unique_id=2139385063]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, -11, 0, 6)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock257" type="Node3D" parent="Geometry/Node3D" unique_id=454834179]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, -12, 0, 6)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock258" type="Node3D" parent="Geometry/Node3D" unique_id=2024500687]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, -12, 0, 8)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock259" type="Node3D" parent="Geometry/Node3D" unique_id=1758467252]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, -12, 0, 7)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock260" type="Node3D" parent="Geometry/Node3D" unique_id=966448815]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, -11, 0, 7)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock261" type="Node3D" parent="Geometry/Node3D" unique_id=1453586975]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, -13, 0, 7)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock256" type="Node3D" parent="Geometry/Node3D" unique_id=8565966]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, -13, 0, 6)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock252" type="Node3D" parent="Geometry/Node3D" unique_id=1273617585]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, -10, 0, 8)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+south_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock253" type="Node3D" parent="Geometry/Node3D" unique_id=1751905502]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, -11, 0, 8)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+south_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock254" type="Node3D" parent="Geometry/Node3D" unique_id=990744372]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, -13, 0, 8)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+south_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock220" type="Node3D" parent="Geometry/Node3D" unique_id=1274224364]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, -10, 0, 10)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+south_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock205" type="Node3D" parent="Geometry/Node3D" unique_id=278282264]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, -9, 0, 8)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+south_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock206" type="Node3D" parent="Geometry/Node3D" unique_id=155204024]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 6, 0, 3)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+south_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock207" type="Node3D" parent="Geometry/Node3D" unique_id=1361148621]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 7, 0, 3)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+south_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock208" type="Node3D" parent="Geometry/Node3D" unique_id=2089506806]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 8, 0, 3)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+south_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock209" type="Node3D" parent="Geometry/Node3D" unique_id=1662651277]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 10, 0, 3)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+south_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock210" type="Node3D" parent="Geometry/Node3D" unique_id=901984568]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 11, 0, 3)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+south_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock211" type="Node3D" parent="Geometry/Node3D" unique_id=1581329277]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 12, 0, 3)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+south_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock212" type="Node3D" parent="Geometry/Node3D" unique_id=998990185]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 13, 0, 3)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+south_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock213" type="Node3D" parent="Geometry/Node3D" unique_id=598339524]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 15, 0, 1)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+south_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock214" type="Node3D" parent="Geometry/Node3D" unique_id=1981038370]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 16, 0, 1)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+south_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock215" type="Node3D" parent="Geometry/Node3D" unique_id=1177847129]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 17, 0, 1)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+south_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock225" type="Node3D" parent="Geometry/Node3D" unique_id=704750148]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 17, 0, -2)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+south_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock216" type="Node3D" parent="Geometry/Node3D" unique_id=2129426819]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 15, 0, -5)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+south_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock217" type="Node3D" parent="Geometry/Node3D" unique_id=1125552168]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 16, 0, -5)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+south_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock218" type="Node3D" parent="Geometry/Node3D" unique_id=1176493354]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 17, 0, -5)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+south_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock168" type="Node3D" parent="Geometry/Node3D" unique_id=438890400]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 1, 0, 7)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+south_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock100" type="Node3D" parent="Geometry/Node3D" unique_id=793414706]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, -3, 0, 0)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+south_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock101" type="Node3D" parent="Geometry/Node3D" unique_id=1666041669]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, -4, 0, 0)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+south_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock102" type="Node3D" parent="Geometry/Node3D" unique_id=1593444263]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, -4, 0, -3)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+south_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock103" type="Node3D" parent="Geometry/Node3D" unique_id=1392395269]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, -4, 0, -5)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+south_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock104" type="Node3D" parent="Geometry/Node3D" unique_id=687220807]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, -5, 0, -5)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+south_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock95" type="Node3D" parent="Geometry/Node3D" unique_id=2119237420]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 2, 0, 1)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+south_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock68" type="Node3D" parent="Geometry/Node3D" unique_id=232720036]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 6, 0, -1)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+south_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock69" type="Node3D" parent="Geometry/Node3D" unique_id=2060528332]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 5, 0, -2)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+east_face = 3
+west_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock191" type="Node3D" parent="Geometry/Node3D" unique_id=446242292]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 4, 0, 6)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+east_face = 3
+west_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock192" type="Node3D" parent="Geometry/Node3D" unique_id=1359625584]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 4, 0, 7)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+east_face = 3
+west_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock91" type="Node3D" parent="Geometry/Node3D" unique_id=1170641647]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 1, 0, -1)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+east_face = 3
+west_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock85" type="Node3D" parent="Geometry/Node3D" unique_id=467188090]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 2, 0, -6)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+east_face = 3
+west_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock87" type="Node3D" parent="Geometry/Node3D" unique_id=1252447164]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 0, 0, -4)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+east_face = 3
+west_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock88" type="Node3D" parent="Geometry/Node3D" unique_id=1844642721]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 0, 0, -3)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+east_face = 3
+west_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock70" type="Node3D" parent="Geometry/Node3D" unique_id=1102089076]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 5, 0, -3)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+west_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock71" type="Node3D" parent="Geometry/Node3D" unique_id=1377724257]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 5, 0, -1)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+west_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock96" type="Node3D" parent="Geometry/Node3D" unique_id=939296395]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 1, 0, 1)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+west_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock116" type="Node3D" parent="Geometry/Node3D" unique_id=1950577024]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 2, 0, 4)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+east_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock117" type="Node3D" parent="Geometry/Node3D" unique_id=303961037]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 1, 0, 5)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+south_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock175" type="Node3D" parent="Geometry/Node3D" unique_id=730966692]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 2, 0, 12)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+south_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock262" type="Node3D" parent="Geometry/Node3D" unique_id=415210449]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 3, 0, 12)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock120" type="Node3D" parent="Geometry/Node3D" unique_id=109563029]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 0, 0, 5)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+south_face = 3
+west_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock148" type="Node3D" parent="Geometry/Node3D" unique_id=431418808]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 9, 0, 6)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+south_face = 3
+west_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock226" type="Node3D" parent="Geometry/Node3D" unique_id=445316472]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 10, 0, 1)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+south_face = 3
+west_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock149" type="Node3D" parent="Geometry/Node3D" unique_id=1254731004]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 5, 0, 10)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+south_face = 3
+west_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock232" type="Node3D" parent="Geometry/Node3D" unique_id=701936759]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 5, 0, 3)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+south_face = 3
+west_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock150" type="Node3D" parent="Geometry/Node3D" unique_id=879877077]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 5, 0, 14)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+south_face = 3
+west_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock152" type="Node3D" parent="Geometry/Node3D" unique_id=139951732]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, -4, 0, 22)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+south_face = 3
+west_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock177" type="Node3D" parent="Geometry/Node3D" unique_id=1753122305]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, -1, 0, 22)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+south_face = 3
+west_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock155" type="Node3D" parent="Geometry/Node3D" unique_id=725745236]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, -9, 0, 19)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+south_face = 3
+west_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock157" type="Node3D" parent="Geometry/Node3D" unique_id=717946086]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, -6, 0, 12)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+south_face = 3
+west_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock158" type="Node3D" parent="Geometry/Node3D" unique_id=959803007]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, -12, 0, 10)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+south_face = 3
+west_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock159" type="Node3D" parent="Geometry/Node3D" unique_id=614096164]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, -14, 0, 8)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+south_face = 3
+west_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock118" type="Node3D" parent="Geometry/Node3D" unique_id=766661326]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 2, 0, 5)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+east_face = 3
+south_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock134" type="Node3D" parent="Geometry/Node3D" unique_id=2060925827]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 14, 0, 5)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+east_face = 3
+south_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock228" type="Node3D" parent="Geometry/Node3D" unique_id=1761492260]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 12, 0, 1)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+east_face = 3
+south_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock135" type="Node3D" parent="Geometry/Node3D" unique_id=952693069]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 13, 0, 9)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+east_face = 3
+south_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock147" type="Node3D" parent="Geometry/Node3D" unique_id=228156367]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 18, 0, 1)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+east_face = 3
+south_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock138" type="Node3D" parent="Geometry/Node3D" unique_id=1025245387]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 7, 0, 10)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+east_face = 3
+south_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock233" type="Node3D" parent="Geometry/Node3D" unique_id=176146196]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 10, 0, 12)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+east_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock234" type="Node3D" parent="Geometry/Node3D" unique_id=248533352]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 7, 0, 9)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+east_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock139" type="Node3D" parent="Geometry/Node3D" unique_id=1374204959]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 7, 0, 14)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+east_face = 3
+south_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock224" type="Node3D" parent="Geometry/Node3D" unique_id=1530733105]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 16, 0, -1)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+east_face = 3
+south_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock151" type="Node3D" parent="Geometry/Node3D" unique_id=353617627]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 0, 0, 22)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+east_face = 3
+south_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock176" type="Node3D" parent="Geometry/Node3D" unique_id=848437052]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, -3, 0, 22)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+east_face = 3
+south_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock140" type="Node3D" parent="Geometry/Node3D" unique_id=2108377499]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 10, 0, 16)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+east_face = 3
+south_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock141" type="Node3D" parent="Geometry/Node3D" unique_id=822354582]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 3, 0, 19)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+east_face = 3
+south_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock119" type="Node3D" parent="Geometry/Node3D" unique_id=1187163936]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 0, 0, 4)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+west_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock121" type="Node3D" parent="Geometry/Node3D" unique_id=1876162587]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 0, 0, 3)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+west_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock122" type="Node3D" parent="Geometry/Node3D" unique_id=908942111]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 2, 0, 3)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+east_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock143" type="Node3D" parent="Geometry/Node3D" unique_id=571341727]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 2, 0, 7)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+east_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock144" type="Node3D" parent="Geometry/Node3D" unique_id=69191145]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 7, 0, 8)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+east_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock153" type="Node3D" parent="Geometry/Node3D" unique_id=1529202175]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 0, 0, 18)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+east_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock240" type="Node3D" parent="Geometry/Node3D" unique_id=843072218]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, -1, 0, 18)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock241" type="Node3D" parent="Geometry/Node3D" unique_id=752401345]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, -3, 0, 18)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock242" type="Node3D" parent="Geometry/Node3D" unique_id=2024468986]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, -2, 0, 18)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock243" type="Node3D" parent="Geometry/Node3D" unique_id=1663902796]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, -2, 0, 19)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock244" type="Node3D" parent="Geometry/Node3D" unique_id=998646184]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, -1, 0, 19)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock245" type="Node3D" parent="Geometry/Node3D" unique_id=1923850727]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 0, 0, 19)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock246" type="Node3D" parent="Geometry/Node3D" unique_id=2022379182]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, -3, 0, 19)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock247" type="Node3D" parent="Geometry/Node3D" unique_id=867191776]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, -4, 0, 19)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock248" type="Node3D" parent="Geometry/Node3D" unique_id=1277687389]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, -3, 0, 20)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock249" type="Node3D" parent="Geometry/Node3D" unique_id=1989592596]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, -1, 0, 20)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock250" type="Node3D" parent="Geometry/Node3D" unique_id=1770022059]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, -2, 0, 20)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+south_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock156" type="Node3D" parent="Geometry/Node3D" unique_id=512527295]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, -9, 0, 10)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+east_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock161" type="Node3D" parent="Geometry/Node3D" unique_id=1538697854]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, -10, 0, 6)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+east_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock145" type="Node3D" parent="Geometry/Node3D" unique_id=559464125]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 10, 0, 6)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+east_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock227" type="Node3D" parent="Geometry/Node3D" unique_id=253375930]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 16, 0, -3)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+east_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock221" type="Node3D" parent="Geometry/Node3D" unique_id=981170102]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 5, 0, 12)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+east_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock146" type="Node3D" parent="Geometry/Node3D" unique_id=735163712]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 18, 0, -5)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+east_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock123" type="Node3D" parent="Geometry/Node3D" unique_id=1785437329]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 1, 0, 3)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock124" type="Node3D" parent="Geometry/Node3D" unique_id=1171536468]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 1, 0, 2)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+east_face = 3
+west_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock105" type="Node3D" parent="Geometry/Node3D" unique_id=234566742]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, -6, 0, 5)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+south_face = 3
+west_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock110" type="Node3D" parent="Geometry/Node3D" unique_id=1464312694]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, -6, 0, 4)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+west_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock111" type="Node3D" parent="Geometry/Node3D" unique_id=1479695497]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, -6, 0, 3)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock112" type="Node3D" parent="Geometry/Node3D" unique_id=1587354505]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, -5, 0, 3)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock113" type="Node3D" parent="Geometry/Node3D" unique_id=1519646074]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, -5, 0, 4)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock114" type="Node3D" parent="Geometry/Node3D" unique_id=1307076839]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 1, 0, 4)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock125" type="Node3D" parent="Geometry/Node3D" unique_id=1243470444]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 11, 0, 0)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock126" type="Node3D" parent="Geometry/Node3D" unique_id=1135897215]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 11, 0, -1)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock127" type="Node3D" parent="Geometry/Node3D" unique_id=1397090810]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 11, 0, -2)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock128" type="Node3D" parent="Geometry/Node3D" unique_id=1272442292]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 12, 0, -2)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock229" type="Node3D" parent="Geometry/Node3D" unique_id=2108046781]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 12, 0, -1)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock129" type="Node3D" parent="Geometry/Node3D" unique_id=1222846433]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 13, 0, -2)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock130" type="Node3D" parent="Geometry/Node3D" unique_id=1768745949]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 14, 0, -2)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock131" type="Node3D" parent="Geometry/Node3D" unique_id=960572836]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 15, 0, -2)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock132" type="Node3D" parent="Geometry/Node3D" unique_id=319826323]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 16, 0, -2)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock108" type="Node3D" parent="Geometry/Node3D" unique_id=50998874]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, -5, 0, 5)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+south_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock109" type="Node3D" parent="Geometry/Node3D" unique_id=160569543]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, -4, 0, 5)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+east_face = 3
+south_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock72" type="Node3D" parent="Geometry/Node3D" unique_id=2018845845]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 5, 0, 0)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+east_face = 3
+west_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock32" type="Node3D" parent="Geometry/Node3D" unique_id=1870360774]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 9, 0, -13)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="Node3D2" type="Node3D" parent="Geometry" unique_id=61710387]
+
+[node name="LevelBlock33" type="Node3D" parent="Geometry/Node3D2" unique_id=928781615]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 9, 0, -12)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+east_face = 3
+west_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock34" type="Node3D" parent="Geometry/Node3D2" unique_id=872820045]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 9, 0, -11)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock35" type="Node3D" parent="Geometry/Node3D2" unique_id=719918894]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 10, 0, -11)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+east_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock36" type="Node3D" parent="Geometry/Node3D2" unique_id=1762558050]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 8, 0, -11)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+north_face = 3
+west_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock37" type="Node3D" parent="Geometry/Node3D2" unique_id=354535601]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 8, 0, -10)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+south_face = 3
+west_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock38" type="Node3D" parent="Geometry/Node3D2" unique_id=1107874018]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 9, 0, -10)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock40" type="Node3D" parent="Geometry/Node3D2" unique_id=413978225]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 9, 0, -9)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+east_face = 3
+west_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="LevelBlock39" type="Node3D" parent="Geometry/Node3D2" unique_id=1025824564]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 10, 0, -10)
+script = ExtResource("1_yxnbq")
+material = ExtResource("2_r4vib")
+texture_sheet = ExtResource("4_rtcij")
+texture_size = 128.0
+east_face = 3
+south_face = 3
+top_face = 11
+bottom_face = 14
+metadata/_custom_type_script = "uid://b7lcjrpnobuc3"
+
+[node name="NavGridMap" type="GridMap" parent="." unique_id=2138690855 groups=["nav_grid"]]
+visible = false
+mesh_library = SubResource("MeshLibrary_mv5pn")
+cell_size = Vector3(1, 1, 1)
+cell_center_x = false
+cell_center_y = false
+cell_center_z = false
+data = {
+"cells": PackedInt32Array(65535, 20, 0, 65533, 19, 0, 65533, 18, 0, 65533, 20, 0, 65535, 18, 0, 65534, 18, 0, 65534, 15, 131072, 65534, 14, 131072, 65534, 17, 131072, 65535, 19, 0, 65534, 19, 0, 65534, 16, 131072, 65534, 12, 131072, 65534, 13, 131072, 65533, 12, 131072, 65532, 12, 131072, 65531, 12, 131072, 65535, 12, 131072, 0, 12, 131072, 1, 12, 131072, 65530, 11, 65536, 65530, 10, 65536, 65530, 12, 65536, 65530, 9, 65536, 65530, 8, 65536, 65529, 8, 65536, 65528, 8, 65536, 65527, 8, 65536, 65526, 8, 65536, 2, 11, 65536, 2, 10, 65536, 2, 9, 65536, 2, 12, 65536, 3, 12, 65536, 3, 13, 65536, 3, 14, 65536, 3, 15, 65536, 3, 16, 65536, 4, 16, 65536, 8, 16, 65536, 9, 16, 65536, 10, 16, 65536, 4, 12, 65536, 8, 12, 65536, 9, 12, 65536, 10, 12, 65536, 10, 13, 65536, 10, 14, 65536, 10, 15, 65536, 10, 11, 0, 10, 10, 0, 10, 9, 0, 10, 8, 0, 10, 7, 0, 2, 8, 0, 11, 9, 196608, 12, 9, 196608, 13, 9, 196608, 13, 8, 196608, 14, 3, 196608, 14, 2, 196608, 65535, 65531, 196608, 65534, 65531, 196608, 65533, 65531, 196608, 65532, 65531, 196608, 65531, 65531, 196608, 65530, 65531, 196608, 65532, 65533, 196608, 65531, 65533, 196608, 65531, 65534, 196608, 65531, 65535, 196608, 65531, 0, 196608, 65531, 1, 196608, 65532, 0, 196608, 65533, 0, 196608, 65534, 0, 196608, 65535, 0, 196608, 0, 0, 196608, 1, 0, 196608, 1, 1, 196608, 2, 1, 196608, 1, 2, 196608, 1, 3, 196608, 1, 4, 0, 0, 4, 0, 0, 5, 0, 3, 1, 196608, 4, 1, 196608, 5, 1, 196608, 5, 0, 196608, 5, 65535, 196608, 5, 65534, 196608, 5, 65533, 131072, 5, 65532, 196608, 5, 65529, 196608, 4, 65532, 196608, 9, 3, 196608, 9, 4, 196608, 9, 5, 196608, 11, 3, 65536, 10, 3, 196608, 14, 1, 196608, 14, 5, 196608, 13, 5, 196608, 13, 6, 196608, 13, 7, 196608, 8, 5, 0, 7, 5, 0, 6, 5, 0, 5, 5, 0, 65526, 7, 196608, 65526, 6, 196608, 65524, 8, 196608, 65525, 8, 196608, 65525, 7, 196608, 65525, 6, 196608, 65524, 6, 196608, 65524, 7, 196608, 65523, 6, 196608, 65523, 7, 196608, 65522, 8, 196608, 65523, 8, 196608, 65522, 7, 196608, 65522, 6, 196608, 65530, 2, 196608, 65533, 65533, 196608, 65533, 65532, 196608, 0, 65531, 196608, 1, 65531, 196608, 0, 65532, 196608, 0, 65533, 196608, 0, 65534, 196608, 1, 65534, 196608, 1, 65535, 196608, 2, 65531, 196608, 3, 65531, 196608, 3, 65532, 196608, 2, 3, 0, 2, 4, 0, 1, 5, 0, 0, 3, 0, 2, 5, 0, 5, 9, 0, 6, 9, 0, 7, 9, 0, 7, 10, 0, 6, 10, 0, 5, 10, 0, 7, 8, 0, 6, 8, 0, 5, 8, 0, 9, 6, 0, 10, 6, 0, 4, 5, 0, 4, 6, 0, 4, 7, 0, 4, 8, 0, 3, 8, 0, 7, 16, 65536, 5, 16, 65536, 6, 16, 65536, 5, 12, 0, 5, 13, 0, 5, 14, 0, 6, 14, 0, 7, 14, 0, 7, 13, 0, 7, 12, 0, 65532, 18, 0, 65532, 19, 0, 65532, 20, 0, 65532, 21, 0, 65533, 21, 0, 65534, 20, 0, 65535, 21, 0, 0, 20, 0, 0, 19, 0, 0, 21, 0, 0, 18, 0, 65535, 22, 0, 65532, 22, 0, 65533, 22, 0, 0, 22, 0, 1, 19, 0, 2, 19, 0, 3, 19, 0, 3, 18, 0, 3, 17, 0, 65531, 19, 0, 65530, 19, 0, 65529, 19, 0, 65524, 9, 65536, 65534, 65525, 0, 65534, 65526, 0, 65535, 65526, 0, 65535, 65525, 0, 65535, 65524, 0, 65534, 65524, 0, 65534, 65523, 0, 65533, 65524, 0, 65533, 65525, 0, 65535, 65523, 0, 65533, 65523, 0, 65532, 65524, 0, 65532, 65525, 0, 65533, 65526, 0, 65532, 65523, 0, 65532, 65526, 0, 0, 65524, 0, 1, 65524, 0, 2, 65524, 0, 3, 65524, 0, 4, 65524, 0, 65533, 65527, 0, 65533, 65528, 0, 65533, 65529, 0, 65533, 65530, 0, 65534, 65530, 0, 65534, 65529, 0, 65534, 65528, 0, 65534, 65527, 0, 65534, 65532, 0, 65534, 65533, 0, 65530, 65530, 0, 65529, 65530, 0, 65528, 65531, 0, 65529, 65532, 131072, 65530, 65532, 0, 65529, 65531, 0, 65527, 65530, 0, 65526, 65530, 0, 65524, 65530, 196608, 65523, 65530, 196608, 65521, 65530, 131072, 65523, 65531, 131072, 65524, 65531, 131072, 65524, 65532, 131072, 65524, 65533, 131072, 65525, 65533, 131072, 65526, 65532, 131072, 65526, 65531, 131072, 65527, 65532, 131072, 65523, 65533, 131072, 65523, 65532, 131072, 65522, 65533, 131072, 65522, 65531, 131072, 65521, 65531, 131072, 65521, 65532, 131072, 65521, 65533, 131072, 65529, 65529, 131072, 65528, 65529, 131072, 65527, 65529, 131072, 65526, 65529, 131072, 65525, 65529, 131072, 65528, 65533, 131072, 65529, 65533, 131072, 65525, 65531, 131072, 65527, 65531, 131072, 65523, 65529, 131072, 65524, 65529, 131072, 65522, 65529, 131072, 65521, 65529, 131072, 65527, 65533, 131072, 65526, 65533, 131072, 65520, 65531, 131072, 65525, 65532, 131072, 65525, 65530, 131072, 65525, 65534, 131072, 65525, 65528, 131072, 65525, 65535, 131072, 65525, 0, 131072, 5, 65528, 131072, 6, 65528, 131072, 7, 65528, 131072, 8, 65528, 131072, 9, 65528, 131072, 10, 65528, 131072, 11, 65528, 131072, 12, 65528, 131072, 13, 65528, 131072, 14, 65524, 131072, 14, 65529, 131072, 14, 65530, 131072, 14, 65525, 131072, 14, 65526, 131072, 14, 65527, 131072, 14, 65528, 131072, 18, 65532, 131072, 18, 65533, 131072, 18, 65534, 131072, 18, 65535, 131072, 18, 0, 131072, 14, 4, 131072, 13, 3, 65536, 12, 3, 65536, 65519, 65531, 65536, 65519, 65530, 65536, 65519, 65529, 65536, 65519, 65528, 65536, 65519, 65532, 65536, 65519, 65533, 65536, 65519, 65534, 65536, 65519, 65535, 65536, 65519, 0, 65536, 65519, 1, 65536, 65519, 2, 65536, 65519, 3, 65536, 65520, 3, 65536, 65521, 3, 65536, 65522, 3, 65536, 65520, 2, 65536, 65523, 2, 65536, 65524, 2, 65536, 65522, 2, 65536, 65521, 2, 65536, 65523, 3, 65536, 65524, 3, 65536, 65524, 4, 65536, 65524, 5, 0, 65525, 2, 0, 65525, 3, 0, 65526, 3, 0, 65526, 2, 0, 65527, 2, 0, 65528, 2, 0, 65529, 2, 0, 65528, 3, 0, 65527, 3, 0, 65529, 3, 0, 65530, 3, 0, 65531, 3, 0, 65531, 2, 0, 65532, 2, 0, 65532, 3, 0, 65531, 4, 0, 65532, 4, 0, 65530, 4, 0, 65530, 5, 0, 65531, 5, 0, 65532, 5, 0, 9, 65526, 0, 9, 65527, 0, 9, 65525, 0, 8, 65526, 0, 10, 65526, 0, 4, 65523, 0, 5, 65523, 0, 6, 65523, 0, 9, 65523, 0, 10, 65523, 0, 11, 65523, 0, 14, 65523, 0, 7, 65523, 0, 8, 65523, 0, 12, 65523, 0, 13, 65523, 0, 9, 65524, 0, 8, 65525, 0, 10, 65525, 0, 13, 65531, 0, 12, 65531, 0, 11, 65531, 0, 10, 65531, 0, 9, 65531, 0, 8, 65531, 0, 17, 65534, 196608, 16, 65534, 196608, 15, 65534, 196608, 16, 65533, 196608, 15, 65533, 196608, 14, 65533, 196608, 14, 65534, 196608, 14, 65535, 196608, 15, 65535, 196608, 16, 65535, 196608, 14, 65531, 196608, 15, 65531, 196608, 16, 65531, 196608, 17, 65531, 196608, 18, 65531, 196608, 18, 1, 196608, 17, 1, 196608, 16, 1, 196608, 15, 1, 196608, 13, 65533, 131072, 13, 65534, 131072, 13, 65535, 131072, 12, 1, 131072, 12, 0, 131072, 12, 65535, 131072, 12, 65534, 131072, 11, 65533, 131072, 11, 65534, 131072, 11, 65535, 131072, 11, 0, 131072, 11, 1, 131072, 12, 65533, 131072, 10, 65533, 131072, 10, 65534, 131072, 10, 65535, 131072, 10, 0, 131072, 10, 1, 131072, 8, 3, 131072, 7, 3, 131072, 6, 3, 131072, 5, 2, 131072, 5, 3, 131072, 6, 65535, 131072, 8, 65534, 131072, 8, 65533, 131072, 7, 65533, 131072, 6, 65533, 131072, 7, 65535, 131072, 8, 65535, 131072, 8, 65532, 131072, 4, 65525, 131072, 5, 65525, 131072, 5, 65526, 131072, 5, 65527, 131072, 4, 65529, 131072, 3, 65529, 131072, 2, 65529, 131072, 2, 65530, 131072, 1, 7, 131072, 65531, 7, 131072, 2, 7, 131072, 0, 7, 131072, 65535, 7, 131072, 65534, 7, 131072, 65533, 7, 131072, 65532, 7, 131072, 65530, 7, 131072, 65526, 10, 131072, 65527, 10, 131072, 65527, 13, 131072, 65527, 14, 131072, 65527, 15, 131072, 65527, 16, 131072, 65527, 17, 131072, 65527, 18, 131072, 65527, 19, 131072, 65528, 19, 131072, 65527, 11, 131072, 65527, 12, 131072, 65525, 10, 65536, 65524, 10, 65536)
+}
+
+[node name="Systems" type="Node" parent="." unique_id=1670922]
+
+[node name="MovementSystem" type="Node" parent="Systems" unique_id=1907277715 node_paths=PackedStringArray("nav_grid_map")]
+script = ExtResource("7_vnv7o")
+nav_grid_map = NodePath("../../NavGridMap")
+
+[node name="SquadMember" parent="." unique_id=1147932913 instance=ExtResource("4_r4vib")]
+transform = Transform3D(-1, 0, 8.742277e-08, 0, 1, 0, -8.742277e-08, 0, -1, -2, 0, -11)
+
+[node name="Camera3D" parent="SquadMember/Head/SubViewport" parent_id_path=PackedInt32Array(1147932913, 178107938) index="0" unique_id=1130093605]
+transform = Transform3D(-1, 0, 8.742277e-08, 0, 1, 0, -8.742277e-08, 0, -1, -2, 0, -11.3)
+
+[node name="SquadMember2" parent="." unique_id=1965062692 instance=ExtResource("4_r4vib")]
+transform = Transform3D(-1, 0, 8.742277e-08, 0, 1, 0, -8.742277e-08, 0, -1, -3, 0, -11)
+
+[node name="Camera3D" parent="SquadMember2/Head/SubViewport" parent_id_path=PackedInt32Array(1965062692, 178107938) index="0" unique_id=1130093605]
+transform = Transform3D(-1, 0, 8.742277e-08, 0, 1, 0, -8.742277e-08, 0, -1, -3, 0, -11.3)
+
+[node name="SquadMember3" parent="." unique_id=720618946 instance=ExtResource("4_r4vib")]
+transform = Transform3D(-1, 0, 8.742277e-08, 0, 1, 0, -8.742277e-08, 0, -1, -3, 0, -10)
+
+[node name="Camera3D" parent="SquadMember3/Head/SubViewport" parent_id_path=PackedInt32Array(720618946, 178107938) index="0" unique_id=1130093605]
+transform = Transform3D(-1, 0, 8.742277e-08, 0, 1, 0, -8.742277e-08, 0, -1, -3, 0, -10.3)
+
+[node name="SquadMember4" parent="." unique_id=92039277 instance=ExtResource("4_r4vib")]
+transform = Transform3D(-4.371138e-08, 0, -1, 0, 1, 0, 1, 0, -4.371138e-08, -1, 0, -12)
+
+[node name="Camera3D" parent="SquadMember4/Head/SubViewport" parent_id_path=PackedInt32Array(92039277, 178107938) index="0" unique_id=1130093605]
+transform = Transform3D(-4.371138e-08, 0, -1, 0, 1, 0, 1, 0, -4.371138e-08, -1.3, 0, -12)
+
+[node name="Controllers" type="Node" parent="." unique_id=505859512]
+
+[node name="PlayerController" type="Node" parent="Controllers" unique_id=1499845566 groups=["player_controller"]]
+script = ExtResource("7_d5x7l")
+
+[node name="SquadController" type="Node" parent="Controllers" unique_id=67789478]
+script = ExtResource("8_rtcij")
+
+[node name="Enemies" type="Node3D" parent="." unique_id=956352993]
+
+[node name="Enemy" parent="Enemies" unique_id=1023231518 instance=ExtResource("9_rtcij")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, -8)
+view_angle = 90.0
+
+[node name="Enemy2" parent="Enemies" unique_id=296216684 instance=ExtResource("9_rtcij")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0, 1)
+
+[node name="Enemy3" parent="Enemies" unique_id=113719104 instance=ExtResource("9_rtcij")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 0, -8)
+
+[node name="Enemy4" parent="Enemies" unique_id=1038083784 instance=ExtResource("9_rtcij")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29, 0, -16)
+
+[node name="Spawners" type="Node3D" parent="." unique_id=2001925371]
+
+[node name="EnemySpawner" type="Node3D" parent="Spawners" unique_id=1412106200 node_paths=PackedStringArray("movement_system", "squad_controller")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, -3)
+script = ExtResource("10_ukwr8")
+enemy_scene = ExtResource("9_rtcij")
+movement_system = NodePath("../../Systems/MovementSystem")
+squad_controller = NodePath("../../Controllers/SquadController")
+max_alive = 1
+spawn_interval = 3.0
+metadata/_custom_type_script = "uid://bgaaveh2uyme5"
+
+[editable path="SquadMember"]
+[editable path="SquadMember/Head/girl1"]
+[editable path="SquadMember2"]
+[editable path="SquadMember2/Head/girl1"]
+[editable path="SquadMember3"]
+[editable path="SquadMember3/Head/girl1"]
+[editable path="SquadMember4"]
+[editable path="SquadMember4/Head/girl1"]

@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://myqrgk58gs58"]
+
+[ext_resource type="Script" uid="uid://k30g260niim0" path="res://grid_actor/enemy/enemy.gd" id="1_jo7br"]
+[ext_resource type="Shader" uid="uid://xqxnmvuueu6n" path="res://assets/shader/character_damage.gdshader" id="2_chbgn"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_md5e7"]
+albedo_color = Color(1, 0, 0, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_mv5pn"]
+material = SubResource("StandardMaterial3D_md5e7")
+radius = 0.28
+height = 1.81
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_mi1fy"]
+material = SubResource("StandardMaterial3D_md5e7")
+radius = 0.41
+height = 1.12
+
+[sub_resource type="BoxMesh" id="BoxMesh_yvpx7"]
+size = Vector3(0.65, 0.17, 0.135)
+
+[sub_resource type="BoxMesh" id="BoxMesh_28ndn"]
+size = Vector3(0.97148436, 0.3198633, 0.135)
+
+[node name="Enemy" type="Node3D" unique_id=1023231518]
+script = ExtResource("1_jo7br")
+think_interval_ticks = 10
+require_visibility_to_acquire_target = false
+attack_damage = 40
+max_health = 300
+travel_time = 1.0
+damage_shader = ExtResource("2_chbgn")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1755069028]
+mesh = SubResource("CapsuleMesh_mv5pn")
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="." unique_id=190103082]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0.5, 0)
+mesh = SubResource("CapsuleMesh_mi1fy")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=2009019713]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5431149, -0.45587063)
+mesh = SubResource("BoxMesh_yvpx7")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="." unique_id=840233740]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.43585265, 0.43675452, -0.57823324)
+mesh = SubResource("BoxMesh_28ndn")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="." unique_id=1356082328]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -0.45039767, 0.51168615, -0.49168873)
+mesh = SubResource("BoxMesh_28ndn")
