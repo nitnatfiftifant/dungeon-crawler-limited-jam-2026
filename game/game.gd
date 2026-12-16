@@ -11,6 +11,7 @@ func _enter_tree() -> void:
 	_load_level()
 
 
+
 func _load_level() -> void:
 	var gui := get_node_or_null(
 		"SubViewportContainer/SubViewport/GUI"
@@ -49,6 +50,10 @@ func _load_level() -> void:
 		"Controllers/SquadController"
 	) as SquadController
 
+	var player_controller := level_instance.get_node_or_null(
+		"Controllers/PlayerController"
+	) as PlayerController
+
 	if movement_system == null:
 		push_error("Game: MovementSystem not found in level")
 		level_instance.free()
@@ -56,6 +61,11 @@ func _load_level() -> void:
 
 	if squad_controller == null:
 		push_error("Game: SquadController not found in level")
+		level_instance.free()
+		return
+
+	if player_controller == null:
+		push_error("Game: PlayerController not found in level")
 		level_instance.free()
 		return
 
@@ -79,10 +89,75 @@ func _load_level() -> void:
 		member_index
 	)
 
-	# Добавляем уровень только после настройки всех зависимостей.
+	_inject_gui_dependencies(
+		gui,
+		movement_system,
+		squad_controller,
+		player_controller
+	)
+
 	add_child(level_instance)
 
 	current_level = level_instance
+
+
+
+func _inject_gui_dependencies(
+	gui: GUI,
+	movement_system: MovementSystem,
+	squad_controller: SquadController,
+	player_controller: PlayerController
+) -> void:
+	var nav_grid := movement_system.nav_grid_map
+
+	# GUI
+	gui.squad_controller = squad_controller
+
+	# Камеры отряда
+	var squad_camera_ui := gui.get_node_or_null(
+		"SquadCameraUI"
+	) as SquadCameraUI
+
+	if squad_camera_ui:
+		squad_camera_ui.squad_controller = squad_controller
+		squad_camera_ui.player_controller = player_controller
+	else:
+		push_error("Game: SquadCameraUI not found")
+
+	# Обычная миникарта
+	var minimap := gui.get_node_or_null(
+		"PanelContainer2/NinePatchRect/MiniMapSubViewportContainer"
+	) as MiniMap
+
+	if minimap:
+		minimap.nav_grid = nav_grid
+		minimap.squad_controller = squad_controller
+	else:
+		push_error("Game: MiniMap not found")
+
+	# Тактическая карта
+	var tactical_map := gui.get_node_or_null(
+		"PanelContainer/TacticalPanel/HBoxContainer/NinePatchRect2/TacticalMapSubViewportContainer"
+	) as TacticalMap
+
+	if tactical_map:
+		tactical_map.nav_grid = nav_grid
+		tactical_map.squad_controller = squad_controller
+	else:
+		push_error("Game: TacticalMap not found")
+
+	# Контроллер тактического интерфейса
+	var tactical_controller := gui.get_node_or_null(
+		"PanelContainer/TacticalPanel/TacticalController"
+	) as TacticalController
+
+	if tactical_controller:
+		tactical_controller.squad_controller = squad_controller
+		tactical_controller.player_controller = player_controller
+		tactical_controller.tactical_map = tactical_map
+	else:
+		push_error("Game: TacticalController not found")
+
 
 
 func _inject_level_dependencies(

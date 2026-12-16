@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cudb7tvnn1ruc" path="res://game/game.gd" id="1_l1rk1"]
 [ext_resource type="PackedScene" uid="uid://bfu3y72icryfe" path="res://ui/main_menu/main_menu.tscn" id="2_h7iqs"]
-[ext_resource type="PackedScene" uid="uid://bh8v5s3wf3r7c" path="res://levels/level.tscn" id="2_u5opy"]
+[ext_resource type="PackedScene" uid="uid://ckaeqe8vpyxej" path="res://levels/level1.tscn" id="2_y36n6"]
 [ext_resource type="PackedScene" uid="uid://c70ap0fwebkym" path="res://ui/pause_menu/pause_menu.tscn" id="3_4fuuu"]
 [ext_resource type="Shader" uid="uid://bv21sjwnv4u4j" path="res://assets/shader/color_quantization.gdshader" id="4_4fuuu"]
 [ext_resource type="PackedScene" uid="uid://nj3q8dftckpy" path="res://ui/gui/gui.tscn" id="4_dakft"]
@@ -16,7 +16,7 @@ shader_parameter/palette_size = 64
 
 [node name="Game" type="Node" unique_id=1541890289]
 script = ExtResource("1_l1rk1")
-level_scene = ExtResource("2_u5opy")
+level_scene = ExtResource("2_y36n6")
 
 [node name="SubViewportContainer" type="SubViewportContainer" parent="." unique_id=1481735985]
 process_mode = 3
@@ -41,9 +41,7 @@ audio_listener_enable_3d = true
 size = Vector2i(400, 225)
 render_target_update_mode = 4
 
-[node name="GUI" parent="SubViewportContainer/SubViewport" unique_id=1324533605 node_paths=PackedStringArray("map_tiles", "tactical_map") instance=ExtResource("4_dakft")]
-map_tiles = NodePath("")
-tactical_map = NodePath("")
+[node name="GUI" parent="SubViewportContainer/SubViewport" unique_id=1324533605 instance=ExtResource("4_dakft")]
 
 [node name="PauseMenu" parent="SubViewportContainer/SubViewport" unique_id=1749787276 instance=ExtResource("3_4fuuu")]
 visible = false

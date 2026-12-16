@@ -5248,6 +5248,7 @@ script = ExtResource("10_ukwr8")
 enemy_scene = ExtResource("9_rtcij")
 movement_system = NodePath("../../Systems/MovementSystem")
 squad_controller = NodePath("../../Controllers/SquadController")
+spawn_limit = 0
 max_alive = 1
 spawn_interval = 3.0
 metadata/_custom_type_script = "uid://bgaaveh2uyme5"
