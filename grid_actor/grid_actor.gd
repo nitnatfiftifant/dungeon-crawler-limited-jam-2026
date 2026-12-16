@@ -77,6 +77,7 @@ var current_health: int
 
 
 var movement_system: MovementSystem
+var simulation_manager: SimulationManager
 
 ## Эти флаги описывают только состояние визуальных анимаций.
 ## Они не должны использоваться для блокировки игровых действий.
@@ -109,16 +110,16 @@ func _ready() -> void:
 			as MovementSystem
 		)
 
-	# Выравниваем поворот из редактора по ближайшим 90 градусам.
+	if simulation_manager == null:
+		simulation_manager = (
+			get_tree().get_first_node_in_group("simulation_manager")
+			as SimulationManager
+		)
+
 	facing = posmod(roundi(global_rotation.y / (PI / 2.0)), 4)
 	global_rotation.y = facing * PI / 2.0
 
 	current_health = max_health
-
-	var simulation_manager := (
-		get_tree().get_first_node_in_group("simulation_manager")
-		as SimulationManager
-	)
 
 	if simulation_manager:
 		simulation_manager.pause_changed.connect(
@@ -263,16 +264,13 @@ func is_busy() -> bool:
 
 ## Блокирует следующий шаг/поворот на время анимации (в тиках симуляции).
 func start_action(duration: float) -> void:
-	var simulation_manager := (
-		get_tree().get_first_node_in_group("simulation_manager")
-		as SimulationManager
-	)
+	if simulation_manager == null:
+		return
 
-	if simulation_manager:
-		action_cooldown_remaining = maxi(
-			1,
-			roundi(duration * simulation_manager.tick_rate)
-		)
+	action_cooldown_remaining = maxi(
+		1,
+		roundi(duration * simulation_manager.tick_rate)
+	)
 
 
 ## Запрашивает шаг вперёд (Vector3.FORWARD) или назад (Vector3.BACK).
@@ -542,11 +540,6 @@ func attack() -> bool:
 
 ## Создаёт снаряд после установленной задержки.
 func spawn_projectile_after_delay() -> void:
-	var simulation_manager := (
-		get_tree().get_first_node_in_group("simulation_manager")
-		as SimulationManager
-	)
-
 	if simulation_manager == null:
 		push_error(name + ": SimulationManager not found")
 		return
@@ -569,9 +562,14 @@ func spawn_projectile_after_delay() -> void:
 	if projectile == null:
 		return
 
-	get_tree().current_scene.add_child(projectile)
+	# Снаряд должен принадлежать уровню, а не корню всей игры.
+	var projectile_parent := get_parent()
 
-	# Выстрел всегда идёт из центра клетки строго по направлению взгляда.
+	if projectile_parent == null:
+		projectile_parent = get_tree().current_scene
+
+	projectile_parent.add_child(projectile)
+
 	var origin := movement_system.cell_to_world(
 		movement_system.get_actor_cell(self)
 	)

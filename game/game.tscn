@@ -102,21 +102,17 @@ bones/71/rotation = Quaternion(-0.036530465, -0.025063168, -0.07845577, 0.995932
 bones/72/rotation = Quaternion(0.48413095, -0.020039376, -0.0071570366, 0.8747369)
 bones/74/rotation = Quaternion(0.35052398, -0.00894983, 0.025578644, 0.93616164)
 
-[node name="Enemy" parent="Level/Enemies" parent_id_path=PackedInt32Array(1841874475, 956352993) index="0" unique_id=1023231518 node_paths=PackedStringArray("squad_controller", "simulation_manager")]
+[node name="Enemy" parent="Level/Enemies" parent_id_path=PackedInt32Array(1841874475, 956352993) index="0" unique_id=1023231518 node_paths=PackedStringArray("squad_controller")]
 squad_controller = NodePath("../../Controllers/SquadController")
-simulation_manager = NodePath("../../../SimulationManager")
 
-[node name="Enemy2" parent="Level/Enemies" parent_id_path=PackedInt32Array(1841874475, 956352993) index="1" unique_id=296216684 node_paths=PackedStringArray("squad_controller", "simulation_manager")]
+[node name="Enemy2" parent="Level/Enemies" parent_id_path=PackedInt32Array(1841874475, 956352993) index="1" unique_id=296216684 node_paths=PackedStringArray("squad_controller")]
 squad_controller = NodePath("../../Controllers/SquadController")
-simulation_manager = NodePath("../../../SimulationManager")
 
-[node name="Enemy3" parent="Level/Enemies" parent_id_path=PackedInt32Array(1841874475, 956352993) index="2" unique_id=113719104 node_paths=PackedStringArray("squad_controller", "simulation_manager")]
+[node name="Enemy3" parent="Level/Enemies" parent_id_path=PackedInt32Array(1841874475, 956352993) index="2" unique_id=113719104 node_paths=PackedStringArray("squad_controller")]
 squad_controller = NodePath("../../Controllers/SquadController")
-simulation_manager = NodePath("../../../SimulationManager")
 
-[node name="Enemy4" parent="Level/Enemies" parent_id_path=PackedInt32Array(1841874475, 956352993) index="3" unique_id=1038083784 node_paths=PackedStringArray("squad_controller", "simulation_manager")]
+[node name="Enemy4" parent="Level/Enemies" parent_id_path=PackedInt32Array(1841874475, 956352993) index="3" unique_id=1038083784 node_paths=PackedStringArray("squad_controller")]
 squad_controller = NodePath("../../Controllers/SquadController")
-simulation_manager = NodePath("../../../SimulationManager")
 
 [node name="EnemySpawner" parent="Level/Spawners" parent_id_path=PackedInt32Array(1841874475, 2001925371) index="0" unique_id=1412106200 node_paths=PackedStringArray("simulation_manager")]
 simulation_manager = NodePath("../../../SimulationManager")

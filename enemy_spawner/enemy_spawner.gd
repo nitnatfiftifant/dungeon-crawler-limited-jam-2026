@@ -163,12 +163,10 @@ func _spawn_enemy(cell: Vector3i) -> bool:
 	var parent: Node = spawn_parent
 
 	if not is_instance_valid(parent):
-		parent = get_tree().current_scene
+		parent = get_parent()
 
 	if parent == null:
-		push_error(name + ": No valid spawn parent or current scene")
-		enemy.free()
-		return false
+		parent = get_tree().current_scene
 
 	# Позиция в мировых координатах.
 	var spawn_transform := global_transform

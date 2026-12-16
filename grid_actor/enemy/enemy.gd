@@ -5,10 +5,6 @@ class_name Enemy
 ## Ссылка на контроллер отряда игрока.
 @export var squad_controller: SquadController
 
-## Менеджер тактической симуляции.
-@export var simulation_manager: SimulationManager
-
-
 @export_group("Мышление ИИ")
 
 ## Интервал между решениями ИИ в игровых тиках.
