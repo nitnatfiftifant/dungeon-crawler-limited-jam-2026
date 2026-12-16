@@ -26,8 +26,8 @@ size = Vector3(0.97148436, 0.3198633, 0.135)
 script = ExtResource("1_jo7br")
 think_interval_ticks = 10
 require_visibility_to_acquire_target = false
-attack_damage = 40
-max_health = 300
+attack_damage = 4
+max_health = 10
 travel_time = 1.0
 damage_shader = ExtResource("2_chbgn")
 

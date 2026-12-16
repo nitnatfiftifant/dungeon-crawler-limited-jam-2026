@@ -16,8 +16,8 @@ size = Vector3(0.65, 0.17, 0.135)
 
 [node name="Enemy" type="Node3D" unique_id=1023231518]
 script = ExtResource("1_gn5qb")
-attack_damage = 10
-max_health = 50
+attack_damage = 1
+max_health = 2
 damage_shader = ExtResource("2_5bebm")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1755069028]

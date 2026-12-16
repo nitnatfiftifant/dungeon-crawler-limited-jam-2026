@@ -6,11 +6,20 @@ signal movement_finished
 signal health_changed(current_health: float, max_health: float)
 signal died(actor: GridActor)
 
+## Направления взгляда в клетках: 0 - вперёд (-Z), 1 - влево, 2 - назад, 3 - вправо.
+## GridMap уровня не должен быть повёрнут.
+const FACING_CELLS: Array[Vector3i] = [
+	Vector3i(0, 0, -1),
+	Vector3i(-1, 0, 0),
+	Vector3i(0, 0, 1),
+	Vector3i(1, 0, 0),
+]
+
 
 @export_group("Боевая система")
 
 ## Урон, наносимый одной атакой.
-@export var attack_damage: int = 30
+@export_range(1, 10) var attack_damage: int = 1
 
 ## Максимальная дистанция атаки в клетках.
 @export var attack_range_cells: int = 1
@@ -30,12 +39,16 @@ signal died(actor: GridActor)
 ## Текущее оставшееся время перезарядки в игровых тиках.
 var attack_cooldown_remaining := 0
 
-var rotation_target_angle := 0.0
+## Сколько тиков персонаж ещё занят шагом или поворотом.
+var action_cooldown_remaining := 0
+
+## Логическое направление взгляда (индекс в FACING_CELLS).
+var facing := 0
 
 @export_group("Здоровье")
 
 ## Максимальное количество очков здоровья.
-@export_range(1, 1000) var max_health: int = 100
+@export_range(1, 10) var max_health: int = 10
 
 ## Текущее количество очков здоровья.
 var current_health: int
@@ -95,9 +108,11 @@ func _ready() -> void:
 			get_tree().get_first_node_in_group("movement_system")
 			as MovementSystem
 		)
-		if movement_system:
-			print("Найдено!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!")
-	
+
+	# Выравниваем поворот из редактора по ближайшим 90 градусам.
+	facing = posmod(roundi(global_rotation.y / (PI / 2.0)), 4)
+	global_rotation.y = facing * PI / 2.0
+
 	current_health = max_health
 
 	var simulation_manager := (
@@ -166,8 +181,6 @@ func setup_damage_overlay() -> void:
 		true,
 		false
 	)
-
-	print(name, " damage overlay meshes: ", meshes.size())
 
 	for node in meshes:
 		var mesh := node as MeshInstance3D
@@ -243,10 +256,27 @@ func find_model_animator() -> AnimationPlayer:
 # MOVEMENT
 # --------------------------------------------------
 
-## Запрашивает логический шаг. Состояние Tween не блокирует запрос.
-func request_step(local_direction: Vector3) -> void:
-	print(name, " REQUEST STEP: ", local_direction)
+## Занят ли персонаж предыдущим шагом или поворотом.
+func is_busy() -> bool:
+	return action_cooldown_remaining > 0
 
+
+## Блокирует следующий шаг/поворот на время анимации (в тиках симуляции).
+func start_action(duration: float) -> void:
+	var simulation_manager := (
+		get_tree().get_first_node_in_group("simulation_manager")
+		as SimulationManager
+	)
+
+	if simulation_manager:
+		action_cooldown_remaining = maxi(
+			1,
+			roundi(duration * simulation_manager.tick_rate)
+		)
+
+
+## Запрашивает шаг вперёд (Vector3.FORWARD) или назад (Vector3.BACK).
+func request_step(local_direction: Vector3) -> void:
 	if movement_system == null or not is_alive:
 		return
 
@@ -261,79 +291,67 @@ func request_move_to_cell(target_cell: Vector3i) -> bool:
 	return movement_system.try_move_to_cell(self, target_cell)
 
 
-## Запускает только визуальную анимацию поворота.
+## Поворот на 90 градусов: положительный угол - влево.
 func request_turn(angle: float) -> void:
-	if not is_alive:
+	if not is_alive or is_busy():
 		return
 
-	animate_rotation_to(global_rotation.y + angle)
+	set_facing(facing + roundi(angle / (PI / 2.0)))
+	start_action(turn_time)
 
 
-## Поворачивает персонажа в сторону заданного направления.
+## Поворачивает персонажа в сторону заданного направления в мире.
 func face_direction(direction: Vector3) -> void:
-	if direction.is_zero_approx() or movement_system == null:
+	if direction.is_zero_approx() or not is_alive or is_busy():
 		return
 
-	var grid_direction := (
-		movement_system.nav_grid_map.global_transform.basis.inverse()
-		* direction
-	)
+	var new_facing := facing_from(direction)
 
-	var target_direction: Vector3
+	if new_facing == facing:
+		return
 
-	if absf(grid_direction.x) > absf(grid_direction.z):
-		target_direction = Vector3(signf(grid_direction.x), 0.0, 0.0)
-	else:
-		target_direction = Vector3(0.0, 0.0, signf(grid_direction.z))
+	set_facing(new_facing)
+	start_action(turn_time)
 
-	var world_direction := (
-		movement_system.nav_grid_map.global_transform.basis
-		* target_direction
-	).normalized()
 
-	var target_angle := atan2(-world_direction.x, -world_direction.z)
+## Ближайшее из четырёх направлений для вектора.
+func facing_from(direction: Vector3) -> int:
+	if absf(direction.x) > absf(direction.z):
+		return 1 if direction.x < 0.0 else 3
 
-	var angle_difference := wrapf(
-		target_angle - global_rotation.y,
+	return 0 if direction.z < 0.0 else 2
+
+
+func get_forward_cell() -> Vector3i:
+	return FACING_CELLS[facing]
+
+
+## Меняет логическое направление сразу, анимация догоняет.
+func set_facing(value: int) -> void:
+	facing = posmod(value, 4)
+
+	if rotation_tween and rotation_tween.is_valid():
+		rotation_tween.kill()
+
+	var difference := wrapf(
+		facing * PI / 2.0 - global_rotation.y,
 		-PI,
 		PI
 	)
 
-	if is_zero_approx(angle_difference):
+	if is_zero_approx(difference):
+		is_turning = false
 		return
 
-	animate_rotation_to(global_rotation.y + angle_difference)
-
-
-## Запускает или заменяет визуальную анимацию поворота.
-func animate_rotation_to(target_angle: float) -> void:
-	# Если уже поворачиваемся практически к тому же углу,
-	# не перезапускаем Tween.
-	if rotation_tween and rotation_tween.is_running():
-		var difference := wrapf(
-			target_angle - rotation_target_angle,
-			-PI,
-			PI
-		)
-
-		if absf(difference) < 0.01:
-			return
-
-		rotation_tween.kill()
-
-	rotation_target_angle = target_angle
 	is_turning = true
 
 	var new_tween := create_tween()
 	rotation_tween = new_tween
 
-	new_tween.set_trans(Tween.TRANS_LINEAR)
-	new_tween.set_ease(Tween.EASE_IN_OUT)
-
 	new_tween.tween_property(
 		self,
 		"global_rotation:y",
-		target_angle,
+		global_rotation.y + difference,
 		turn_time
 	)
 
@@ -341,30 +359,6 @@ func animate_rotation_to(target_angle: float) -> void:
 		if rotation_tween == new_tween:
 			is_turning = false
 	)
-
-
-## Запускает визуальный поворот и перемещение независимо друг от друга.
-func move_to_with_rotation(
-	target_position: Vector3,
-	direction: Vector3
-) -> void:
-	if direction.is_zero_approx():
-		move_to(target_position)
-		return
-
-	var target_angle := atan2(
-		-direction.x,
-		-direction.z
-	)
-
-	var angle_difference := wrapf(
-		target_angle - global_rotation.y,
-		-PI,
-		PI
-	)
-
-	animate_rotation_to(global_rotation.y + angle_difference)
-	move_to(target_position)
 
 
 ## Запускает или заменяет визуальную анимацию перемещения.
@@ -472,15 +466,23 @@ func die() -> void:
 	set_process(false)
 	set_physics_process(false)
 
-	print(name, " died")
+	_on_death_finished()
+
+
+## Вызывается после вспышки смерти.
+func _on_death_finished() -> void:
+	pass
 
 
 # --------------------------------------------------
 # COMBAT
 # --------------------------------------------------
 
-## Уменьшает оставшуюся перезарядку на один игровой тик.
+## Уменьшает перезарядку оружия и действия на один игровой тик.
 func process_combat_tick() -> void:
+	if action_cooldown_remaining > 0:
+		action_cooldown_remaining -= 1
+
 	if attack_cooldown_remaining > 0:
 		attack_cooldown_remaining -= 1
 
@@ -510,19 +512,6 @@ func is_target_in_front(target: GridActor) -> bool:
 
 	var difference := target_cell - current_cell
 
-	var forward := -global_transform.basis.z
-
-	var grid_forward := (
-		movement_system.nav_grid_map.global_transform.basis.inverse()
-		* forward
-	).normalized()
-
-	var forward_cell := Vector3i(
-		roundi(grid_forward.x),
-		roundi(grid_forward.y),
-		roundi(grid_forward.z)
-	)
-
 	var distance := (
 		absi(difference.x)
 		+ absi(difference.y)
@@ -532,7 +521,7 @@ func is_target_in_front(target: GridActor) -> bool:
 	if distance == 0:
 		return false
 
-	return difference == forward_cell * distance
+	return difference == get_forward_cell() * distance
 
 
 ## Начинает атаку, если персонаж готов стрелять.
@@ -582,11 +571,14 @@ func spawn_projectile_after_delay() -> void:
 
 	get_tree().current_scene.add_child(projectile)
 
-	var direction := -global_transform.basis.z
+	# Выстрел всегда идёт из центра клетки строго по направлению взгляда.
+	var origin := movement_system.cell_to_world(
+		movement_system.get_actor_cell(self)
+	)
 
 	projectile.launch(
-		global_position,
-		direction,
+		origin,
+		Vector3(get_forward_cell()),
 		self,
 		muzzle
 	)

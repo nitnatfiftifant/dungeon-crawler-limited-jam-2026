@@ -15,9 +15,9 @@ height = 1.095
 script = ExtResource("1_33nvw")
 require_visibility_to_acquire_target = false
 retarget_each_tick = true
-attack_damage = 10
-max_health = 20
-travel_time = 0.6
+attack_damage = 1
+max_health = 1
+travel_time = 0.3
 damage_shader = ExtResource("2_tpbu5")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1755069028]

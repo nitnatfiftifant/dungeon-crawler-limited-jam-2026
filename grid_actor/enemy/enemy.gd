@@ -75,7 +75,6 @@ func _ready() -> void:
 		push_error(name + ": MovementSystem is not assigned")
 
 	add_to_group("enemies")
-	died.connect(_on_died)
 
 
 func _exit_tree() -> void:
@@ -193,11 +192,10 @@ func get_grid_distance(member: SquadMember) -> int:
 
 
 func is_member_in_front(member: SquadMember) -> bool:
-	var grid_basis := movement_system.nav_grid_map.global_transform.basis
-
-	var forward := grid_basis.inverse() * (-global_transform.basis.z)
-	var to_target := grid_basis.inverse() * (
-		member.global_position - global_position
+	var forward := Vector3(get_forward_cell())
+	var to_target := Vector3(
+		movement_system.get_actor_cell(member)
+		- movement_system.get_actor_cell(self)
 	)
 
 	forward.y = 0.0
@@ -284,5 +282,5 @@ func attack_target() -> void:
 	attack_cooldown_remaining = attack_cooldown_ticks
 
 
-func _on_died(_actor: GridActor) -> void:
+func _on_death_finished() -> void:
 	queue_free()

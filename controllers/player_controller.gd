@@ -59,6 +59,10 @@ func set_viewed_member(member: SquadMember) -> void:
 	if viewed_member == member:
 		return
 
+	# Боец, на которого больше не смотрим, возвращается под управление ИИ.
+	if controlled_member != member:
+		release_control()
+
 	viewed_member = member
 	viewed_member_changed.emit(viewed_member)
 
@@ -134,7 +138,8 @@ func switch_squad_member(direction: int) -> void:
 		members.size()
 	)
 
-	take_control(members[next_index])
+	# Только смотрим: приказ отменится, когда игрок начнёт управлять бойцом.
+	set_viewed_member(members[next_index])
 
 func take_control(member: SquadMember) -> void:
 	if squad_controller == null:

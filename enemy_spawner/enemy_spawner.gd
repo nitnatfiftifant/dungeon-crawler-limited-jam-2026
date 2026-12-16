@@ -190,18 +190,7 @@ func _spawn_enemy(cell: Vector3i) -> bool:
 
 	total_spawned += 1
 
-	print(name, ": spawned ", enemy.name, " at ", cell)
-
 	enemy_spawned.emit(enemy)
-	
-	print(
-	"SPAWN CHECK | ",
-	enemy.name,
-	" | position: ", enemy.global_position,
-	" | cell: ", movement_system.world_to_cell(enemy.global_position),
-	" | group: ", enemy.is_in_group("grid_actors"),
-	" | registered: ", movement_system.actor_cells.has(enemy)
-)
 
 	return true
 

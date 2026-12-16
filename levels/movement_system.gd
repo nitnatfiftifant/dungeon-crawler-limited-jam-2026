@@ -95,26 +95,6 @@ func cell_to_world(cell: Vector3i) -> Vector3:
 		nav_grid_map.map_to_local(cell)
 	)
 
-func debug_actor_registration() -> void:
-	print("--- MOVEMENT SYSTEM CHECK ---")
-	print("MovementSystem ID: ", get_instance_id())
-	print("NavGridMap ID: ", nav_grid_map.get_instance_id())
-
-	for actor in actor_cells:
-		if not is_instance_valid(actor):
-			continue
-
-		var registered_cell: Vector3i = actor_cells[actor]
-		var actual_cell := world_to_cell(actor.global_position)
-
-		print(
-			actor.name,
-			" | registered: ", registered_cell,
-			" | recalculated: ", actual_cell,
-			" | world: ", actor.global_position,
-			" | occupant: ", occupants.get(registered_cell) == actor
-		)
-
 # --------------------------------------------------
 # ACTOR REGISTRATION
 # --------------------------------------------------
@@ -124,13 +104,6 @@ func register_actor(actor: GridActor) -> void:
 		return
 
 	var cell := world_to_cell(actor.global_position)
-
-	print("--- REGISTER ACTOR ---")
-	print("Actor: ", actor.name)
-	print("World position: ", actor.global_position)
-	print("Calculated cell: ", cell)
-	print("MovementSystem ID: ", get_instance_id())
-	print("NavGridMap ID: ", nav_grid_map.get_instance_id())
 
 	if occupants.has(cell):
 		push_warning(
@@ -142,7 +115,7 @@ func register_actor(actor: GridActor) -> void:
 	actor_cells[actor] = cell
 	occupants[cell] = actor
 
-	print("Registered successfully: ", actor.name, " at ", cell)
+	actor.global_position = cell_to_world(cell)
 
 
 func unregister_actor(actor: GridActor) -> void:
@@ -155,8 +128,6 @@ func unregister_actor(actor: GridActor) -> void:
 		occupants.erase(cell)
 
 	actor_cells.erase(actor)
-
-	print(actor.name, " unregistered at ", cell)
 
 
 # --------------------------------------------------
@@ -182,31 +153,20 @@ func try_step(actor: GridActor, local_direction: Vector3) -> bool:
 	if not actor.is_alive:
 		return false
 
-	var world_direction := (
-		actor.global_transform.basis * local_direction
-	).normalized()
+	var delta := actor.get_forward_cell()
 
-	var grid_direction := (
-		nav_grid_map.global_transform.basis.inverse() * world_direction
-	).normalized()
+	# Vector3.BACK - это положительный Z.
+	if local_direction.z > 0.0:
+		delta = -delta
 
-	var delta := Vector3i(
-		roundi(grid_direction.x),
-		roundi(grid_direction.y),
-		roundi(grid_direction.z)
-	)
-
-	var current_cell: Vector3i = actor_cells[actor]
-	var target_cell := current_cell + delta
-
-	return try_move_to_cell(actor, target_cell)
+	return try_move_to_cell(actor, actor_cells[actor] + delta)
 
 
 func try_move_to_cell(actor: GridActor, target_cell: Vector3i) -> bool:
 	if not actor_cells.has(actor):
 		return false
 
-	if not actor.is_alive:
+	if not actor.is_alive or actor.is_busy():
 		return false
 
 	var current_cell: Vector3i = actor_cells[actor]
@@ -225,36 +185,22 @@ func try_move_to_cell(actor: GridActor, target_cell: Vector3i) -> bool:
 	if is_occupied(target_cell):
 		return false
 
-	# Сохраняем старую логическую позицию для вычисления направления.
-	var direction := Vector3(
-		target_cell.x - current_cell.x,
-		target_cell.y - current_cell.y,
-		target_cell.z - current_cell.z
-	)
+	var delta := target_cell - current_cell
 
 	# Мгновенно обновляем логическое положение.
 	occupants.erase(current_cell)
 	occupants[target_cell] = actor
 	actor_cells[actor] = target_cell
 
-	# Вычисляем мировое направление.
-	var world_direction := (
-		nav_grid_map.global_transform.basis * direction
-	).normalized()
+	# Шаг назад не разворачивает, в остальных случаях смотрим по ходу движения.
+	var is_step_back := delta == -actor.get_forward_cell()
+	var is_horizontal := delta.x != 0 or delta.z != 0
 
-	# Вычисляем направление относительно персонажа.
-	var local_direction := (
-		actor.global_transform.basis.inverse() * world_direction
-	).normalized()
+	if not is_step_back and is_horizontal:
+		actor.set_facing(actor.facing_from(Vector3(delta)))
 
-	# Запускаем только визуальное перемещение.
-	if local_direction.z > 0.5:
-		actor.move_to(cell_to_world(target_cell))
-	else:
-		actor.move_to_with_rotation(
-			cell_to_world(target_cell),
-			world_direction
-		)
+	actor.start_action(actor.travel_time)
+	actor.move_to(cell_to_world(target_cell))
 
 	return true
 

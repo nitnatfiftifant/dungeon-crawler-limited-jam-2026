@@ -2,7 +2,6 @@ extends Node3D
 class_name Projectile
 
 @export var speed := 25.0
-@export var damage := 30
 @export var max_distance := 30.0
 
 @export_group("Collision")
@@ -11,6 +10,7 @@ class_name Projectile
 @onready var visual: Node3D = $Visual
 
 var direction := Vector3.ZERO
+var damage := 1
 var shooter: GridActor
 var movement_system: MovementSystem
 var travelled_distance := 0.0
@@ -26,6 +26,7 @@ func launch(
 	global_position = origin
 	direction = shot_direction.normalized()
 	shooter = source
+	damage = source.attack_damage
 	movement_system = source.movement_system
 	simulation_manager = (
 		get_tree().get_first_node_in_group("simulation_manager")
@@ -81,13 +82,6 @@ func _physics_process(delta: float) -> void:
 		var actor := get_actor_at_cell(cell)
 
 		if actor != null:
-			print(
-				"PROJECTILE HIT | ",
-				shooter.name,
-				" -> ", actor.name,
-				" | cell: ", cell
-			)
-
 			actor.take_damage(damage, shooter)
 			queue_free()
 			return
@@ -109,35 +103,3 @@ func get_actor_at_cell(cell: Vector3i) -> GridActor:
 		return null
 
 	return actor
-
-
-func find_grid_actor(node: Node) -> GridActor:
-	var current := node
-
-	while current != null:
-		if current is GridActor:
-			return current as GridActor
-
-		current = current.get_parent()
-
-	return null
-
-func print_registered_actors() -> void:
-	if not is_instance_valid(movement_system):
-		return
-
-	print("--- REGISTERED ACTORS ---")
-
-	for actor in movement_system.actor_cells:
-		if not is_instance_valid(actor):
-			continue
-
-		print(
-			actor.name,
-			" | logical cell: ",
-			movement_system.actor_cells[actor],
-			" | world position: ",
-			actor.global_position,
-			" | movement system: ",
-			actor.movement_system
-		)
