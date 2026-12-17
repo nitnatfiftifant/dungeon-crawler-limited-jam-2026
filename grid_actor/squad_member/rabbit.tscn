@@ -1,0 +1,93 @@
+[gd_scene format=3 uid="uid://upnilg40kjur"]
+
+[ext_resource type="Script" uid="uid://fsfai0bncw8k" path="res://grid_actor/squad_member/squad_member.gd" id="1_g00i0"]
+[ext_resource type="PackedScene" uid="uid://b15hot3cduopu" path="res://projectile/projectile.tscn" id="2_nd8xy"]
+[ext_resource type="Shader" uid="uid://xqxnmvuueu6n" path="res://assets/shader/character_damage.gdshader" id="3_k7dhx"]
+[ext_resource type="Environment" uid="uid://cbh4nmkd1pyfa" path="res://assets/environment.tres" id="4_1ry20"]
+[ext_resource type="PackedScene" uid="uid://wndq21qswjm7" path="res://assets/models/characters/loli_rabbit_1/loli_rabbit_1.glb" id="5_p7trp"]
+[ext_resource type="Script" uid="uid://epebiy6k6i8" path="res://grid_actor/squad_member/ai_controller.gd" id="6_u5bmx"]
+
+[sub_resource type="Animation" id="Animation_oul6g"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Head/SubViewport/Camera3D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0.30294085, 0.2822175)]
+}
+
+[sub_resource type="Animation" id="Animation_rkbax"]
+resource_name = "headbob"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Head/SubViewport/Camera3D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.16666667, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0.30294085, 0.2822175), Vector3(0, 0.52126384, 0.2822175), Vector3(0, 0.30294085, 0.2822175)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_g1dw6"]
+_data = {
+&"RESET": SubResource("Animation_oul6g"),
+&"headbob": SubResource("Animation_rkbax")
+}
+
+[sub_resource type="BoxMesh" id="BoxMesh_lasce"]
+size = Vector3(0.2, 0.2, 0.2)
+
+[node name="Rabbit" type="Node3D" unique_id=1147932913 node_paths=PackedStringArray("muzzle", "model") groups=["minimap_bots"]]
+script = ExtResource("1_g00i0")
+projectile_spawn_delay = 0.05
+projectile_scene = ExtResource("2_nd8xy")
+muzzle = NodePath("Muzzle")
+model = NodePath("Head/loli_rabbit_1")
+damage_shader = ExtResource("3_k7dhx")
+
+[node name="Head" type="Node3D" parent="." unique_id=404380765]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.012529589, 0.20003384)
+
+[node name="SubViewport" type="SubViewport" parent="Head" unique_id=178107938]
+canvas_item_default_texture_filter = 0
+size = Vector2i(320, 200)
+
+[node name="Camera3D" type="Camera3D" parent="Head/SubViewport" unique_id=1130093605]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.30294085, 0.2822175)
+environment = ExtResource("4_1ry20")
+fov = 85.0
+size = 0.1
+
+[node name="RemoteTransform3D" type="RemoteTransform3D" parent="Head" unique_id=1541513995]
+remote_path = NodePath("../SubViewport/Camera3D")
+
+[node name="loli_rabbit_1" parent="Head" unique_id=1545078660 instance=ExtResource("5_p7trp")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, -1, -0.2)
+
+[node name="AnimationPlayerCamera" type="AnimationPlayer" parent="." unique_id=831355930]
+libraries/ = SubResource("AnimationLibrary_g1dw6")
+clear_cache_on_stop = false
+
+[node name="AIController" type="Node" parent="." unique_id=581130844]
+script = ExtResource("6_u5bmx")
+detection_range_cells = 8
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1001128969]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.14052464, 0.51218283, -0.2880655)
+
+[node name="Muzzle" type="Marker3D" parent="." unique_id=430149744]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.20053546, -0.25368953)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Muzzle" unique_id=767718137]
+visible = false
+mesh = SubResource("BoxMesh_lasce")
