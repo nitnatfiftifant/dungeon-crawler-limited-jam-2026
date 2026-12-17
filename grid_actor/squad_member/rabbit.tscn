@@ -74,6 +74,42 @@ remote_path = NodePath("../SubViewport/Camera3D")
 [node name="loli_rabbit_1" parent="Head" unique_id=1545078660 instance=ExtResource("5_p7trp")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, -1, -0.2)
 
+[node name="Skeleton3D" parent="Head/loli_rabbit_1/Armature" parent_id_path=PackedInt32Array(1545078660, 1751060444) index="0" unique_id=1475742013]
+bones/1/position = Vector3(0, 0.3830152, -0.007451008)
+bones/1/rotation = Quaternion(0.040746637, 0, 0, 0.9991695)
+bones/2/rotation = Quaternion(-0.1696961, 0, 0, 0.9854965)
+bones/3/rotation = Quaternion(0.0028879342, 0.6086459, 0.78139806, -0.13769086)
+bones/4/rotation = Quaternion(0.00040164217, -0.08614009, -0.0712288, 0.99373347)
+bones/5/position = Vector3(0.0029171465, 0.2265427, -0.00042095024)
+bones/5/rotation = Quaternion(0.48654175, 0.5261229, 0.44393903, 0.5379498)
+bones/6/rotation = Quaternion(-0.0028879347, 0.6086461, 0.7813981, 0.13769083)
+bones/7/rotation = Quaternion(0.0004016417, 0.0861401, 0.071228795, 0.99373347)
+bones/8/position = Vector3(-0.0029171587, 0.22654273, -0.0004210639)
+bones/8/rotation = Quaternion(0.48654175, -0.5261229, -0.4439391, 0.5379498)
+bones/9/rotation = Quaternion(0.26614717, -1.1490971e-07, -3.172722e-08, 0.9639324)
+bones/10/rotation = Quaternion(-0.12566973, 1.18264246e-07, 1.4981001e-08, 0.99207217)
+bones/11/rotation = Quaternion(-0.054956198, 6.317638e-05, -0.0022781752, 0.99848616)
+bones/12/rotation = Quaternion(0.08434881, 0.000205669, 0.07726499, 0.99343616)
+bones/13/rotation = Quaternion(-0.054956194, -6.3176376e-05, 0.0022781752, 0.99848616)
+bones/14/rotation = Quaternion(0.08434881, -0.000205669, -0.07726499, 0.99343616)
+bones/15/rotation = Quaternion(0.019888228, -0.1187457, 0.975861, -0.18220644)
+bones/16/rotation = Quaternion(0.070825554, -0.015730714, 0.07812772, 0.9943)
+bones/17/rotation = Quaternion(0.23869982, 0.008559026, -0.3504307, 0.90562)
+bones/18/rotation = Quaternion(-0.18073025, -0.015403405, 0.0439447, 0.9824298)
+bones/19/rotation = Quaternion(-0.019888232, -0.118745685, 0.975861, 0.18220645)
+bones/20/rotation = Quaternion(0.07082554, 0.01573071, -0.07812772, 0.9943)
+bones/21/rotation = Quaternion(0.23869982, -0.008559042, 0.35043064, 0.90562)
+bones/22/rotation = Quaternion(-0.18073025, 0.015403409, -0.043944694, 0.9824298)
+bones/23/position = Vector3(0.064150326, 0.46603322, 5.1592263e-08)
+bones/23/rotation = Quaternion(0.9920534, -0.00019439877, -2.4633568e-05, -0.1258179)
+bones/24/rotation = Quaternion(0.14638738, -0.0018781809, 0.01230353, 0.98914903)
+bones/25/position = Vector3(-0.064150326, 0.4692407, 0.019811183)
+bones/25/rotation = Quaternion(0.9919506, 0.00019437319, -2.4833604e-05, 0.12662604)
+bones/26/rotation = Quaternion(0.1753704, 0.0022500458, -0.012244756, 0.9844239)
+
+[node name="AnimationPlayer" parent="Head/loli_rabbit_1" index="1" unique_id=1082110410]
+speed_scale = 3.0
+
 [node name="AnimationPlayerCamera" type="AnimationPlayer" parent="." unique_id=831355930]
 libraries/ = SubResource("AnimationLibrary_g1dw6")
 clear_cache_on_stop = false
@@ -91,3 +127,5 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.20053546, -0.25368953)
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Muzzle" unique_id=767718137]
 visible = false
 mesh = SubResource("BoxMesh_lasce")
+
+[editable path="Head/loli_rabbit_1"]

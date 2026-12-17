@@ -448,6 +448,10 @@ func die() -> void:
 
 	is_moving = false
 	is_turning = false
+	is_attacking = false
+
+	if anim_model:
+		anim_model.stop()
 
 	health_changed.emit(current_health, max_health)
 
@@ -526,6 +530,9 @@ func is_target_in_front(target: GridActor) -> bool:
 
 ## Начинает атаку, если персонаж готов стрелять.
 func attack() -> bool:
+	if is_attacking:
+		return false
+
 	if not is_alive or attack_cooldown_remaining > 0:
 		return false
 
@@ -534,19 +541,15 @@ func attack() -> bool:
 
 	attack_cooldown_remaining = attack_cooldown_ticks
 
-	is_attacking = true
-	play_shoot()
-
+	play_attack_animation()
 	spawn_projectile_after_delay()
 
 	return true
-
 
 ## Создаёт снаряд после установленной задержки.
 func spawn_projectile_after_delay() -> void:
 	if simulation_manager == null:
 		push_error(name + ": SimulationManager not found")
-		finish_attack_animation()
 		return
 
 	var delay_ticks := ceili(
@@ -557,17 +560,14 @@ func spawn_projectile_after_delay() -> void:
 		await simulation_manager.simulation_tick
 
 		if not is_inside_tree() or not is_alive:
-			finish_attack_animation()
 			return
 
 	if not is_inside_tree() or not is_alive:
-		finish_attack_animation()
 		return
 
 	var projectile := projectile_scene.instantiate() as Projectile
 
 	if projectile == null:
-		finish_attack_animation()
 		return
 
 	var projectile_parent := get_parent()
@@ -588,8 +588,6 @@ func spawn_projectile_after_delay() -> void:
 		muzzle
 	)
 
-	finish_attack_animation()
-
 
 ## Проверяет возможность атаки цели и запускает её.
 func try_attack(target: GridActor) -> bool:
@@ -605,6 +603,7 @@ func try_attack(target: GridActor) -> bool:
 # --------------------------------------------------
 # ANIMATIONS
 # --------------------------------------------------
+
 
 func update_model_animation() -> void:
 	if anim_model == null or is_attacking:
@@ -634,18 +633,25 @@ func play_walk() -> void:
 			anim_model.play("Walk")
 
 
-func play_shoot() -> void:
+func play_attack_animation() -> void:
 	if anim_model == null:
+		push_warning(name + ": AnimationPlayer not found")
 		return
 
 	if not anim_model.has_animation("Attack"):
+		push_warning(
+			name + ": Attack animation not found. Available animations: "
+			+ str(anim_model.get_animation_list())
+		)
 		return
 
+	is_attacking = true
 	anim_model.play("Attack")
-	anim_model.advance(0.0)
-	anim_model.pause()
 
+	await anim_model.animation_finished
 
-func finish_attack_animation() -> void:
+	if not is_inside_tree():
+		return
+
 	is_attacking = false
 	update_model_animation()
