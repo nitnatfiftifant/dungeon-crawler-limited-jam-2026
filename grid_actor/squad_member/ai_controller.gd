@@ -46,7 +46,8 @@ func _on_simulation_tick(_tick: int) -> void:
 	# Есть враг на линии огня: бой важнее приказа.
 	if enemy:
 		if member.is_target_in_front(enemy):
-			member.try_attack(enemy)
+			if member.attack_type != GridActor.AttackType.MELEE:
+				member.try_attack(enemy)
 		else:
 			member.face_direction(
 				enemy.global_position - member.global_position

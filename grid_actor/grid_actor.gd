@@ -590,6 +590,7 @@ func is_valid_melee_target(target: GridActor) -> bool:
 	return get_grid_distance_to(target) <= attack_range_cells
 
 
+
 func apply_melee_damage_after_delay(target: GridActor) -> void:
 	if simulation_manager == null:
 		push_error(name + ": SimulationManager not found")
@@ -611,7 +612,20 @@ func apply_melee_damage_after_delay(target: GridActor) -> void:
 	if not is_valid_melee_target(target):
 		return
 
+	print(
+		"[MELEE] ", name,
+		" hits ", target.name,
+		" | Target HP before: ", target.current_health,
+		" | Damage: ", attack_damage
+	)
+
 	target.take_damage(attack_damage, self)
+
+	print(
+		"[MELEE] ", target.name,
+		" HP after: ", target.current_health
+	)
+
 
 ## Создаёт снаряд после установленной задержки.
 func spawn_projectile_after_delay() -> void:
@@ -655,6 +669,38 @@ func spawn_projectile_after_delay() -> void:
 		muzzle
 	)
 
+func perform_opening_melee_strike(target: GridActor) -> bool:
+	if attack_type != AttackType.MELEE:
+		return false
+
+	if not is_alive or is_attacking:
+		return false
+
+	if not is_instance_valid(target) or not target.is_alive:
+		return false
+
+	if movement_system == null:
+		return false
+
+	# Только противник в соседней клетке прямо перед кошкой.
+	if get_grid_distance_to(target) != 1:
+		return false
+
+	if not is_target_in_front(target):
+		return false
+
+	# Первый удар не зависит от обычной перезарядки.
+	attack_cooldown_remaining = attack_cooldown_ticks
+
+	play_attack_animation()
+	print(
+	"[MELEE] ", name,
+	" starts opening strike against ", target.name,
+	" | Damage: ", attack_damage
+	)
+	await apply_melee_damage_after_delay(target)
+
+	return true
 
 ## Проверяет возможность атаки цели и запускает её.
 func try_attack(target: GridActor) -> bool:

@@ -14,6 +14,7 @@ class_name Enemy
 ## Оставшееся количество тиков до следующего решения ИИ.
 var think_cooldown_remaining := 0
 
+var is_resolving_attack := false
 
 @export_group("Обнаружение")
 
@@ -269,13 +270,108 @@ func move_toward_target() -> void:
 	request_move_to_cell(path[0])
 
 
+
+
+
 func attack_target() -> void:
+	if is_resolving_attack:
+		return
+
 	if not is_valid_target():
 		target = null
 		return
 
-	target.take_damage(attack_damage)
+	is_resolving_attack = true
+
+	var attacked_member := target
+
+	await resolve_attack_sequence(attacked_member)
+
+	# Перезарядка начинается ПОСЛЕ разрешения атаки.
 	attack_cooldown_remaining = attack_cooldown_ticks
+	is_resolving_attack = false
+
+
+
+
+func resolve_attack_sequence(attacked_member: SquadMember) -> void:
+	if not is_instance_valid(attacked_member) or not attacked_member.is_alive:
+		return
+
+	if not is_alive:
+		return
+
+	var can_counterattack := (
+		attacked_member.attack_type == GridActor.AttackType.MELEE
+		and attacked_member.get_grid_distance_to(self) == 1
+		and attacked_member.is_target_in_front(self)
+	)
+
+	print(
+		"[COMBAT] ", name,
+		" attacks ", attacked_member.name,
+		" | Enemy HP: ", current_health,
+		" | Target HP: ", attacked_member.current_health,
+		" | Counterattack available: ", can_counterattack
+	)
+
+	if can_counterattack:
+		# Дожидаемся завершения уже запущенной атаки кошки.
+		while (
+			is_instance_valid(attacked_member)
+			and attacked_member.is_alive
+			and attacked_member.is_attacking
+		):
+			await get_tree().process_frame
+
+		if not is_alive:
+			return
+
+		if not is_instance_valid(attacked_member) or not attacked_member.is_alive:
+			return
+
+		print("[COMBAT] ", attacked_member.name, " performs counterattack")
+
+		var strike_started: bool = (
+			await attacked_member.perform_opening_melee_strike(self)
+		)
+
+		print(
+			"[COMBAT] Counterattack finished: ", strike_started,
+			" | Enemy HP: ", current_health,
+			" | Target HP: ", attacked_member.current_health
+		)
+
+		if not is_alive:
+			print("[COMBAT] Enemy died from counterattack")
+			return
+
+		if not is_instance_valid(attacked_member) or not attacked_member.is_alive:
+			return
+
+		if not strike_started:
+			print("[COMBAT] Counterattack failed, enemy hits normally")
+			attacked_member.take_damage(attack_damage, self)
+			return
+
+	# Обычный ответный удар врага.
+	if is_alive and attacked_member.is_alive:
+		print(
+			"[COMBAT] COUNTERATTACK: ", name,
+			" -> ", attacked_member.name,
+			" | Damage: ", attack_damage,
+			" | Target HP before: ", attacked_member.current_health
+		)
+
+		attacked_member.take_damage(attack_damage, self)
+
+		print(
+			"[COMBAT] Target HP after: ",
+			attacked_member.current_health
+		)
+	else:
+		print("[COMBAT] No enemy counterattack: one side is dead")
+
 
 
 func _on_death_finished() -> void:

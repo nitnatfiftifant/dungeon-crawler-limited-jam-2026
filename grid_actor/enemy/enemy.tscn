@@ -7,8 +7,9 @@
 [node name="Enemy" type="Node3D" unique_id=1023231518 node_paths=PackedStringArray("model")]
 script = ExtResource("1_gn5qb")
 require_visibility_to_acquire_target = false
+attack_damage = 2
 model = NodePath("egg2")
-max_health = 2
+max_health = 4
 damage_shader = ExtResource("2_5bebm")
 
 [node name="egg2" parent="." unique_id=1663584761 instance=ExtResource("3_gv5hm")]
