@@ -5,7 +5,7 @@
 [ext_resource type="Shader" uid="uid://xqxnmvuueu6n" path="res://assets/shader/character_damage.gdshader" id="2_pxbhq"]
 [ext_resource type="PackedScene" uid="uid://b15hot3cduopu" path="res://projectile/projectile.tscn" id="3_lasce"]
 [ext_resource type="Script" uid="uid://epebiy6k6i8" path="res://grid_actor/squad_member/ai_controller.gd" id="3_rklw4"]
-[ext_resource type="PackedScene" uid="uid://wndq21qswjm7" path="res://assets/models/characters/loli_rabbit_1.glb" id="6_p55pu"]
+[ext_resource type="PackedScene" uid="uid://wndq21qswjm7" path="res://assets/models/characters/loli_rabbit_1/loli_rabbit_1.glb" id="6_p55pu"]
 
 [sub_resource type="Animation" id="Animation_oul6g"]
 length = 0.001

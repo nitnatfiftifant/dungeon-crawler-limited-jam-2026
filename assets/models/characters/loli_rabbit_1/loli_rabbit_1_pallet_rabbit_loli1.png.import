@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://d1qbmlpmdtbyb"
-path.s3tc="res://.godot/imported/loli_rabbit_1_pallet_rabbit_loli1.png-3aa7cc9b4908bf1631e4ec84ee78a7da.s3tc.ctex"
+path.s3tc="res://.godot/imported/loli_rabbit_1_pallet_rabbit_loli1.png-7facf27b7a4240fa02e3ee2828e596d5.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -14,8 +14,8 @@ generator_parameters={
 
 [deps]
 
-source_file="res://assets/models/characters/loli_rabbit_1_pallet_rabbit_loli1.png"
-dest_files=["res://.godot/imported/loli_rabbit_1_pallet_rabbit_loli1.png-3aa7cc9b4908bf1631e4ec84ee78a7da.s3tc.ctex"]
+source_file="res://assets/models/characters/loli_rabbit_1/loli_rabbit_1_pallet_rabbit_loli1.png"
+dest_files=["res://.godot/imported/loli_rabbit_1_pallet_rabbit_loli1.png-7facf27b7a4240fa02e3ee2828e596d5.s3tc.ctex"]
 
 [params]
 
