@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://bom6ojorxbqek"]
 
 [ext_resource type="Script" uid="uid://fsfai0bncw8k" path="res://grid_actor/squad_member/squad_member.gd" id="1_ceuh2"]
-[ext_resource type="PackedScene" uid="uid://b15hot3cduopu" path="res://projectile/projectile.tscn" id="2_3csh8"]
 [ext_resource type="Shader" uid="uid://xqxnmvuueu6n" path="res://assets/shader/character_damage.gdshader" id="3_2knsu"]
 [ext_resource type="Environment" uid="uid://cbh4nmkd1pyfa" path="res://assets/environment.tres" id="4_whp13"]
 [ext_resource type="PackedScene" uid="uid://bewpt4qrby1du" path="res://assets/models/characters/loli_cat/loli_cat_1.glb" id="5_ceuh2"]
@@ -44,14 +43,11 @@ _data = {
 &"headbob": SubResource("Animation_rkbax")
 }
 
-[sub_resource type="BoxMesh" id="BoxMesh_lasce"]
-size = Vector3(0.2, 0.2, 0.2)
-
-[node name="Cat" type="Node3D" unique_id=1147932913 node_paths=PackedStringArray("muzzle", "model") groups=["minimap_bots"]]
+[node name="Cat" type="Node3D" unique_id=1147932913 node_paths=PackedStringArray("model") groups=["minimap_bots"]]
 script = ExtResource("1_ceuh2")
+attack_type = 1
+attack_damage = 2
 projectile_spawn_delay = 0.05
-projectile_scene = ExtResource("2_3csh8")
-muzzle = NodePath("Muzzle")
 model = NodePath("Head/loli_cat_1")
 damage_shader = ExtResource("3_2knsu")
 camera_layer = 3
@@ -75,7 +71,7 @@ remote_path = NodePath("../SubViewport/Camera3D")
 [node name="loli_cat_1" parent="Head" unique_id=1275114069 instance=ExtResource("5_ceuh2")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, -1, -0.2)
 
-[node name="Skeleton3D" parent="Head/loli_cat_1/Armature" parent_id_path=PackedInt32Array(1275114069, 1188789583) index="1" unique_id=1814040273]
+[node name="Skeleton3D" parent="Head/loli_cat_1/Armature" parent_id_path=PackedInt32Array(1275114069, 875250938) index="1" unique_id=414893716]
 bones/1/position = Vector3(0, 0.38301516, 0.0076431804)
 bones/1/rotation = Quaternion(0.0547288, 0, 0, 0.99850124)
 bones/2/rotation = Quaternion(-0.19097817, 3.5848314e-17, 3.2122755e-17, 0.98159426)
@@ -100,7 +96,7 @@ bones/20/position = Vector3(-0.064150326, 0.46603322, 5.203941e-08)
 bones/20/rotation = Quaternion(0.9998721, 0.00019036936, -2.3351238e-06, 0.015991984)
 bones/21/rotation = Quaternion(0.035872757, 0.0009643576, -0.0137741715, 0.99926096)
 
-[node name="AnimationPlayer" parent="Head/loli_cat_1" index="1" unique_id=1699119638]
+[node name="AnimationPlayer" parent="Head/loli_cat_1" index="1" unique_id=586575388]
 speed_scale = 3.0
 
 [node name="AnimationPlayerCamera" type="AnimationPlayer" parent="." unique_id=831355930]
@@ -113,12 +109,5 @@ detection_range_cells = 8
 
 [node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1001128969]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.14052464, 0.51218283, -0.2880655)
-
-[node name="Muzzle" type="Marker3D" parent="." unique_id=430149744]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.20053546, -0.25368953)
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Muzzle" unique_id=767718137]
-visible = false
-mesh = SubResource("BoxMesh_lasce")
 
 [editable path="Head/loli_cat_1"]

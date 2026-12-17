@@ -15,8 +15,17 @@ const FACING_CELLS: Array[Vector3i] = [
 	Vector3i(1, 0, 0),
 ]
 
+enum AttackType {
+	PROJECTILE,
+	MELEE,
+}
 
 @export_group("Боевая система")
+
+@export var attack_type: AttackType = AttackType.PROJECTILE
+
+## Задержка до нанесения ближнего урона.
+@export_range(0.0, 2.0, 0.01) var melee_hit_delay := 0.12
 
 ## Урон, наносимый одной атакой.
 @export_range(1, 10) var attack_damage: int = 1
@@ -529,22 +538,80 @@ func is_target_in_front(target: GridActor) -> bool:
 
 
 ## Начинает атаку, если персонаж готов стрелять.
-func attack() -> bool:
+func attack(target: GridActor = null) -> bool:
 	if is_attacking:
 		return false
 
 	if not is_alive or attack_cooldown_remaining > 0:
 		return false
 
-	if projectile_scene == null or muzzle == null:
-		return false
+	if attack_type == AttackType.PROJECTILE:
+		if projectile_scene == null or muzzle == null:
+			return false
+	else:
+		if target == null:
+			target = get_melee_target_in_front()
+
+		if not is_valid_melee_target(target):
+			return false
 
 	attack_cooldown_remaining = attack_cooldown_ticks
-
 	play_attack_animation()
-	spawn_projectile_after_delay()
+
+	if attack_type == AttackType.PROJECTILE:
+		spawn_projectile_after_delay()
+	else:
+		apply_melee_damage_after_delay(target)
 
 	return true
+
+func get_melee_target_in_front() -> GridActor:
+	if movement_system == null:
+		return null
+
+	var target_cell := (
+		movement_system.get_actor_cell(self)
+		+ get_forward_cell()
+	)
+
+	return movement_system.occupants.get(target_cell) as GridActor
+
+
+func is_valid_melee_target(target: GridActor) -> bool:
+	if not is_instance_valid(target) or not target.is_alive:
+		return false
+
+	if movement_system == null:
+		return false
+
+	if not is_target_in_front(target):
+		return false
+
+	return get_grid_distance_to(target) <= attack_range_cells
+
+
+func apply_melee_damage_after_delay(target: GridActor) -> void:
+	if simulation_manager == null:
+		push_error(name + ": SimulationManager not found")
+		return
+
+	var delay_ticks := ceili(
+		melee_hit_delay * simulation_manager.tick_rate
+	)
+
+	for i in range(delay_ticks):
+		await simulation_manager.simulation_tick
+
+		if not is_inside_tree() or not is_alive:
+			return
+
+	if not is_inside_tree() or not is_alive:
+		return
+
+	if not is_valid_melee_target(target):
+		return
+
+	target.take_damage(attack_damage, self)
 
 ## Создаёт снаряд после установленной задержки.
 func spawn_projectile_after_delay() -> void:
@@ -597,7 +664,11 @@ func try_attack(target: GridActor) -> bool:
 	if not is_target_in_front(target):
 		return false
 
-	return attack()
+	if attack_type == AttackType.MELEE:
+		if not is_valid_melee_target(target):
+			return false
+
+	return attack(target)
 
 
 # --------------------------------------------------
