@@ -41,7 +41,7 @@ func _process(_delta: float) -> void:
 	if not is_instance_valid(visual):
 		return
 
-	visual.global_position = global_position
+	visual.global_position = global_position - Vector3(0.0, 0.2, 0.0)
 
 func _physics_process(delta: float) -> void:
 	if not is_instance_valid(movement_system):
@@ -99,7 +99,20 @@ func get_actor_at_cell(cell: Vector3i) -> GridActor:
 	if actor == null:
 		return null
 
-	if actor == shooter or not actor.is_alive:
+	if not actor.is_alive:
+		return null
+
+	# Сам стрелок не блокирует собственный снаряд.
+	if actor == shooter:
+		return null
+
+	# Союзники блокируют выстрел, но не получают урон.
+	if shooter is SquadMember and actor is SquadMember:
+		queue_free()
+		return null
+
+	if shooter is Enemy and actor is Enemy:
+		queue_free()
 		return null
 
 	return actor

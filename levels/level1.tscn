@@ -5287,11 +5287,18 @@ max_alive = 1
 spawn_interval = 3.0
 metadata/_custom_type_script = "uid://bgaaveh2uyme5"
 
+[node name="EnemySpawner5" type="Node3D" parent="Spawners" unique_id=1115587929 node_paths=PackedStringArray("movement_system", "squad_controller")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, -10)
+script = ExtResource("10_l7nqg")
+enemy_scene = ExtResource("9_tx362")
+movement_system = NodePath("")
+squad_controller = NodePath("")
+spawn_limit = 0
+max_alive = 2
+spawn_interval = 3.0
+metadata/_custom_type_script = "uid://bgaaveh2uyme5"
+
 [editable path="SquadMember"]
-[editable path="SquadMember/Head/girl1"]
 [editable path="SquadMember2"]
-[editable path="SquadMember2/Head/girl1"]
 [editable path="SquadMember3"]
-[editable path="SquadMember3/Head/girl1"]
 [editable path="SquadMember4"]
-[editable path="SquadMember4/Head/girl1"]

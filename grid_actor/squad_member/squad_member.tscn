@@ -56,7 +56,7 @@ model = NodePath("Head/loli_rabbit_1")
 damage_shader = ExtResource("2_pxbhq")
 
 [node name="Head" type="Node3D" parent="." unique_id=404380765]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0.3)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.012529589, 0.20003384)
 
 [node name="SubViewport" type="SubViewport" parent="Head" unique_id=178107938]
 canvas_item_default_texture_filter = 0
@@ -65,6 +65,7 @@ size = Vector2i(320, 200)
 [node name="Camera3D" type="Camera3D" parent="Head/SubViewport" unique_id=1130093605]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.30294085, 0.2822175)
 environment = ExtResource("2_3v5uu")
+fov = 85.0
 size = 0.1
 
 [node name="RemoteTransform3D" type="RemoteTransform3D" parent="Head" unique_id=1541513995]

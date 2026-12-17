@@ -1,0 +1,16 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://brhnipn2cgsga"]
+
+[ext_resource type="Shader" uid="uid://cuoohgvvp5ku" path="res://assets/models/characters/enemies/materials/egg.gdshader" id="1_7p5qk"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_7p5qk")
+shader_parameter/base_color = Color(0.983072, 0.82293, 0.7925755, 1)
+shader_parameter/pattern_color = Color(1.0630565, 0.32121804, 0.40776595, 1)
+shader_parameter/secondary_color = Color(0.3, 0.8, 0.75, 1)
+shader_parameter/glossiness = 0.85
+shader_parameter/pattern_scale = 5.894000232465
+shader_parameter/stripe_width = 0.5
+shader_parameter/pattern_speed = 0.0
+shader_parameter/rim_strength = 0.25
+shader_parameter/emission_strength = 0.0

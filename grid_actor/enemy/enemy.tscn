@@ -2,35 +2,14 @@
 
 [ext_resource type="Script" uid="uid://k30g260niim0" path="res://grid_actor/enemy/enemy.gd" id="1_gn5qb"]
 [ext_resource type="Shader" uid="uid://xqxnmvuueu6n" path="res://assets/shader/character_damage.gdshader" id="2_5bebm"]
+[ext_resource type="PackedScene" uid="uid://bwct2ggw7xy2o" path="res://assets/models/characters/enemies/egg2.glb" id="3_gv5hm"]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_md5e7"]
-albedo_color = Color(1, 0, 0, 1)
-
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_mv5pn"]
-material = SubResource("StandardMaterial3D_md5e7")
-radius = 0.28
-height = 1.81
-
-[sub_resource type="BoxMesh" id="BoxMesh_28ndn"]
-size = Vector3(0.65, 0.17, 0.135)
-
-[node name="Enemy" type="Node3D" unique_id=1023231518]
+[node name="Enemy" type="Node3D" unique_id=1023231518 node_paths=PackedStringArray("model")]
 script = ExtResource("1_gn5qb")
-attack_damage = 1
+require_visibility_to_acquire_target = false
+model = NodePath("egg2")
 max_health = 2
 damage_shader = ExtResource("2_5bebm")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1755069028]
-mesh = SubResource("CapsuleMesh_mv5pn")
-
-[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=2009019713]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5431149, -0.45587063)
-mesh = SubResource("BoxMesh_28ndn")
-
-[node name="MeshInstance3D3" type="MeshInstance3D" parent="." unique_id=840233740]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.43585265, 0.011686146, -0.41749108)
-mesh = SubResource("BoxMesh_28ndn")
-
-[node name="MeshInstance3D4" type="MeshInstance3D" parent="." unique_id=1356082328]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -0.25039768, 0.011686146, -0.49168873)
-mesh = SubResource("BoxMesh_28ndn")
+[node name="egg2" parent="." unique_id=1663584761 instance=ExtResource("3_gv5hm")]
+transform = Transform3D(-0.665, 0, -1.00412215e-07, 0, 0.665, 0, 1.00412215e-07, 0, -0.665, 0, -1, 0)

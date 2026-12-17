@@ -95,6 +95,7 @@ var death_processed := false
 var damage_material: ShaderMaterial
 var damage_tween: Tween
 
+var is_attacking := false
 
 ## Возвращает true, если персонаж жив.
 var is_alive: bool:
@@ -364,6 +365,7 @@ func move_to(target_position: Vector3) -> void:
 		movement_tween.kill()
 
 	is_moving = true
+	update_model_animation()
 
 	var new_tween := create_tween()
 	movement_tween = new_tween
@@ -381,6 +383,7 @@ func move_to(target_position: Vector3) -> void:
 	new_tween.finished.connect(func():
 		if movement_tween == new_tween:
 			is_moving = false
+			update_model_animation()
 			movement_finished.emit()
 	)
 
@@ -531,7 +534,9 @@ func attack() -> bool:
 
 	attack_cooldown_remaining = attack_cooldown_ticks
 
+	is_attacking = true
 	play_shoot()
+
 	spawn_projectile_after_delay()
 
 	return true
@@ -541,6 +546,7 @@ func attack() -> bool:
 func spawn_projectile_after_delay() -> void:
 	if simulation_manager == null:
 		push_error(name + ": SimulationManager not found")
+		finish_attack_animation()
 		return
 
 	var delay_ticks := ceili(
@@ -551,17 +557,19 @@ func spawn_projectile_after_delay() -> void:
 		await simulation_manager.simulation_tick
 
 		if not is_inside_tree() or not is_alive:
+			finish_attack_animation()
 			return
 
 	if not is_inside_tree() or not is_alive:
+		finish_attack_animation()
 		return
 
 	var projectile := projectile_scene.instantiate() as Projectile
 
 	if projectile == null:
+		finish_attack_animation()
 		return
 
-	# Снаряд должен принадлежать уровню, а не корню всей игры.
 	var projectile_parent := get_parent()
 
 	if projectile_parent == null:
@@ -580,6 +588,8 @@ func spawn_projectile_after_delay() -> void:
 		muzzle
 	)
 
+	finish_attack_animation()
+
 
 ## Проверяет возможность атаки цели и запускает её.
 func try_attack(target: GridActor) -> bool:
@@ -596,9 +606,32 @@ func try_attack(target: GridActor) -> bool:
 # ANIMATIONS
 # --------------------------------------------------
 
+func update_model_animation() -> void:
+	if anim_model == null or is_attacking:
+		return
+
+	if is_moving:
+		play_walk()
+	else:
+		play_idle()
+
+
 func play_idle() -> void:
-	if anim_model and anim_model.has_animation("Idle"):
-		anim_model.play("Idle")
+	if anim_model == null:
+		return
+
+	if anim_model.has_animation("Idle"):
+		if anim_model.current_animation != "Idle":
+			anim_model.play("Idle")
+
+
+func play_walk() -> void:
+	if anim_model == null:
+		return
+
+	if anim_model.has_animation("Walk"):
+		if anim_model.current_animation != "Walk":
+			anim_model.play("Walk")
 
 
 func play_shoot() -> void:
@@ -609,7 +642,10 @@ func play_shoot() -> void:
 		return
 
 	anim_model.play("Attack")
-	await anim_model.animation_finished
+	anim_model.advance(0.0)
+	anim_model.pause()
 
-	if is_inside_tree():
-		play_idle()
+
+func finish_attack_animation() -> void:
+	is_attacking = false
+	update_model_animation()

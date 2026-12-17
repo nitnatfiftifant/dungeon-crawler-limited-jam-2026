@@ -4,7 +4,8 @@
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6aa83"]
 shading_mode = 0
-albedo_color = Color(0, 1, 0.9666667, 1)
+albedo_color = Color(0, 18.892157, 18.293512, 1)
+grow_amount = 0.582
 
 [sub_resource type="SphereMesh" id="SphereMesh_ml5en"]
 radius = 0.125

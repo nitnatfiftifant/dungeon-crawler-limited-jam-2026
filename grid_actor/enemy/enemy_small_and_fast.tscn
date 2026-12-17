@@ -2,24 +2,15 @@
 
 [ext_resource type="Script" uid="uid://k30g260niim0" path="res://grid_actor/enemy/enemy.gd" id="1_33nvw"]
 [ext_resource type="Shader" uid="uid://xqxnmvuueu6n" path="res://assets/shader/character_damage.gdshader" id="2_tpbu5"]
+[ext_resource type="PackedScene" uid="uid://8svpehrx26c6" path="res://assets/models/characters/enemies/egg1.glb" id="3_tpbu5"]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_md5e7"]
-albedo_color = Color(1, 0, 0, 1)
-
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_mv5pn"]
-material = SubResource("StandardMaterial3D_md5e7")
-radius = 0.13
-height = 1.095
-
-[node name="Enemy" type="Node3D" unique_id=1023231518]
+[node name="Enemy" type="Node3D" unique_id=1023231518 node_paths=PackedStringArray("model")]
 script = ExtResource("1_33nvw")
 require_visibility_to_acquire_target = false
 retarget_each_tick = true
-attack_damage = 1
+model = NodePath("egg1")
 max_health = 1
-travel_time = 0.3
 damage_shader = ExtResource("2_tpbu5")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1755069028]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, -0.5, 0)
-mesh = SubResource("CapsuleMesh_mv5pn")
+[node name="egg1" parent="." unique_id=1659486748 instance=ExtResource("3_tpbu5")]
+transform = Transform3D(-0.405, 0, -6.11533e-08, 0, 0.405, 0, 6.11533e-08, 0, -0.405, 0, -1.0027323, 0)
