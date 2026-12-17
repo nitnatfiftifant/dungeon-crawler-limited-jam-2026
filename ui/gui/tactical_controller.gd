@@ -20,16 +20,7 @@ var character_bars: Array[CharacterBar] = []
 
 
 func _ready() -> void:
-	if (
-		squad_controller != null
-		and tactical_map != null
-		and player_controller != null
-	):
-		initialize(
-			squad_controller,
-			tactical_map,
-			player_controller
-		)
+	pass
 
 func initialize(
 	new_squad_controller: SquadController,
@@ -56,10 +47,9 @@ func initialize(
 	var members := squad_controller.get_members()
 
 	if members.is_empty():
-		push_error("TacticalController: Squad is empty")
+		push_error("TacticalController: Squad is empty after level initialization")
 		return
 
-	# Привязываем бойцов к карточкам интерфейса.
 	var container := get_node_or_null(
 		"../HBoxContainer/VBoxContainer2/VBoxContainer/CharacterBarContainer"
 	)

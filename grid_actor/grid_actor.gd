@@ -35,6 +35,7 @@ const FACING_CELLS: Array[Vector3i] = [
 
 ## Точка появления снаряда.
 @export var muzzle: Marker3D
+@export var model : Node3D
 
 ## Текущее оставшееся время перезарядки в игровых тиках.
 var attack_cooldown_remaining := 0
@@ -151,7 +152,6 @@ func _on_simulation_pause_changed(is_paused: bool) -> void:
 
 func setup_camera_culling() -> void:
 	var camera := get_node_or_null("Head/SubViewport/Camera3D") as Camera3D
-	var model := get_node_or_null("Head/girl1") as Node3D
 
 	if camera == null or model == null:
 		return
@@ -237,13 +237,10 @@ func play_death_flash() -> void:
 
 
 func find_model_animator() -> AnimationPlayer:
-	var viewport := get_node_or_null("Head")
-
-	# У врагов может не быть отдельной визуальной модели.
-	if viewport == null:
+	if model == null:
 		return null
 
-	var player := viewport.find_child(
+	var player := model.find_child(
 		"AnimationPlayer",
 		true,
 		false
@@ -251,7 +248,7 @@ func find_model_animator() -> AnimationPlayer:
 
 	if player == null:
 		push_warning(name + ": Model AnimationPlayer not found")
-
+		
 	return player
 
 
@@ -608,10 +605,10 @@ func play_shoot() -> void:
 	if anim_model == null:
 		return
 
-	if not anim_model.has_animation("Shoot"):
+	if not anim_model.has_animation("Attack"):
 		return
 
-	anim_model.play("Shoot")
+	anim_model.play("Attack")
 	await anim_model.animation_finished
 
 	if is_inside_tree():

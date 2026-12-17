@@ -115,20 +115,11 @@ func initialize_level_ui(
 	) as TacticalController
 
 	if tactical_controller:
-		tactical_controller.squad_controller = squad_controller
-		tactical_controller.tactical_map = tactical_map
-		tactical_controller.player_controller = player_controller
-
-		if tactical_map:
-			if not tactical_map.cell_selected.is_connected(
-				tactical_controller._on_map_cell_selected
-			):
-				tactical_map.cell_selected.connect(
-					tactical_controller._on_map_cell_selected
-				)
-
-		if not members.is_empty():
-			tactical_controller.select_member(members[0])
+		tactical_controller.initialize(
+			squad_controller,
+			tactical_map,
+			player_controller
+		)
 	else:
 		push_error("GUI: TacticalController not found")
 
