@@ -62,10 +62,6 @@ hframes = 6
 region_enabled = true
 region_rect = Rect2(0, 16, 288, 16)
 
-[node name="SelectCharacterButton" type="Button" parent="." unique_id=1429714240]
-layout_mode = 2
-flat = true
-
 [node name="NoSignalLabel" type="Label" parent="." unique_id=1994291846]
 visible = false
 layout_mode = 2

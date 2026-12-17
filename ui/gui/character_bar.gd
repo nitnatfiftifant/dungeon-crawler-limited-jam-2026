@@ -10,8 +10,6 @@ signal selected(member: SquadMember)
 @onready var portrait: TextureRect = $NinePatchRect2/TextureRect
 @onready var hp_sprite: Sprite2D = %HPCamera1
 
-@onready var select_character_button: Button = $SelectCharacterButton
-
 @onready var no_signal_label: Label = $NoSignalLabel
 
 var is_selected := false
