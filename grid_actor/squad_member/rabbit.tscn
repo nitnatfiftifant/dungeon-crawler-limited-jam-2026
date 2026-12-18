@@ -49,8 +49,8 @@ size = Vector3(0.2, 0.2, 0.2)
 
 [node name="Rabbit" type="Node3D" unique_id=1147932913 node_paths=PackedStringArray("muzzle", "model") groups=["minimap_bots"]]
 script = ExtResource("1_g00i0")
-attack_damage = 10
-attack_cooldown_ticks = 6
+attack_damage = 4
+attack_cooldown_ticks = 10
 projectile_spawn_delay = 0.05
 projectile_scene = ExtResource("2_nd8xy")
 muzzle = NodePath("Muzzle")
@@ -108,9 +108,6 @@ bones/24/rotation = Quaternion(0.14638738, -0.0018781809, 0.01230353, 0.98914903
 bones/25/position = Vector3(-0.064150326, 0.4692407, 0.019811183)
 bones/25/rotation = Quaternion(0.9919506, 0.00019437319, -2.4833604e-05, 0.12662604)
 bones/26/rotation = Quaternion(0.1753704, 0.0022500458, -0.012244756, 0.9844239)
-
-[node name="AnimationPlayer" parent="Head/loli_rabbit_1" index="1" unique_id=1483446677]
-speed_scale = 3.0
 
 [node name="AnimationPlayerCamera" type="AnimationPlayer" parent="." unique_id=831355930]
 libraries/ = SubResource("AnimationLibrary_g1dw6")

@@ -669,6 +669,7 @@ func spawn_projectile_after_delay() -> void:
 		muzzle
 	)
 
+
 func perform_opening_melee_strike(target: GridActor) -> bool:
 	if attack_type != AttackType.MELEE:
 		return false

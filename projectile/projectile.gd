@@ -10,7 +10,7 @@ class_name Projectile
 @onready var visual: Node3D = $Visual
 
 var direction := Vector3.ZERO
-@export var damage := 1
+var damage := 1
 var shooter: GridActor
 var movement_system: MovementSystem
 var travelled_distance := 0.0

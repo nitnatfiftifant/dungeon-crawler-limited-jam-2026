@@ -12,6 +12,7 @@
 [ext_resource type="Script" uid="uid://dq6oxvle6vgvl" path="res://levels/squad_controller.gd" id="8_ls4ot"]
 [ext_resource type="PackedScene" uid="uid://b4rybmidlw7oe" path="res://grid_actor/enemy/enemy.tscn" id="9_tx362"]
 [ext_resource type="Script" uid="uid://bgaaveh2uyme5" path="res://enemy_spawner/enemy_spawner.gd" id="10_l7nqg"]
+[ext_resource type="PackedScene" uid="uid://dt6rbyakc2t1p" path="res://grid_actor/squad_member/sheep.tscn" id="13_8bcou"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bcxfj"]
 shading_mode = 0
@@ -5188,17 +5189,14 @@ script = ExtResource("5_f7u7y")
 nav_grid_map = NodePath("../../NavGridMap")
 
 [node name="Rabbit" parent="." unique_id=1668385364 instance=ExtResource("7_f7u7y")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 10, 0, 0)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 10, 0, -2)
 
 [node name="Cat" parent="." unique_id=1147932913 instance=ExtResource("6_8bcou")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 10, 0, -1)
 
-[node name="SquadMember3" parent="." unique_id=720618946 instance=ExtResource("6_jq2cn")]
-transform = Transform3D(-4.371138e-08, 0, -1, 0, 1, 0, 1, 0, -4.371138e-08, 10, 0, -2)
+[node name="Sheep" parent="." unique_id=2093804545 instance=ExtResource("13_8bcou")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 11, 0, -3)
 camera_layer = 4
-
-[node name="Camera3D" parent="SquadMember3/Head/SubViewport" parent_id_path=PackedInt32Array(720618946, 178107938) index="0" unique_id=1130093605]
-transform = Transform3D(-4.371138e-08, 0, -1, 0, 1, 0, 1, 0, -4.371138e-08, 0, 0.30294085, 0.2822175)
 
 [node name="SquadMember4" parent="." unique_id=92039277 instance=ExtResource("6_jq2cn")]
 transform = Transform3D(-4.371138e-08, 0, -1, 0, 1, 0, 1, 0, -4.371138e-08, 10, 0, -3)
@@ -5247,7 +5245,7 @@ enemy_scene = ExtResource("9_tx362")
 movement_system = NodePath("../../Systems/MovementSystem")
 squad_controller = NodePath("../../Controllers/SquadController")
 spawn_limit = 0
+max_alive = 0
 metadata/_custom_type_script = "uid://bgaaveh2uyme5"
 
-[editable path="SquadMember3"]
 [editable path="SquadMember4"]
