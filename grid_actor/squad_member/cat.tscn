@@ -49,7 +49,6 @@ attack_type = 1
 attack_damage = 2
 projectile_spawn_delay = 0.05
 model = NodePath("Head/loli_cat_1")
-travel_time = 0.01
 damage_shader = ExtResource("3_2knsu")
 camera_layer = 3
 

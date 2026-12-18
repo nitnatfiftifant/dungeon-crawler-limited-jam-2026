@@ -155,6 +155,14 @@ func _on_simulation_pause_changed(is_paused: bool) -> void:
 			rotation_tween.pause()
 		else:
 			rotation_tween.play()
+	
+	var anim_speed := 0.0 if is_paused else 1.0
+
+	if anim_camera:
+		anim_camera.speed_scale = anim_speed
+
+	if anim_model:
+		anim_model.speed_scale = anim_speed
 
 # --------------------------------------------------
 # VISUAL SETUP
