@@ -5239,7 +5239,7 @@ max_health = 50
 [node name="Spawners" type="Node3D" parent="." unique_id=2001925371]
 
 [node name="EnemySpawner" type="Node3D" parent="Spawners" unique_id=1412106200 node_paths=PackedStringArray("movement_system", "squad_controller")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, -5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0, -6)
 script = ExtResource("10_l7nqg")
 enemy_scene = ExtResource("9_tx362")
 movement_system = NodePath("../../Systems/MovementSystem")

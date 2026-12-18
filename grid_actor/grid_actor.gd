@@ -268,7 +268,12 @@ func find_model_animator() -> AnimationPlayer:
 
 ## Занят ли персонаж предыдущим шагом или поворотом.
 func is_busy() -> bool:
-	return action_cooldown_remaining > 0
+	return (
+		action_cooldown_remaining > 0
+		or is_moving
+		or is_turning
+		or is_attacking
+	)
 
 
 ## Блокирует следующий шаг/поворот на время анимации (в тиках симуляции).
@@ -747,6 +752,9 @@ func play_walk() -> void:
 		return
 
 	if anim_model.has_animation("Walk"):
+		var animation := anim_model.get_animation("Walk")
+		anim_model.speed_scale = animation.length / travel_time
+
 		if anim_model.current_animation != "Walk":
 			anim_model.play("Walk")
 

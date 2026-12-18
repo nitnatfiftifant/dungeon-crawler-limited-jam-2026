@@ -169,6 +169,18 @@ func execute_order() -> void:
 			squad_controller.assign_route(member, new_route)
 
 		return
+	# Определяем направление движения в мировых координатах.
+	var move_direction := (
+		movement_system.cell_to_world(next_cell)
+		- movement_system.cell_to_world(current_cell)
+	)
+
+	# Сначала разворачиваем персонажа, потом двигаемся.
+	var desired_facing := member.facing_from(move_direction)
+
+	if desired_facing != member.facing:
+		member.face_direction(move_direction)
+		return
 
 	# Если клетка временно занята, приказ сохраняется.
 	# ИИ попробует выполнить его на следующем тике.
